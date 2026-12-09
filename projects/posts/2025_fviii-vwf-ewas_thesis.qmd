@@ -1,0 +1,148 @@
+---
+title: "MPH Thesis: Epigenome-Wide Associations of Factor VIII and von Willebrand Factor"
+description: "MPH thesis investigating DNA methylation associations with circulating FVIII and vWF levels through a multi-cohort EWAS meta-analysis. Developed tiered meta-analysis models, evaluated technical and population heterogeneity, and characterized biological associations across five CHARGE Consortium studies."
+author: "Morrígan M."
+
+image: ../../img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png
+
+date: 2025-12-01
+date-modified: 2026-12-09
+
+categories: [
+  "EWAS", "Epigenetics", "DNA Methylation",
+  "Epidemiology", "Meta-Analysis", "R",
+  "Biostatistics", "Computational Biology",
+  "Cardiovascular Disease", "Academic Research",
+  "Thesis"
+]
+
+# Filterable Meta-Data (Future Build)
+prog_lang: ["R", "Bash"]
+doc_lang: ["English (EN)"]
+use_case: [
+  "EWAS", "Meta-Analysis",
+  "Statistical Analysis", "Computational Biology", "Genomic Annotation"
+]
+product: ["Thesis", "Statistical Analysis", "Research Presentation"]
+domain: [
+  "Academic Research", "Molecular Epidemiology",
+  "Cardiovascular Disease", "Epigenetics"
+]
+data_source: ["CHARGE Consortium",
+  "EWAS Catalog",
+  "BIOS Consortium"]
+post_type: ["Academic Research", "Thesis"]
+ml_type: []
+depth: ["Long"]
+tools: ["METAL",
+  "BEDTools",
+  "Linux",
+  "HPC",
+  "SSH",
+  "MobaXterm",
+  "WSL"]
+r_pkgs: [
+  "data.table",
+  "dplyr",
+  "ggplot2",
+  "glue",
+  "janitor",
+  "lubridate",
+  "openxlsx",
+  "patchwork",
+  "readr",
+  "rlang",
+  "scales",
+  "stringr",
+  "tibble",
+  "tidyr",
+  "viridisLite"
+]
+py_pkgs: []
+---
+
+## Project Summary
+
+Factor VIII (FVIII) and von Willebrand factor (vWF) are closely related proteins involved in blood coagulation, with elevated circulating levels associated with increased risk of thrombotic and atherosclerotic disease. Although both proteins are highly heritable, known genetic variants explain only a portion of the observed variation in their circulating levels. This suggests that additional regulatory mechanisms, including epigenetic modifications, may contribute to differences between individuals.
+
+My MPH thesis investigated epigenome-wide DNA methylation (DNAm) patterns associated with circulating FVIII and vWF levels. Conducted within the [CHARGE Consortium](https://www.chargeconsortium.com/) Hemostasis Working Group, this research combined association results from five cohort studies in the United States and Europe. The analysis included 10,280 participants for FVIII and 7,266 for vWF, incorporating multiple population groups and methylation array platforms.
+
+The study used a tiered meta-analysis framework to identify associations shared across cohorts while accounting for population and technical differences. Additional sensitivity analyses evaluated the influence of methylation array type, population stratification, and differences in the timing of phenotype and methylation measurements. Significant associations were further characterized through genomic and functional annotation.
+
+- **Degree**: Master of Public Health, Epidemiology
+- **Institution**: [University of Texas Health Science Center, School of Public Health](https://sph.uth.edu/campuses/houston) 
+- **Thesis Supervisor**: [Dr. Paul de Vries](https://sph.uth.edu/faculty/?fac=DBYQRrcen7C%2B0xL/F4sxVD2//fX56uR77SeG7E1SnlQ=), supervisor of the [de Vries Lab](https://sph.uth.edu/research/research-labs/?lab=DBYQRrcen7C%2B0xL/F4sxVD2//fX56uR77SeG7E1SnlQ=) 
+- **Faculty Advisor**: [Dr. Elena Feofanova] (https://sph.uth.edu/faculty/?fac=K2vQLVh2UlsEfc/vmmpr1Fs/4u7UYh/Fv1JRv6tu3Cw=)
+- **Research Group**: [CHARGE Consortium](https://www.chargeconsortium.com/), Hemostasis Working Group
+- **Contributing Studies**: ARIC, GENOA, JHS, LURIC, MARTHA
+- **Project Completion**: December 2025  
+- **Status**: Completed MPH thesis, including statistical analyses, written thesis, and oral defense.
+
+## Methods & Analytical Approach
+
+The analysis combined study-level EWAS summary statistics using fixed-effect inverse-variance weighted meta-analysis in METAL.
+
+To account for differences between contributing studies, I implemented a tiered aggregation strategy:
+
+1. **Population stratification:** Combined study-level results within population groups and methylation array types.
+2. **Array stratification:** Aggregated population-specific results within the 450k and EPIC methylation array platforms.
+3. **Final meta-analysis:** Combined array-specific results to identify associations across the full study population.
+
+Separate models were generated for FVIII and vWF. CpG sites represented in only one contributing study were excluded, alongside probes identified as cross-reactive or affected by nearby common genetic polymorphisms. Statistical significance was evaluated using a Bonferroni-corrected threshold.
+
+Sensitivity analyses examined the consistency of associations across array types, population groups, and the temporal relationship between methylation and phenotype measurements. Significant CpG sites were subsequently annotated using genomic reference information, previous EWAS and GWAS findings, and molecular quantitative trait associations.
+
+![Analysis Workflow](../../img/project_imgs/2025_fviii-vwf-thesis_analysis-approach.png){fig-align="center" fig-alt="Diagram illustrating the tiered EWAS meta-analysis, aggregating study results by population, then methylation array type, and finally into a combined model."}
+
+### Computing Environment
+
+- **Secure HPC/Linux servers:** Remote analysis and data management within the Human Genetics Center's protected computing environment.
+- **SSH & VPN:** Authenticated remote access to institutional research infrastructure.
+- **MobaXterm & WSL:** Linux command-line access, remote file management, and development workflows.
+
+## My Contributions
+
+While participating CHARGE cohorts performed individual-level epigenome-wide association analyses locally, I led the centralized harmonization, quality control, tiered meta-analysis, sensitivity testing, and downstream functional annotation.
+
+### Statistical Analysis & Meta-Analysis
+- Developed and implemented tiered, inverse-variance weighted meta-analysis workflows for FVIII and vWF using METAL.
+- Automated METAL meta-analysis execution and cohort file validation using R and Bash workflows on a secure Linux HPC environment.
+- Harmonized study-level EWAS summary statistics across contributing cohorts, methylation arrays, and population groups.
+- Applied probe-level filtering and multiple-comparison correction to identify statistically significant associations.
+- Developed alternative meta-analysis models and sensitivity analyses to evaluate the influence of technical, population-related, and temporal differences.
+
+### Genomic Annotation & Biological Interpretation
+- Annotated significant CpG sites using Illumina manifests, genomic coordinates, and nearest-gene mapping with BEDTools.
+- Compared identified associations with previously published FVIII and vWF EWAS and GWAS findings.
+- Integrated external annotation resources, including the EWAS Catalog and BIOS Consortium eQTM and meQTL associations.
+- Investigated biological patterns associated with inflammation, stress-related phenotypes, and autophagy-related pathways.
+
+### Research Documentation & Scientific Communication
+- Prepared the completed MPH thesis, including study background, methodology, statistical findings, interpretation, and supporting materials.
+- Developed visualizations and supplementary analyses to communicate epigenome-wide associations and model sensitivity.
+- Organized and documented the R-based analytical codebase, distinguishing reproducible pipeline workflows from exploratory analyses and preserving methodological transparency.
+- Presented and defended the research as part of the MPH degree requirements.
+
+## Key Findings
+
+The meta-analysis identified:
+
+- **Factor VIII:** 2,299 significantly associated CpG sites across 690 independent genomic loci.
+- **von Willebrand Factor (vWF):** 843 significantly associated CpG sites across 423 loci.
+- **Shared associations:** 589 CpG sites across 349 loci were significantly associated with both phenotypes, with consistent directions of association.
+
+These findings reflect the initial fixed-effect analytical framework and should be interpreted in light of between-study heterogeneity and the lack of an independent external replication panel.
+
+Many associations had not previously been reported for these phenotypes. Functional annotation identified connections with inflammatory processes, stress-related phenotypes, and proteins involved in autophagy and cellular membrane regulation.
+
+Sensitivity analyses demonstrated that effect sizes varied across methylation arrays, population groups, and measurement timing, although many of the strongest associations remained statistically significant. These findings highlighted both the potential biological relevance of the identified associations and the importance of accounting for heterogeneity in large-scale epigenomic studies.
+
+## Reflections
+
+This thesis was an opportunity to bring together my interests in epidemiology, computational methods, and the biological mechanisms underlying variation in health outcomes. Working with data from multiple cohorts introduced challenges extending beyond statistical modeling, particularly the need to reconcile differences in study populations, measurement platforms, and data collection methods while preserving meaningful biological interpretation.
+
+One of the most valuable aspects of this work was learning to approach statistical findings as the beginning of a biological question rather than the end of an analysis. Identifying significant associations was important, but understanding why those associations might exist, how they related to existing evidence, and what additional research would be needed to investigate them became equally compelling.
+
+The work also challenged me to think more critically about the assumptions underlying statistical models. As I examined differences across populations, methylation platforms, and measurement timing, I recognized the limitations of fixed-effect meta-analysis in accounting for between-study heterogeneity. This recognition helped motivate the transition toward mixed-effects methods in the [subsequent expansion of the research](./2027_fviii-vwf-ewas_expanded.html).
+
+The experience reinforced my interest in computational genomics and multi-omics research, particularly approaches that integrate statistical methodology with biological context. It also strengthened my appreciation for reproducible analytical workflows and clear communication across scientific disciplines.

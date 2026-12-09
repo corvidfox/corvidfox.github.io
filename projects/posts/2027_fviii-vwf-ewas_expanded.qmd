@@ -1,0 +1,171 @@
+---
+title: "Expanded FVIII/vWF EWAS: Mixed-Effects Meta-Analysis & Replication"
+description: "In-progress expansion of an MPH thesis investigating DNA methylation associations with FVIII and vWF through mixed-effects EWAS meta-analysis and a planned discovery-replication framework. Extends the original fixed-effect framework to investigate between-study heterogeneity, incorporate additional cohorts, and evaluate the reproducibility of identified associations."
+author: "Morrígan M."
+
+# Not sure what a good image would be...
+# image: ../../img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png
+
+date: 2025-12-01
+date-modified: 2026-12-09
+
+categories: [
+  "EWAS", "Epigenetics", "DNA Methylation",
+  "Epidemiology", "Meta-Analysis", "R",
+  "Biostatistics", "Computational Biology",
+  "Cardiovascular Disease", "Academic Research",
+  "Research Methods"
+]
+
+# Filterable Meta-Data (Future Build)
+prog_lang: ["R", "Bash"]
+doc_lang: ["English (EN)"]
+
+use_case: [
+  "EWAS", "Meta-Analysis",
+  "Statistical Analysis", "Computational Biology",
+  "Genomic Annotation", "Research Reproducibility"
+]
+
+# MORE TBD, such as "Manuscript" and "Research Presentation"
+product: [
+  "Statistical Analysis",
+  "Research Codebase",
+  "Analytical Pipeline"
+]
+
+domain: [
+  "Academic Research", "Molecular Epidemiology",
+  "Cardiovascular Disease", "Epigenetics"
+]
+
+data_source: [
+  "CHARGE Consortium",
+  "TOPMed",
+  "HCHS/SOL",
+  "EWAS Catalog",
+  "BIOS Consortium"
+]
+
+post_type: ["Academic Research"]
+
+ml_type: []
+depth: ["Long"]
+
+tools: [
+  "BEDTools", "Linux", "HPC",
+  "SSH", "MobaXterm", "WSL"
+]
+
+r_pkgs: [
+  "data.table",
+  "dplyr",
+  "ggplot2",
+  "glue",
+  "janitor",
+  "lubridate",
+  "openxlsx",
+  "patchwork",
+  "readr",
+  "rlang",
+  "scales",
+  "stringr",
+  "tibble",
+  "tidyr",
+  "viridisLite", 
+  "metafor",
+  "robust",
+  "lme4",
+  "parallel"
+]
+py_pkgs: []
+---
+
+## Project Summary
+
+This project extends my [MPH thesis](./2025_fviii-vwf-ewas_thesis.html) investigating epigenome-wide DNA methylation associations with circulating Factor VIII (FVIII) and von Willebrand factor (vWF) levels. The original research used fixed-effect meta-analysis to integrate findings across five [CHARGE Consortium](https://www.chargeconsortium.com/) studies, identifying numerous associations while raising questions about between-study heterogeneity and the reproducibility of the results.
+
+The expanded research investigates mixed-effects meta-analysis approaches implemented in R's [`metafor`](https://www.metafor-project.org/doku.php/metafor) package, with the goal of better characterizing between-study variability across heterogeneous study populations and methylation platforms. Both tiered aggregation and alternative single-stage modeling strategies are under consideration.
+
+The project also aims to incorporate additional contributing cohorts and establish a discovery-replication framework using available [CHARGE](https://www.chargeconsortium.com/) and [TOPMed](https://topmed.nhlbi.nih.gov/) data. Cohort assignments and the final analytical scope remain under development, pending additional data availability and study-level coordination.
+
+
+- **Institution**: [University of Texas Health Science Center, School of Public Health](https://sph.uth.edu/campuses/houston) 
+- **Supervising PI**: [Dr. Paul de Vries](https://sph.uth.edu/faculty/?fac=DBYQRrcen7C%2B0xL/F4sxVD2//fX56uR77SeG7E1SnlQ=), supervisor of the [de Vries Lab](https://sph.uth.edu/research/research-labs/?lab=DBYQRrcen7C%2B0xL/F4sxVD2//fX56uR77SeG7E1SnlQ=) 
+- **Research Group**: [CHARGE Consortium](https://www.chargeconsortium.com/), Hemostasis Working Group
+- **Contributing Studies**: ARIC, GENOA, JHS, LURIC, MARTHA, MESA, CHS, HCHS/SOL
+- **Project Involvement**: December 2025 – Present 
+- **Status**: In progress. Individual-level HCHS/SOL EWAS and preliminary mixed-effects analyses completed; expanded analytical workflows and codebase documentation developed. Final discovery-replication design and additional cohort data pending.
+
+## Methods & Analytical Approach
+
+The expanded analysis uses inverse-variance weighted mixed-effects meta-analysis implemented through R's [`metafor`](https://www.metafor-project.org/doku.php/metafor) package. Unlike the original fixed-effect framework, these approaches allow for between-study variability in the underlying associations.
+
+One proposed strategy extends the original thesis's tiered aggregation framework, combining study-level EWAS results within ancestry and methylation array strata before progressively aggregating estimates into array-level and overall meta-analyses:
+
+1. **Population stratification:** Combine study-level results within population groups and methylation array types.
+2. **Array stratification:** Aggregate population-specific results within the 450k and EPIC methylation array platforms.
+3. **Final meta-analysis:** Integrate array-specific results into an overall meta-analysis.
+
+Alternative single-stage modeling approaches are also under consideration. These methodological comparisons aim to determine how best to account for between-study heterogeneity while preserving appropriate interpretation of population- and platform-specific variation.
+
+Separate models are being developed for FVIII and vWF. Planned quality-control procedures include excluding CpG sites represented in only one contributing study, as well as probes identified as cross-reactive or affected by nearby common genetic polymorphisms.
+
+Sensitivity analyses will evaluate the consistency of associations across methylation arrays, population groups, and differences in phenotype and methylation measurement timing. Significant associations will undergo genomic and functional annotation using reference databases, previous EWAS and GWAS findings, and molecular quantitative trait associations.
+
+An independent replication phase using TOPMed data is planned, alongside exploration of additional analyses such as Mendelian randomization.
+
+<!-- TO DO WHEN I HAVE ONE ![Analysis Workflow](../../img/project_imgs/2027_fviii-vwf_analysis-approach.png){fig-align="center" fig-alt="Diagram illustrating the tiered EWAS meta-analysis, aggregating study results by population, then methylation array type, and finally into a combined model."} -->
+
+### Planned Analyses
+
+- Finalize the discovery and replication cohort configuration based on available data and overlap between contributing studies.
+- Evaluate tiered versus single-stage mixed-effects meta-analysis approaches.
+- Complete expanded FVIII analyses and vWF analyses where sufficient cohort data are available.
+- Conduct replication using appropriately independent discovery and replication samples.
+- Perform downstream genomic annotation and biological interpretation.
+- Explore Mendelian randomization, contingent on suitable genetic instruments and study feasibility.
+
+### Computing Environment
+
+- **Secure HPC/Linux servers:** Remote analysis and data management within the Human Genetics Center's protected computing environment.
+- **SSH & VPN:** Authenticated remote access to institutional research infrastructure.
+- **MobaXterm & WSL:** Linux command-line access, remote file management, and development workflows.
+
+## My Contributions
+
+While most participating cohorts conducted their own individual-level EWAS analyses, I developed and executed the [HCHS/SOL](https://sites9.cscc.unc.edu/hchs/home) EWAS using individual-level methylation, phenotype, and covariate data. My broader responsibilities include developing the centralized meta-analysis framework, harmonizing cohort-level results, evaluating alternative statistical approaches, and maintaining the analytical codebase.
+
+### Individual-Level EWAS Development
+- Developed and executed a reproducible EWAS pipeline for HCHS/SOL, adapting existing laboratory scripts and analytical architecture, parallelized across epigenome-wide CpG sites on a Linux HPC environment.
+- Integrated individual-level methylation, phenotype, and covariate data to generate association results for subsequent meta-analysis.
+- Documented analytical procedures to support reproducibility and integration with the broader consortium workflow.
+
+### Statistical Analysis & Meta-Analysis
+- Developed exploratory mixed-effects meta-analysis workflows in R using `metafor`.
+- Conducted preliminary analyses using proposed discovery and replication cohort configurations.
+- Evaluating tiered and single-stage meta-analysis strategies to characterize between-study heterogeneity.
+- Developing procedures for harmonizing study-level EWAS results across contributing cohorts, methylation platforms, and ancestry groups.
+
+### Genomic Annotation & Biological Interpretation
+- Developed reusable R utilities for genomic annotation and integration of external biological evidence.
+- Implemented processing workflows for Illumina methylation manifests, EWAS Catalog resources, and BIOS Consortium meQTL/eQTM annotations.
+- Developed functions to compare EWAS results with previously reported EWAS and GWAS associations.
+- Integrated BEDTools-based nearest-gene annotation into the analytical workflow.
+
+### Research Codebase & Reproducibility
+- Reorganized and documented the research codebase, separating original thesis analyses, expanded analytical workflows, and exploratory development.
+- Standardized directory structures, file naming conventions, and script documentation to improve maintainability and reproducibility.
+- Developed directory-level README documentation describing analytical workflows, dependencies, and execution requirements.
+- Preserved historical analytical approaches and exploratory scripts to support methodological transparency and future research continuity.
+
+<!-- ## Key Findings
+
+To be determined! -->
+
+## Reflections 
+
+Revisiting this research after completing my [MPH thesis](./2025_fviii-vwf-ewas_thesis.html) has given me an opportunity to critically evaluate the assumptions underlying the original analysis and explore approaches better suited to heterogeneous epigenomic data. Investigating mixed-effects meta-analysis has strengthened my interest in statistical methodology, particularly how modeling decisions influence the interpretation and reproducibility of biological associations.
+
+Expanding the project has also involved developing an individual-level EWAS pipeline and reorganizing the broader analytical codebase. These experiences have reinforced the importance of reproducible, maintainable workflows that can support both immediate research questions and future methodological development.
+
