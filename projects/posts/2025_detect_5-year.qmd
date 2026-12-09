@@ -41,6 +41,7 @@ Building on the [DETECT 1-Year Pilot Evaluation](./2023_detect_1-year.html), thi
 - **Institution**: [University of Texas Health Science Center, School of Public Health (Dallas Campus)](https://sph.uth.edu/campuses/dallas)  
 - **PI**: [Dr. M. Brad Cannell](https://brad-cannell.github.io/)  
 - **Partners**: [MedStar Mobile Healthcare](https://www.medstar911.org/) & [Texas APS](https://www.dfps.state.tx.us/adult_protection/)  
+- **Project Website**: [DETECT Public Website] (https://detection-of-elder-abuse-through-emergency-care-technicians.netlify.app/)
 - **Data Timeframe**: July 2019 - May 2023  
 - **Project Involvement**: May 2024 - August 2025  
 - **Status**: Completed statistical analysis, reproducible Quarto pipeline, de-identified research data set, and scholarly manuscripts delivered to PI and clinical partners; manuscripts remain in internal coauthor review.
