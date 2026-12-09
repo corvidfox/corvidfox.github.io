@@ -2,9 +2,9 @@
 title: "About Morrí"
 # Placeholder I had until I got an actual headshot -- considering doing an artistic alternative
 # description: "This is Lucy, head of morale. She handles public relations. Morri handles the code. For now, we share the spotlight."
-description: "Cross-disciplinary insights driven by curiosity. Grounded in data, focused on results."
+description: "Quantitative epidemiology, computational genomics, and reproducible methods for understanding complex biomedical data."
 image: ./img/morri-headshot-croppedclose.jpg
-image-alt: "A photograph of a person with red-hair."
+image-alt: "A photograph of a person with red hair."
 about:
     template: trestles
     image-shape: round
@@ -25,48 +25,50 @@ about:
 
 ## Bio
 
-Hi — I’m Morrí, a data scientist with a clinical background, an MPH in progress, and a serious love of health data. I work at the intersection of epidemiology, bioinformatics, and analytics, building tools that make large, messy datasets more useful for research and public health. I’m mainly excited by omics, reproducibility, and clever ways to reduce human effort without sacrificing rigor.
+Hi — I’m Morrí, a quantitative epidemiologist and data scientist with an interdisciplinary background spanning biology, critical care nursing, and computational public health. My work focuses on building reproducible pipelines and applying statistical methods to messy, high-dimensional health data — with particular interests in multi-omics integration, computational genomics, and record linkage.
 
-Before pivoting to data science, I was a critical care nurse and educator — so I know my way around both a CRRT machine and a good data pipeline. My projects range from fuzzy-matching patient records across data sets, to meta-analyzing EWAS studies, to modeling viral phylogenies for vaccine strain selection.
+My path into research started in biology and took me through emergency response, critical care nursing, and epidemiology. Working at the bedside gave me a firsthand view of clinical heterogeneity and how easily fragmented real-world data — and poorly translated findings — can fail patients. Now, instead of running CRRT machines, I build tools that make large, complex datasets usable for research, from fuzzy-matching hundreds of thousands of patient records to meta-analyzing epigenome-wide association studies. Through that work, I’ve become deeply invested in the core methodological challenges of biomedical data: integrating heterogeneous sources, separating true biological signal from noise, and keeping computational workflows transparent and scalable.
 
-I care deeply about clarity, collaboration, and doing science that’s useful. I’d love to work on research teams, data-heavy health projects, or anything that needs solid analysis and a thoughtful partner.
+Above all, I care about scientific integrity and doing research that genuinely improves lives. I'm currently expanding my master's thesis on coagulation epigenetics for publication and collaborating on LLM-assisted record linkage methods, while looking to bring my clinical and quantitative background to academic research groups or mission-driven health teams tackling high-dimensional biological, epidemiological, or multi-omics data.
+
+**Currently working on:** Expanded Meta-Analysis of Epigenome-Wide Associations of Factor VIII and von Willebrand Factor Levels ([Project Page](./projects/posts/2027_fviii-vwf-ewas_expanded.html))
 
 ## Education
 
 - **_MPH_ in Epidemiology**, December 2025 
-  *[University of Texas Health Sciences Center, School of Public Health](https://sph.uth.edu/campuses/houston)* (*Houston, TX, USA*)\
+  *[University of Texas Health Science Center, School of Public Health](https://sph.uth.edu/campuses/houston)* (*Houston, TX, USA*)\
   **Certificate:** [Genomics & Bioinformatics](https://catalog.uth.edu/public-health/programs/graduate-certificates/genomics-bioinformatics/)\
   **Certificate:** [Data Science](https://catalog.uth.edu/public-health/programs/graduate-certificates/data-science/)\
-  **Thesis:** Epigenome-Wide Associations of Factor VIII and Von Willebrand Factor Levels (Pending publication, Meta-Analysis, [de Vries Lab](https://sph.uth.edu/research/research-labs/?lab=DBYQRrcen7C%2B0xL/F4sxVD2//fX56uR77SeG7E1SnlQ=))
+  **Thesis:** Epigenome-Wide Associations of Factor VIII and von Willebrand Factor Levels ([Project Page](./projects/posts/2025_fviii-vwf-ewas_thesis.html))
 
-- **_BSc_ in Nursing**, 2019  
+- **_BSc_ in Nursing**, 2019  (Summa Cum Laude)
   *[University of Texas at Arlington](https://www.uta.edu/academics/schools-colleges/conhi)* (*Arlington, TX, USA*)
 
-- **_BSc_ in Biology**, 2013  
+- **_BSc_ in Biology**, 2013  (Magna Cum Laude)
   *[University of Texas at Dallas](https://www.utdallas.edu/)* (*Richardson, TX, USA*)\  
   **Minor:** Sociology
 
 ## Work Experience
-- **Health Nurse Specialist**, February 2026 - Present
+- **Health Nurse Specialist**, February 2026 - June 2026
   *[Dallas County Health and Human Services, Communicable Disease/Epidemiology](https://www.dallascounty.org/departments/dchhs/communicable-diseases/)* (*Dallas, TX, USA*) \
-  - Lead a multidisciplinary epidemiology team for vaccine preventable disease, integrating clinical expertise with quantitative and operational decision-making.
-  - Support analytic work, protocol development, and quality improvement initiatives across the division.
-  - Serve as a liaison between clinical, epidemiologic, and bioinformatics groups to ensure consistent, data-driven public health practice.
+  - Coordinated daily operations for a six-person vaccine-preventable disease epidemiology team of nurses and epidemiologists, managing workload distribution, surveillance activities, and program timelines.
+  - Provided clinical and methodological support for infectious disease investigations, surveillance quality assurance, and epidemiologic projects.
+  - Led a cloud migration initiative (SharePoint/OneDrive) with HIPAA-compliant permissions and retention schedules, and developed standardized SOPs and training documentation to improve workflow reproducibility.
 
 - **Graduate Research Assistant**, February 2023 - August 2025
-  *[UTHealth Sciences Center, School of Public Health](https://sph.uth.edu/campuses/houston)* (*Houston, TX, USA*) \
+  *[UTHealth Science Center, School of Public Health, Dallas Campus](https://sph.uth.edu/campuses/dallas)* (*Dallas, TX, USA*) \
   - **PI:** [Dr. M. Brad Cannell](https://brad-cannell.github.io/)
-  - Contributed to public health research projects ([DETECT](https://github.com/brad-cannell/detect_fu_interviews_public), [DETECT-RPC](https://clinicaltrials.gov/study/NCT05958654), [Link2Care](https://github.com/corvidfox/link2care_public)), supporting the full data lifecycle — from collection and cleaning to analysis and reporting.
-  - Developed and implemented probabilistic fuzzy-matching techniques using the fastLink R package to link subject data across datasets lacking common identifiers.
-  - Drafted statistical analysis plans, IRB protocols, informed consent forms, and conducted statistical analyses in R. 
+  - Supported multiple NIH-funded public health research studies ([DETECT](https://github.com/brad-cannell/detect_fu_interviews_public), [DETECT-RPC](https://clinicaltrials.gov/study/NCT05958654), [Link2Care](https://github.com/corvidfox/link2care_public)) at varying stages of the research lifecycle — spanning data acquisition and cleaning, quality assurance, statistical analysis, and reporting.
+  - Developed and validated scalable probabilistic record-linkage workflows in R (`fastLink`), integrating and auditing >600,000 records across heterogeneous datasets lacking common identifiers.
+  - Prepared statistical analysis plans, conducted analyses in R, audited pipelines for reproducibility, and contributed to IRB protocols, informed consent forms, and manuscripts.
 
 - **Critical Care Travel Nurse**, March 2021 - December 2022  
   *[Travel Nurse Across America](https://tnaa.com/)* (*USA*) \
-  - Rapidly deployed to hospitals nationwide, delivering expert-level critical care in ICU and ED settings, managing complex cases across multiple specialties. 
-  - Led interdisciplinary teams, acted as Charge Nurse and educator, and routinely utilized advanced technologies (e.g. ECMO, IABP, CRRT, Impella, and Blakemore/Compass, etc.)   
+  - Delivered high-acuity critical care across Medical, Surgical-Trauma, Neuro, and Cardiothoracic ICUs and Emergency Departments nationwide.
+  - Led interdisciplinary teams as Charge Nurse and clinical educator, adapting rapidly across diverse hospital systems while managing advanced life-support modalities (ECMO, IABP, CRRT, Impella, and Blakemore/Compass).
 
 - **Registered Nurse (Residency)**, March 2020 - March 2021  
-  *[Rochester General Hospital](https://www.plano.gov/168/9-1-1-Public-Safety-Communications)* (*Rochester, NY, USA*)
+  *[Rochester General Hospital](https://www.rochesterregional.org/locations/hospitals/rochester)* (*Rochester, NY, USA*)
  
 - **Public Safety Communications Specialist**, February 2018 - February 2020  
   *[City of Plano](https://www.plano.gov/168/9-1-1-Public-Safety-Communications)* (*Plano, TX, USA*)
