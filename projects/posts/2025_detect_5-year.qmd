@@ -1,15 +1,15 @@
 ---
 title: "DETECT 5-Year Follow-Up Evaluation"
-description: "Extended public health informatics project analyzing the DETECT elder mistreatment screening tool embedded in EMS software. Developed a scalable fuzzy matching pipeline for fragmented APS records, linked across systems, and conducted stratified agreement and temporal trend analyses. Co-authored academic manuscript and mentored team members through high-volume data wrangling and linkage design."
-author: "Morrigan M."
+description: "Extended the DETECT elder mistreatment screening evaluation using approximately 92,000 EMS encounters and more than 500,000 APS records. Developed memory-efficient probabilistic record-linkage workflows in R, including extensive identifier standardization, de-duplication, and cross-system integration. Conducted stratified agreement and temporal trend analyses, co-authored a scholarly manuscript, and mentored a junior researcher in reproducible data processing and documentation."
+author: "Morrígan M."
 
 image: ../../img/project_imgs/logo_detect.png
 
 date: 2025-08-01
-date-modified: 2025-07-14
+date-modified: 2026-12-09
 
 categories: [
-  "R", "FastLink", 
+  "R", "fastLink", 
   "Public Health", "Elder Mistreatment", "EMS", "APS",
   "Record Linkage", "Data Cleaning", "Fuzzy Matching", "Reproducible Analysis",
   "Health Informatics", "Manuscript", "Data Analysis",
@@ -25,97 +25,121 @@ use_case: [
 product: ["Manuscript", "Exploratory Analysis"]
 domain: ["Academic Research", "Public Health", "Elder Mistreatment"]
 data_source: ["EMS", "APS"]
-post_type: ["Work Product", "Academic Research"]
+post_type: ["Work Product", "Academic Research", "Mentorship"]
 ml_type: []
 depth: ["Long"]
-tools: ["FastLink"]
+tools: ["Quarto", "GitHub"]
 
-r_pkgs: ["dplyr", "ggplot2", "patchwork", "consort", "tidyr", "janitor", "lubridate", "stringr", "forcats", "vctrs", "here", "data.table", "irr", "codebookr", "readxl"]
+r_pkgs: ["fastLink", "dplyr", "ggplot2", "patchwork", "consort", "tidyr", "janitor", "lubridate", "stringr", "forcats", "vctrs", "here", "data.table", "irr", "codebookr", "readxl"]
 py_pkgs: []
 ---
 
-# Project Summary
-This project was a continuation of [DETECT](./2023_detect_1-year.html), a screening questionnaire embedded in MedStar’s EMS electronic patient care record (ePCR) software designed to help medics identify potential elder mistreatment (EM). The analysis covered EMS records from **July 1, 2019 to May 31, 2023**, matched to Texas **Adult Protective Services (APS)** data (originally spread across 5 relational CSV files). The focus was to evaluate screening fidelity, reporting intent, and APS follow-through over a longer time horizon.
+## Project Summary
+Building on the [DETECT 1-Year Pilot Evaluation](./2023_detect_1-year.html), this project extended the analytical and record-linkage workflows to a larger, multi-year data set. The DETECT project developed an elder mistreatment screening questionnaire integrated into MedStar Mobile Healthcare's electronic patient care record (ePCR) system to help emergency medical services (EMS) personnel identify potential elder mistreatment (EM) among community-dwelling older adults. The analysis covered EMS records from **July 1, 2019 to May 31, 2023**, matched to Texas **Adult Protective Services (APS)** data (originally spread across 5 interconnected Excel source files). The evaluation examined screening and reporting fidelity, agreement with APS investigation outcomes, and temporal trends across the extended study period.
 
 - **Tool**: DETECT EM screening questionnaire  
-- **Institution**: [University of Texas Health Sciences Center, School of Public Health (Dallas Campus)](https://sph.uth.edu/campuses/dallas)  
+- **Institution**: [University of Texas Health Science Center, School of Public Health (Dallas Campus)](https://sph.uth.edu/campuses/dallas)  
 - **PI**: [Dr. M. Brad Cannell](https://brad-cannell.github.io/)  
 - **Partners**: [MedStar Mobile Healthcare](https://www.medstar911.org/) & [Texas APS](https://www.dfps.state.tx.us/adult_protection/)  
 - **Data Timeframe**: July 2019 - May 2023  
 - **Project Involvement**: May 2024 - August 2025  
-- **Status**: Analysis completed; manuscript in revision
+- **Status**: Completed statistical analysis, reproducible Quarto pipeline, de-identified research data set, and scholarly manuscripts delivered to PI and clinical partners; manuscripts remain in internal coauthor review.
 
-# Tech Stack & Project Constraints
+My primary responsibilities included APS data preparation, development of scalable probabilistic linkage workflows, cross-system integration, statistical analysis, and manuscript preparation. I also supported a junior colleague responsible for preparing the EMS data set.
 
-All work was completed on a **single local workstation** with no access to server-grade infrastructure or high-performance computing. This required careful memory optimization, modular workflow design, and rigorous reproducibility — particularly while managing over 500K APS records and 92K EMS records.
+## The Data Challenge
 
-## Core Tools & Libraries (R)
+Building on the linkage framework developed during the [one-year pilot](./2023_detect_1-year.html), this evaluation required integrating substantially larger EMS and Adult Protective Services data sets collected across multiple years.
+
+The APS data were distributed across five interconnected source files, with the primary client table containing more than 568,000 observations and approximately 378,000 existing client identifiers. Although these identifiers were intended to distinguish individual clients, inconsistencies and duplicate representations required additional reconciliation before reliable cross-system linkage could be performed.
+
+Preparing the data for probabilistic matching presented challenges beyond conventional cleaning. Names, addresses, dates, and geographic identifiers contained inconsistent formatting, misplaced information, incomplete values, and transcription errors. These inconsistencies could introduce misleading similarities or differences during record comparison.
+
+I developed a documented pre-processing workflow that combined systematic standardization with targeted manual review. Rather than indiscriminately removing problematic information, the workflow preserved potentially useful contextual details, separated address components, and flagged unresolved observations for subsequent evaluation.
+
+The resulting standardized data supported a memory-conscious, chunked probabilistic matching process designed to reconcile APS identities before linking individuals and events across the EMS and APS systems.
+
+### Tech Stack & Project Constraints
+
+The project involved approximately 92,000 EMS encounters and over 500,000 APS records containing sensitive identifying information. Processing these data sets on a **single local workstation**, without access to high-performance computing infrastructure, required careful management of memory and computational complexity.
+
+Because unrestricted pairwise comparisons can scale quadratically with the number of records, I developed a seven-part matching strategy that accounted for both computational limitations and differences in identifier completeness. Records with complete identifying information were randomly divided into two subsets, while records with missing identifiers were partitioned according to the affected fields. Following within-subset linkage and refinement, APS subsets were progressively incorporated into a unified data set through iterative probabilistic matching, with results cleaned and reconciled at each stage before incorporating subsequent subsets.
+
+### Core Tools & Libraries (R)
 
 - `tidyverse`, `here`, `janitor` — wrangling, reproducible structure  
 - `fastLink` — high-volume probabilistic record linkage  
 - `codebookr`, `data.table`, `readxl` — documentation and input handling  
-- `irr` — interrater reliability & agreement metrics  
+- `irr` — inter-rater reliability & agreement metrics  
 - `ggplot2`, `patchwork`, `consort` — statistical visualizations and diagrams
 
-## Collaboration & Cloud Tools
+### Collaboration & Cloud Tools
 
-- `GitHub` — team-based code development and versioning  
-- `OneDrive` — secure PHI-compliant cloud data storage  
-- `Quarto` — reproducible and annotated reports  
-- `Microsoft Word`, `Canva`, `Visio` — manuscript drafting and presentation
+- `GitHub` — version-controlled, team-based code development  
+- `OneDrive` — institution-managed storage and collaboration for restricted research data  
+- `Quarto` (`.qmd`) — narrative coding and reproducible reporting  
+- `Microsoft Word`, `Canva`, `Visio` — manuscript drafting and visual presentation (per PI request)
 
-# My Contributions
+## My Contributions
 
-## APS Data Cleaning & Standardization
-- Cleaned and validated APS subject identifiers
-- Applied USPS-linked ZIP validation and state-county mappings  
-- Parsed and restructured race/ethnicity and address strings
+### APS Data Cleaning & Standardization
+- Developed a comprehensive R pre-processing workflow for APS client records, standardizing identifying information across more than 568,000 observations.
+- Harmonized names, dates, geographic identifiers, and address components using systematic transformations and targeted manual review.
+- Validated ZIP/state combinations against USPS reference data and examined county and geographic inconsistencies.
+- Parsed complex address fields into standardized street, secondary-unit, PO box, and location-name components while preserving potentially useful original information.
+- Developed targeted correction procedures for ambiguous or malformed identifiers, documenting unresolved cases for subsequent linkage review.
+- Standardized common address terminology to reduce irrelevant string-distance variation during probabilistic matching.
 
-## Subject Identification & Deduplication
-- Performed within-set `fastLink` matching on APS data to form unique APS subject IDs  
-- Chunked matching by identifier completeness to manage memory constraints  
-- Reduced 378K APS identifiers to 370K deduplicated IDs (~2% reduction)
+### Subject Identification & De-duplication
+- Developed memory-efficient probabilistic matching workflows using `fastLink`, incorporating a seven-part partitioning strategy based on identifier completeness to reconcile potentially duplicated APS client records.
+- Evaluated matching-variable combinations and posterior probability distributions to establish thresholds for automated classification and targeted manual adjudication.
+- Reconciled within-subset matching results through iterative cross-subset matching and consolidation into unified person-level identifiers.
+- Reduced 378,418 original APS client identifiers to 370,958 inferred unique subject IDs (1.97% reduction).
+- Documented matching decisions and intermediate processing steps to support reproducibility and subsequent linkage validation.
+- Within-subset matches were subsequently refined and reconciled through cross-subset matching to produce unified person-level identifiers.
 
-## EMS–APS Linkage
-- Benchmarked cross-set matching variables and created optimized maps between EMS and APS subjects  
-- Built temporal linkage models connecting EMS responses to APS intakes and investigations  
-- Consolidated investigation-level allegations and standardized APS outcome flags 
+### EMS–APS Linkage
+- Evaluated cross-system matching variables and developed identifier mappings between EMS and APS subject records.  
+- Built temporal linkage models connecting EMS responses to APS intakes and investigations.
+- Consolidated investigation-level allegations and standardized APS outcome flags.
 
-## Subject-Level Data Construction
-- Consolidated demographic fields using reviewed heuristics (most common value, then first-in)  
-- Derived subject-level outcomes (e.g. any reported mistreatment)
+### Subject-Level Data Construction
+- Consolidated demographic information across repeated observations using documented rules for resolving conflicting values (most common value, then first-in). 
+- Derived subject-level outcomes (e.g., any reported mistreatment).
 
-## Analytical Work
-- Explored response patterns, demographic stratifications, and temporal trends  
-- Assessed agreement between screening results, medic intent, APS intake, and APS outcome  
-- Constructed multi-layer consort flow diagrams
+### Analytical Work
+- Explored response patterns, demographic stratification, and temporal trends.
+- Evaluated agreement between DETECT screening results, documented EMS reporting intentions, APS intake records, and investigation determinations.
+- Constructed multi-layer CONSORT flow diagrams.
 
-## Documentation & Mentorship
-- Authored full codebooks for derived data sets  
-- Co-authored academic manuscript (currently in revision)  
-- Mentored junior colleague in data wrangling, documentation, and writing process
+### Documentation, Mentorship, & Research Support
+- Developed reproducible Quarto workflows and comprehensive codebooks documenting derived data sets and analytical procedures.
+- Developed a de-identified analytical data set to support additional follow-up investigations by collaborating researchers.
+- Co-authored the scholarly manuscript, contributing to methodological documentation, statistical interpretation, and manuscript development.
+- Mentored a junior researcher in data pre-processing, reproducible documentation, and analytical workflows, including application of the EMS subject-identification methods developed during the one-year pilot.
 
-# Code Highlights
+## Code Highlights
 
-The MedStar data was cleaned and provided within-set subject IDs by a junior colleague, using the process I'd previously developed in the [DETECT 1-Year Pilot Evaluation](./2023_detect_1-year.html) project.
+The MedStar data were cleaned and provided within-set subject IDs by a junior colleague, using the process I'd previously developed in the [DETECT 1-Year Pilot Evaluation](./2023_detect_1-year.html) project.
 
-## Data Cleaning & ID Creation
+### Data Cleaning & ID Creation
 
 | File | Description |
 |------|-------------|
-| [`data_unique_person_01_aps_01_cleaning.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_01_cleaning.qmd) | APS cleaning & address standardization |
-| [`data_unique_person_01_aps_03_fl_chunk_cleaning.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_03_fl_chunk_cleaning.qmd) | Deduplicated APS fuzzy-match chunks |
-| [`data_unique_person_01_aps_04_fl_chunk_folding.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_04_fl_chunk_folding.qmd) | Merged final APS subject IDs |
+| [`data_unique_person_01_aps_01_cleaning.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_01_cleaning.qmd) | APS identifier cleaning & address standardization |
+| [`data_unique_person_01_aps_02_fl_chunk_generation.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_02_fl_chunk_generation.qmd) |	Matching-variable selection, missingness-based partitioning, and initial probabilistic linkage |
+| [`data_unique_person_01_aps_03_fl_chunk_cleaning.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_03_fl_chunk_cleaning.qmd) | Review and refinement of within-chunk matches |
+| [`data_unique_person_01_aps_04_fl_chunk_folding.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_04_fl_chunk_folding.qmd) | Cross-chunk reconciliation and unified APS subject ID generation |
 
-## EMS–APS Matching & Linkage
+### EMS–APS Matching & Linkage
 
 | File | Description |
 |------|-------------|
-| [`data_unique_person_02_ms-aps_01_fl_generation.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_02_ms-aps_01_fl_generation.qmd) | Cross-dataset fuzzy matching |
+| [`data_unique_person_02_ms-aps_01_fl_generation.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_02_ms-aps_01_fl_generation.qmd) | Cross-system fuzzy matching |
 | [`data_unique_person_02_ms-aps_02_fl_cleaning.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_02_ms-aps_02_fl_cleaning.qmd) | Map creation between ID tiers |
 | [`data_record_linkage_01_medstar_aps.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/record_linkage/data_record_linkage_01_medstar_aps.qmd) | Temporal linkage of EMS and APS investigations/intakes |
 
-## Analysis
+### Analysis
 
 | File | Focus | Description |
 |------|-------|-------------|
@@ -123,9 +147,16 @@ The MedStar data was cleaned and provided within-set subject IDs by a junior col
 | [`analysis_02_response_patterns.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/analysis/analysis_02_response_patterns.qmd) | Screening Responses | Stratified by demographics, intent, outcome |
 | [`analysis_03_agreement.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/analysis/analysis_03_agreement.qmd) | Agreement | Kappa, correlations across screening/reporting layers |
 | [`analysis_04_temporal_trends.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/analysis/analysis_04_temporal_trends.qmd) | Temporal Trends | Longitudinal patterns in screening and reporting |
-| [`analysis_05_consort_diagrams.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/analysis/analysis_05_consort_diagrams.qmd) | Cohort Flow | Multi-layer consort tables and diagrams |
+| [`analysis_05_consort_diagrams.qmd`](https://github.com/corvidfox/detect_fu_interviews_public/blob/main/analysis/analysis_05_consort_diagrams.qmd) | Cohort Flow | Multi-layer CONSORT tables and diagrams |
 
-# Reflections
+## Reflections
 
-This project pushed the limits of public health data infrastructure—requiring thoughtful deduplication, linkage theory, and scalable analysis under compute constraints. I developed chunked fuzzy matching workflows and robust mapping strategies to integrate fragmented APS records with EMS screening data. As a secondary author on the manuscript, I also mentored a junior colleague through the analysis and writing process—making this not just a technical milestone, but a leadership one.
+This project represented a substantial evolution of the record-linkage framework I first developed during the [DETECT one-year pilot](./2023_detect_1-year.html). Scaling the approach to hundreds of thousands of administrative records required more than computational optimization. It demanded careful attention to how identifying information was represented, how uncertainty was handled, and how matching decisions could be documented and reproduced.
 
+One of the most valuable lessons was that data preparation and probabilistic linkage cannot be treated as entirely separate problems. Decisions about standardization, missingness, and the preservation of contextual information directly influence the quality of subsequent matches.
+
+The project also gave me the opportunity to mentor a junior colleague through aspects of data preparation, documentation, and manuscript development. Supporting someone else's work while maintaining responsibility for my own analytical contributions strengthened my appreciation for clear, reproducible research workflows as a foundation for effective collaboration.
+
+The linked EMS–APS data set developed through this project subsequently served as the gold-standard reference for a collaborative study evaluating LLM-assisted record linkage. Drawing on the challenges encountered during its development, I also contributed methodological guidance and proposed approaches for using language models to automate identifier standardization, interpret contextual information, and support more adaptable record-linkage workflows. The resulting methods manuscript is currently in coauthor review.
+
+Together, these experiences reinforced my interest in developing computational methods that make complex biomedical and public health data more reliable, interpretable, and useful for scientific research.
