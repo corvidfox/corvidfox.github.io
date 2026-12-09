@@ -1,83 +1,104 @@
 ---
 title: "DETECT-RPC"
-description: "Multi-site randomized controlled trial evaluating DETECT-RPC, a revised elder mistreatment screening tool for primary care. Engaged with protocol and IRB development, EMR ETL planning, REDCap survey design, clinician training, and dashboard engineering. Coordinated across seven institutions."
-author: "Morrigan M."
+description: "Multi-site randomized controlled trial evaluating an adapted elder mistreatment screening tool for primary care. Contributed to study protocols, regulatory documentation, statistical planning, EHR integration design, REDCap instruments, and coordination between clinical and research teams across seven programs."
+author: "Morrígan M."
 
 image: ../../img/project_imgs/logo_detect_2023.png
 
 date: 2025-08-01
-date-modified: 2025-07-14
+date-modified: 2026-12-09
 
 categories: [
   "RCT", "REDCap", "Public Health", "Elder Mistreatment", "EHR/EMR", "Cerner", 
-  "EPIC", "Primary Care", "IRB", "Protocol Design", "Dashboard", 
-  "Health Informatics", "Work Product", "Academic Research"
+  "Epic", "Primary Care", "IRB", "Protocol Design", "Dashboard", 
+  "Health Informatics", "Work Product", "Academic Research", "Research Operations"
 ]
 
 # Filterable Meta-Data (Future Build)
-prog_lang: ["R"]
+prog_lang: ["R", "SQL"]
 doc_lang: ["English (EN)"]
 use_case: [
-  "Health Informatics", "Public Health", "RCT", "Protocol Design"
+  "Health Informatics", "Public Health", "RCT", "Protocol Design",
+  "Research Operations"
   ]
-product: ["Protocol Design", "Dashboard"]
+product: ["Protocol Design", "Dashboard", "Regulatory Documentation", "REDCap Instruments", "ETL Planning"]
 domain: ["Academic Research", "Public Health", "Elder Mistreatment"]
-data_source: ["Primary Care", "EMR/EHR", "Cerner", "EPIC"]
+data_source: ["Primary Care", "EMR/EHR", "Cerner", "Epic"]
 post_type: ["Work Product", "Academic Research"]
 ml_type: []
 depth: ["Long"]
-tools: ["REDCap"]
+tools: ["REDCap", "GitHub", "Quarto", "Canvas"]
 
 r_pkgs: []
 py_pkgs: []
 ---
 
-# Project Summary
+## Project Summary
 
-**DETECT-RPC** is a multi-site randomized controlled trial (RCT) evaluating a revised version of the DETECT elder mistreatment screening tool, adapted for use in primary care settings. The study spans seven home-based primary care programs across the U.S., with data collection ongoing. It includes both the RCT and qualitative follow-up interviews with patients, caregivers, and clinicians.
+**DETECT-RPC** is a multi-site randomized controlled trial (RCT) designed to evaluate a revised version of the DETECT elder mistreatment screening tool, adapted for home-based primary care settings.
 
+The study was designed to span seven clinical programs across the United States, combining screening implementation with qualitative follow-up interviews involving clinicians and patient-caregiver dyads. These components were intended to evaluate the tool's effectiveness, potential harms and benefits, and experiences of patients, caregivers, and clinicians.
+
+My involvement focused on the study's regulatory, operational, and data infrastructure development, including protocol documentation, statistical analysis planning, EHR data integration strategies, survey implementation, and coordination between participating clinical and research teams.
+
+- **Study Registration**: [ClinicalTrials.gov NCT05958654](https://clinicaltrials.gov/study/NCT05958654) 
 - **Tool**: DETECT-RPC screening instrument  
-- **Institution**: [UTHealth School of Public Health (Dallas Campus)](https://sph.uth.edu/campuses/dallas)  
+- **Institution**: [University of Texas Health Science Center, School of Public Health (Dallas Campus)](https://sph.uth.edu/campuses/dallas) 
 - **PI**: [Dr. M. Brad Cannell](https://brad-cannell.github.io/)  
-- **Partners**: Baylor College of Medicine, Johns Hopkins, UCSF, UAB, UTSW, UTHealth Houston (LBJ & UTP)  
-- **Study Registration**: [ClinicalTrials.gov NCT05958654](https://clinicaltrials.gov/study/NCT05958654?term=detect&rank=2)  
-- **Project Involvement**: Feb 2022 – Aug 2025  
-- **Status**: Active; data collection ongoing
+- **Partners**: Baylor College of Medicine, Johns Hopkins, UCSF, UAB, UTSW, UTHealth Houston (LBJ & UTP)
+- **Project Involvement**: Feb 2023 – Aug 2025  
+- **Status**: My research involvement concluded August 2025; protocol documentation, regulatory materials, REDCap instruments, and data infrastructure planning delivered.
 
-# Tech Stack & Infrastructure
+## The Data & Operational Challenge
+
+Implementing a standardized screening and longitudinal follow-up pipeline across seven independent home-based primary care programs presented substantial technical and operational hurdles long before patient enrollment began.
+
+Participating sites operated distinct instances of Epic and Cerner with differing local schemas, variable definitions, and institutional data-governance requirements. At the same time, home-based primary care clinicians faced tight visit constraints, requiring screening and referral workflows that could integrate smoothly into routine care without creating documentation burden.
+
+Addressing these challenges required designing cross-site data specifications, prototyping ETL and validation rules on synthetic data sets prior to live extract availability, and aligning clinical, regulatory, and analytical teams around a shared operational model.
+
+### Tech Stack & Infrastructure
 
 This project required cross-platform coordination, secure data handling, and scalable tooling across clinical and research environments.
 
-## Platforms & Systems
+### Platforms & Systems
 
 - `REDCap` — survey instrument design and deployment  
-- `CANVAS` — clinician training modules  
-- `GitHub` — collaborative code development  
-- `OneDrive` — secure PHI-compliant data storage  
-- `CERNER` & `EPIC` — EMR systems for ETL planning  
-- `Quarto`, `Microsoft Word`, `Visio`, `Canva` — reporting, documentation, and visual design
+- `Canvas` — clinician training modules  
+- `GitHub` / `GitHub Actions` — collaborative code development and scheduled dashboard updates
+- `OneDrive` — institution-managed storage and collaboration for restricted research data  
+- `Microsoft Word`, `Canva`, `Visio` — documentation and visual presentation (per PI request)
+- `CERNER` & `Epic` — EMR systems for ETL planning  
+- `Quarto` (`.qmd`) — narrative coding and reproducible reporting  
 
-# My Contributions
+## My Contributions
 
-## Protocol & IRB Development
-- Co-authored IRB protocols and informed consent documents  
-- Drafted internal SOPs and statistical analysis plans  
-- Drafted selection screening instruments and study methods
+### Protocol, Regulatory, & Statistical Planning
+- Co-authored internal study protocols, IRB submissions, and informed consent documentation.
+- Developed internal standard operating procedures, study planning documents, and supporting regulatory materials.
+- Contributed to statistical analysis planning and discussions regarding study design and analytical requirements.
+- Supported preparation of NIH Research Performance Progress Reports (RPPRs).
 
-## Data Infrastructure & ETL Planning  
-- Assisted with design of ETL pipeline for EMR data from CERNER and EPIC systems  
-- Coordinated data governance and PHI compliance across sites
+### Data Infrastructure & EHR Integration Planning  
+- Collaborated on the design of a proposed ETL pipeline utilizing R and SQL to integrate EHR extracts from participating clinical systems, including Epic and Cerner.
+- Prototyped and evaluated R-based data integration and validation approaches using publicly available and synthetic data sets informed by partner-provided schemas.
+- Contributed to data acquisition planning, data use agreement discussions, and requirements for secure cross-institutional data exchange.
 
-## Recruitment & Tracking Systems
-- Assisted with build of in-house dashboards for recruitment and subject tracking  
-- Designed REDCap survey instruments for caregivers, patients, and clinicians  
-- Assisted with creation of recruitment materials and clinician training content (CANVAS)
+### Recruitment, Survey, & Qualitative Research Infrastructure
+- Developed REDCap instruments supporting patient-caregiver dyad follow-up interviews.
+- Contributed to the development of interview questions for patient-caregiver dyads and participating clinicians.
+- Supported development of recruitment materials and clinician training content.
 
-## Team Coordination & Mentorship  
-- Interfaced with Co-Investigators across seven institutions  
-- Supported junior team members in dashboard development, IRB and compliance documentation, and survey design  
+### Multi-site Coordination, Research Operations, & Mentorship
+- Leveraged clinical nursing background to facilitate communication between clinical site champions, practicing clinicians, and the central research team across seven participating clinical programs.
+- Mentored a junior researcher in developing R-based Quarto dashboards for recruitment and participant tracking, providing guidance on debugging, scheduled updates, and code maintainability.
+- Supported dashboard documentation, maintenance hand-off, and subsequent troubleshooting to facilitate continuity across team members.
+- Assisted junior team members with survey implementation and regulatory documentation.
 
-# Reflections
+## Reflections
 
-This project represents a full-spectrum research experience—from protocol design to infrastructure planning and stakeholder coordination. I helped architect the data pipeline, design recruitment and survey tools, and build reproducible workflows across multiple institutions. DETECT-RPC is a model for how public health research can scale across clinical systems while maintaining rigor, privacy, and clarity.
+DETECT-RPC provided an opportunity to work across the clinical, regulatory, and technical dimensions of multi-site research. My responsibilities ranged from developing study documentation and qualitative interview instruments to prototyping EHR integration strategies and coordinating with clinical teams across participating institutions.
 
+One of the most valuable aspects of this experience was working at the interface between clinical practice and research design. Translating study requirements into workflows that could function across different healthcare systems required understanding not only the research objectives, but also the operational constraints faced by clinicians and participating sites. I also supported junior researchers in developing and maintaining technical tools, reinforcing the importance of clear documentation and knowledge transfer.
+
+The project strengthened my interest in the methodological foundations of health research, particularly the importance of clearly defined data requirements, thoughtful integration strategies, and communication between clinical and analytical teams. The experience reinforced how much successful research depends on decisions made long before data collection begins, from defining analytical requirements to establishing workable processes for data acquisition, integration, and collaboration.
