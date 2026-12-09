@@ -35,7 +35,7 @@ py_pkgs: []
 
 ## Project Summary
 
-**DETECT-RPC** is a multi-site randomized controlled trial (RCT) designed to evaluate a revised version of the DETECT elder mistreatment screening tool, adapted for home-based primary care settings.
+**DETECT-RPC** is a multi-site randomized controlled trial (RCT) designed to evaluate a revised version of the [DETECT](./2025_detect_5-year.html) elder mistreatment screening tool, adapted for home-based primary care settings.
 
 The study was designed to span seven clinical programs across the United States, combining screening implementation with qualitative follow-up interviews involving clinicians and patient-caregiver dyads. These components were intended to evaluate the tool's effectiveness, potential harms and benefits, and experiences of patients, caregivers, and clinicians.
 
