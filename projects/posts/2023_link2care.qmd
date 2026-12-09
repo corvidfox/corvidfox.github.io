@@ -71,7 +71,7 @@ Working with data exported from QDS, REDCap, Excel, SPSS, and SAS, I developed r
 - Restructured delayed discounting task (DDT), arrest, and bridge session data into standardized longitudinal formats organized by participant and study visit (long format).
 - Evaluated and validated date windows against study protocols to improve temporal consistency.
 - Developed documented pre-processing workflows to support reproducibility and subsequent integration.
-- **Documentation:** [Preprocessing QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd)
+- **Documentation:** [Pre-processing QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd)
 
 ### Variable Harmonization & Metadata Mapping
 - Extracted and consolidated variable metadata from heterogeneous source files.
