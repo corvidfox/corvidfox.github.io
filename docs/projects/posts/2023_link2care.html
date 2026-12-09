@@ -2,20 +2,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Morrigan M.">
+<meta name="author" content="Morrígan M.">
 <meta name="dcterms.date" content="2024-01-22">
-<meta name="description" content="Rebuilt and documented a fragmented dataset for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final dataset included 1,606 subjects and 1,129 variables.">
+<meta name="description" content="Rebuilt and documented a fragmented data set for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final data set included 1,606 subjects and 1,129 variables.">
 
-<title>Link2Care RCT: Data Rescue for a Multi-Modal Intervention Study – Data Science &amp; Bioinformatics Portfolio</title>
+<title>Link2Care RCT: Data Rescue and Reproducible Research Pipelines – Data Science &amp; Bioinformatics Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -40,14 +46,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-ca131377d38971f765fa5a67f280c60e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6862fb8756a2e26e30ee2386d1014f83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -308,16 +314,17 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#project-summary" id="toc-project-summary" class="nav-link active" data-scroll-target="#project-summary">Project Summary</a></li>
-  <li><a href="#tech-stack-constraints" id="toc-tech-stack-constraints" class="nav-link" data-scroll-target="#tech-stack-constraints">Tech Stack &amp; Constraints</a>
+  <li><a href="#the-data-challenge" id="toc-the-data-challenge" class="nav-link" data-scroll-target="#the-data-challenge">The Data Challenge</a>
   <ul class="collapse">
+  <li><a href="#tech-stack-constraints" id="toc-tech-stack-constraints" class="nav-link" data-scroll-target="#tech-stack-constraints">Tech Stack &amp; Constraints</a></li>
   <li><a href="#core-tools-libraries-r" id="toc-core-tools-libraries-r" class="nav-link" data-scroll-target="#core-tools-libraries-r">Core Tools &amp; Libraries (R)</a></li>
   </ul></li>
   <li><a href="#my-contributions" id="toc-my-contributions" class="nav-link" data-scroll-target="#my-contributions">My Contributions</a>
   <ul class="collapse">
-  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing">Data Preprocessing</a></li>
-  <li><a href="#metadata-mapping" id="toc-metadata-mapping" class="nav-link" data-scroll-target="#metadata-mapping">Metadata Mapping</a></li>
+  <li><a href="#data-pre-processing-restructuring" id="toc-data-pre-processing-restructuring" class="nav-link" data-scroll-target="#data-pre-processing-restructuring">Data Pre-processing &amp; Restructuring</a></li>
+  <li><a href="#variable-harmonization-metadata-mapping" id="toc-variable-harmonization-metadata-mapping" class="nav-link" data-scroll-target="#variable-harmonization-metadata-mapping">Variable Harmonization &amp; Metadata Mapping</a></li>
   <li><a href="#data-integration-cleaning" id="toc-data-integration-cleaning" class="nav-link" data-scroll-target="#data-integration-cleaning">Data Integration &amp; Cleaning</a></li>
-  <li><a href="#documentation-codebook" id="toc-documentation-codebook" class="nav-link" data-scroll-target="#documentation-codebook">Documentation &amp; Codebook</a></li>
+  <li><a href="#documentation-codebook-development" id="toc-documentation-codebook-development" class="nav-link" data-scroll-target="#documentation-codebook-development">Documentation &amp; Codebook Development</a></li>
   </ul></li>
   <li><a href="#reflections" id="toc-reflections" class="nav-link" data-scroll-target="#reflections">Reflections</a></li>
   </ul>
@@ -329,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Link2Care RCT: Data Rescue for a Multi-Modal Intervention Study</h1>
+<h1 class="title">Link2Care RCT: Data Rescue and Reproducible Research Pipelines</h1>
   <div class="quarto-categories">
     <div class="quarto-category">R</div>
     <div class="quarto-category">REDCap</div>
@@ -352,7 +359,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Rebuilt and documented a fragmented dataset for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final dataset included 1,606 subjects and 1,129 variables.
+    Rebuilt and documented a fragmented data set for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final data set included 1,606 subjects and 1,129 variables.
   </div>
 </div>
 
@@ -362,7 +369,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Morrigan M. </p>
+             <p>Morrígan M. </p>
           </div>
   </div>
     
@@ -376,7 +383,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">July 14, 2025</p>
+      <p class="date-modified">December 9, 2025</p>
     </div>
   </div>
     
@@ -387,9 +394,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-summary" class="level1">
-<h1>Project Summary</h1>
-<p><strong>Link2Care</strong> was a multi-year randomized controlled trial (RCT) aimed at reducing re-incarceration and improving health outcomes among homeless adults recently released from jail. The study leveraged mobile technology and case management to connect participants with healthcare and social services. Data collection spanned <strong>April 2018 to May 2023</strong>, with multiple modalities and formats across hundreds of variables.</p>
+<section id="project-summary" class="level2">
+<h2 class="anchored" data-anchor-id="project-summary">Project Summary</h2>
+<p><strong>Link2Care</strong> was a multi-year randomized controlled trial (RCT) aimed at reducing re-incarceration and improving health outcomes among homeless adults recently released from jail. The study leveraged mobile technology and case management to connect participants with healthcare and social services.</p>
 <ul>
 <li><strong>Study Registration</strong>: <a href="https://clinicaltrials.gov/study/NCT03399500?term=link2care&amp;rank=3">ClinicalTrials.gov NCT03399500</a><br>
 </li>
@@ -399,18 +406,27 @@ ul.task-list li input[type="checkbox"] {
 </li>
 <li><strong>Study Lead PIs</strong>: <a href="https://medicine.ouhsc.edu/academic-departments/family-and-preventive-medicine/faculty/michael-s-businelle-phd">Dr.&nbsp;Michael Businelle</a>, <a href="https://mmhpi.org/staff/jennifer-gonzalez/">Dr.&nbsp;Jennifer Reingle Gonzalez</a><br>
 </li>
-<li><strong>Project Involvement</strong>: Sep 2023 - Jan 2024<br>
+<li><strong>Objective</strong>: Reconstruct, harmonize, and document these fragmented data sets into a consistent, analysis-ready research resource</li>
+<li><strong>Data Time-frame</strong>: April 2018 - May 2023<br>
+</li>
+<li><strong>Project Involvement</strong>: Sept 2023 - Jan 2024<br>
 </li>
 <li><strong>Status</strong>: Data reconstruction completed; reporting handled by other team members</li>
 </ul>
 </section>
-<section id="tech-stack-constraints" class="level1">
-<h1>Tech Stack &amp; Constraints</h1>
-<p>This project involved rescuing a fragmented dataset collected via <strong>QDS</strong>, <strong>REDCap</strong>, and <strong>Excel</strong> along with data files that were pre-processed with <strong>SPSS</strong> and <strong>SAS</strong> - with minimal validation and inconsistent variable naming. Despite the complexity, all work was completed on a <strong>local workstation</strong> with reproducible outputs and documentation.</p>
-<section id="core-tools-libraries-r" class="level2">
-<h2 class="anchored" data-anchor-id="core-tools-libraries-r">Core Tools &amp; Libraries (R)</h2>
+<section id="the-data-challenge" class="level2">
+<h2 class="anchored" data-anchor-id="the-data-challenge">The Data Challenge</h2>
+<p>By the time I joined the project, several years of data collection had produced a fragmented collection of data sets with inconsistent naming conventions, overlapping variables, and different organizational structures.</p>
+<p>Data originated from multiple collection platforms, including QDS and REDCap, alongside Excel files and data sets previously processed using SPSS and SAS. These sources differed in their variable definitions, formatting, and documentation, complicating efforts to consolidate them into a single analytical resource.</p>
+<p>The central challenge was not simply combining files: it was establishing a consistent representation of the underlying study data while preserving the information necessary to trace variables back to their original sources and reproduce the transformations applied to them.</p>
+<section id="tech-stack-constraints" class="level3">
+<h3 class="anchored" data-anchor-id="tech-stack-constraints">Tech Stack &amp; Constraints</h3>
+<p>This project involved rescuing a fragmented data set collected via <strong>QDS</strong>, <strong>REDCap</strong>, and <strong>Excel</strong> along with data files that were pre-processed with <strong>SPSS</strong> and <strong>SAS</strong> - with minimal validation and inconsistent variable naming. Despite the complexity, all work was completed on a <strong>local workstation</strong> with reproducible outputs and documentation.</p>
+</section>
+<section id="core-tools-libraries-r" class="level3">
+<h3 class="anchored" data-anchor-id="core-tools-libraries-r">Core Tools &amp; Libraries (R)</h3>
 <ul>
-<li><code>tidyverse</code>, <code>lubridate</code>, <code>stringr</code>, <code>dplyr</code>, <code>purrr</code>, <code>readr</code>, <code>readxl</code>, <code>openxlsx</code>, <code>haven</code>, <code>here</code><br>
+<li><code>tidyverse</code> (<code>lubridate</code>, <code>stringr</code>, <code>dplyr</code>, <code>purrr</code>, <code>readr</code>), <code>readxl</code>, <code>openxlsx</code>, <code>haven</code>, <code>here</code><br>
 </li>
 <li><code>codebookr</code> — used to generate a full codebook from a custom metadata CSV<br>
 </li>
@@ -418,55 +434,56 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="my-contributions" class="level1">
-<h1>My Contributions</h1>
-<section id="data-preprocessing" class="level2">
-<h2 class="anchored" data-anchor-id="data-preprocessing">Data Preprocessing</h2>
+<section id="my-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="my-contributions">My Contributions</h2>
+<p>Working with data exported from QDS, REDCap, Excel, SPSS, and SAS, I developed reproducible R workflows to standardize variables, reconcile overlapping information, restructure longitudinal observations, and integrate study records. The resulting data set contained 1,606 participant records and 1,129 variables, accompanied by standardized metadata, a comprehensive codebook, and documented processing workflows.</p>
+<section id="data-pre-processing-restructuring" class="level3">
+<h3 class="anchored" data-anchor-id="data-pre-processing-restructuring">Data Pre-processing &amp; Restructuring</h3>
 <ul>
-<li>Restructured delayed discount task (DDT), arrest, and bridge session data into long format (Subject-Visit)</li>
-<li>Validated date windows against study protocols<br>
-</li>
-<li><a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd">Preprocessing QMD</a></li>
+<li>Restructured delayed discounting task (DDT), arrest, and bridge session data into standardized longitudinal formats organized by participant and study visit (long format).</li>
+<li>Evaluated and validated date windows against study protocols to improve temporal consistency.</li>
+<li>Developed documented pre-processing workflows to support reproducibility and subsequent integration.</li>
+<li><strong>Documentation:</strong> <a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd">Preprocessing QMD</a></li>
 </ul>
 </section>
-<section id="metadata-mapping" class="level2">
-<h2 class="anchored" data-anchor-id="metadata-mapping">Metadata Mapping</h2>
+<section id="variable-harmonization-metadata-mapping" class="level3">
+<h3 class="anchored" data-anchor-id="variable-harmonization-metadata-mapping">Variable Harmonization &amp; Metadata Mapping</h3>
 <ul>
-<li>Extracted variable metadata across disparate files<br>
-</li>
-<li>Created a unified variable map to standardize naming and selection<br>
-</li>
-<li><a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_02_map_variables.qmd">Variable Map QMD</a></li>
+<li>Extracted and consolidated variable metadata from heterogeneous source files.</li>
+<li>Developed a unified variable map to standardize naming conventions, identify corresponding fields, and guide variable selection.</li>
+<li>Established consistent metadata structures to support data set integration and codebook generation.</li>
+<li><strong>Documentation:</strong> <a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_02_map_variables.qmd">Variable Map QMD</a></li>
 </ul>
 </section>
-<section id="data-integration-cleaning" class="level2">
-<h2 class="anchored" data-anchor-id="data-integration-cleaning">Data Integration &amp; Cleaning</h2>
+<section id="data-integration-cleaning" class="level3">
+<h3 class="anchored" data-anchor-id="data-integration-cleaning">Data Integration &amp; Cleaning</h3>
 <ul>
-<li>Combined datasets into a wide-format structure (1,606 subjects × 1,129 variables, one subject per row)<br>
-</li>
-<li>Deduplicated records and consolidated overlapping variables<br>
-</li>
+<li>Integrated datasets into a consolidated, participant-level structure (wide format) containing <strong>1,606 records and 1,129 variables</strong>.</li>
+<li>Identified and resolved duplicate records and overlapping variables during integration.</li>
+<li>Developed reproducible R workflows for data set combination, derived-variable calculations, and postprocessing.</li>
+<li><strong>Documentation:</strong>
+<ul>
 <li><a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_03_combining.qmd">Combining QMD</a><br>
 </li>
 <li><a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_04_calculating.qmd">Calculating QMD</a><br>
 </li>
 <li><a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_05_post_processing.qmd">Post-Processing QMD</a></li>
+</ul></li>
 </ul>
 </section>
-<section id="documentation-codebook" class="level2">
-<h2 class="anchored" data-anchor-id="documentation-codebook">Documentation &amp; Codebook</h2>
+<section id="documentation-codebook-development" class="level3">
+<h3 class="anchored" data-anchor-id="documentation-codebook-development">Documentation &amp; Codebook Development</h3>
 <ul>
-<li>Generated a full codebook using <code>codebookr</code> and the metadata CSV<br>
+<li>Generated a full codebook using <a href="https://brad-cannell.github.io/codebookr/"><code>codebookr</code></a> and the metadata CSV<br>
 </li>
-<li><a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_06_codebookr.qmd">Codebook QMD</a><br>
-</li>
-<li>Workflow of using a CSV for attribute metadata later incorporated into the <code>codebookr</code> package (though not formally credited)</li>
+<li>Designed a CSV-driven metadata workflow for batch-assigning variable attributes, a pattern subsequently adopted into the R <a href="https://brad-cannell.github.io/codebookr/"><code>codebookr</code></a> package</li>
+<li><strong>Documentation:</strong> <a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_06_codebookr.qmd">Codebook QMD</a></li>
 </ul>
 </section>
 </section>
-<section id="reflections" class="level1">
-<h1>Reflections</h1>
-<p>This project was a masterclass in data triage. I stepped into a fragmented, multi-format dataset with no validation and rebuilt it into a clean, analyzable structure. While my contributions weren’t reflected in the final repository or publications, the reproducible pipeline I created was used to validate and replicate the final outputs. I’m proud of the work—and the resilience it took to do it right.</p>
+<section id="reflections" class="level2">
+<h2 class="anchored" data-anchor-id="reflections">Reflections</h2>
+<p>This project was a masterclass in data triage. Stepping into a fragmented, multi-format data set with minimal validation required systematic auditing to rebuild it into a clean, analysis-ready structure. The resulting reproducible pipeline served as an independent benchmark to validate downstream study outputs—reinforcing how critical transparent data engineering is before any statistical modeling begins.</p>
 
 
 </section>
@@ -536,13 +553,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

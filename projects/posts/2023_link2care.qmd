@@ -1,12 +1,12 @@
 ---
-title: "Link2Care RCT: Data Rescue for a Multi-Modal Intervention Study"
-description: "Rebuilt and documented a fragmented dataset for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final dataset included 1,606 subjects and 1,129 variables."
-author: "Morrigan M."
+title: "Link2Care RCT: Data Rescue and Reproducible Research Pipelines"
+description: "Reconstructed and harmonized fragmented research data from Link2Care, a randomized controlled trial investigating health and housing outcomes among formerly incarcerated adults experiencing homelessness. Integrated heterogeneous data sources (QDS, REDCap, Excel, SPSS, SAS), developed reproducible R pipelines, and generated comprehensive variable documentation. The resulting analysis-ready data set contained 1,606 participants and 1,129 variables."
+author: "Morrígan M."
 
 image: ../../img/project_imgs/link2care.png
 
 date: 2024-01-22
-date-modified: 2025-07-14
+date-modified: 2025-12-09
 
 categories: [
   "R", "REDCap", "SPSS", "SAS", "RCT",
@@ -27,57 +27,73 @@ data_source: ["REDCap", "QDS"]
 post_type: ["Work Product", "Academic Research"]
 ml_type: []
 depth: ["Long"]
-tools: []
+tools: ["Quarto", "GitHub"]
 
 r_pkgs: ["dplyr", "purrr", "tidyr", "lubridate", "stringr", "here", "readr", "codebookr", "readxl", "openxlsx", "haven"]
 py_pkgs: []
 ---
 
-# Project Summary
-**Link2Care** was a multi-year randomized controlled trial (RCT) aimed at reducing re-incarceration and improving health outcomes among homeless adults recently released from jail. The study leveraged mobile technology and case management to connect participants with healthcare and social services. Data collection spanned **April 2018 to May 2023**, with multiple modalities and formats across hundreds of variables.
+## Project Summary
+**Link2Care** was a multi-year randomized controlled trial (RCT) aimed at reducing re-incarceration and improving health outcomes among recently incarcerated adults experiencing homelessness. The study leveraged mobile technology and case management to connect participants with healthcare and social services. 
 
 - **Study Registration**: [ClinicalTrials.gov NCT03399500](https://clinicaltrials.gov/study/NCT03399500?term=link2care&rank=3)  
-- **Institution**: [UTHealth School of Public Health (Dallas Campus)](https://sph.uth.edu/campuses/dallas)  
+- **Institution**: [University of Texas Health Science Center, School of Public Health (Dallas Campus)](https://sph.uth.edu/campuses/dallas) 
 - **My PI**: [Dr. M. Brad Cannell](https://brad-cannell.github.io/)  
 - **Study Lead PIs**: [Dr. Michael Businelle](https://medicine.ouhsc.edu/academic-departments/family-and-preventive-medicine/faculty/michael-s-businelle-phd), [Dr. Jennifer Reingle Gonzalez](https://mmhpi.org/staff/jennifer-gonzalez/)  
-- **Project Involvement**: Sep 2023 - Jan 2024  
+- **Objective**: Reconstruct, harmonize, and document these fragmented data sets into a consistent, analysis-ready research resource
+- **Data Timeframe**: April 2018 - May 2023  
+- **Project Involvement**: Sept 2023 - Jan 2024  
 - **Status**: Data reconstruction completed; reporting handled by other team members
 
-# Tech Stack & Constraints
+## The Data Challenge
 
-This project involved rescuing a fragmented dataset collected via **QDS**, **REDCap**, and **Excel** along with data files that were pre-processed with **SPSS** and **SAS** - with minimal validation and inconsistent variable naming. Despite the complexity, all work was completed on a **local workstation** with reproducible outputs and documentation.
+By the time I joined the project, several years of data collection had produced a fragmented collection of data sets with inconsistent naming conventions, overlapping variables, and different organizational structures.
 
-## Core Tools & Libraries (R)
+Data originated from multiple collection platforms, including QDS and REDCap, alongside Excel files and data sets previously processed using SPSS and SAS. These sources differed in their variable definitions, formatting, and documentation, complicating efforts to consolidate them into a single analytical resource.
 
-- `tidyverse`, `lubridate`, `stringr`, `dplyr`, `purrr`, `readr`, `readxl`, `openxlsx`, `haven`, `here`  
+The central challenge was not simply combining files: it was establishing a consistent representation of the underlying study data while preserving the information necessary to trace variables back to their original sources and reproduce the transformations applied to them.
+
+### Tech Stack & Constraints
+
+All data rescue, auditing, and documentation workflows were executed reproducibly on a **single local workstation**, accommodating strict data-privacy constraints without cloud compute infrastructure.
+
+### Core Tools & Libraries (R)
+
+- `tidyverse` (`lubridate`, `stringr`, `dplyr`, `purrr`, `readr`), `readxl`, `openxlsx`, `haven`, `here`  
 - `codebookr` — used to generate a full codebook from a custom metadata CSV  
 - `Quarto` — narrative-style documentation and reproducible reporting
 
-# My Contributions
+## My Contributions
 
-## Data Preprocessing
-- Restructured delayed discount task (DDT), arrest, and bridge session data into long format (Subject-Visit)
-- Validated date windows against study protocols  
-- [Preprocessing QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd)
+Working with data exported from QDS, REDCap, Excel, SPSS, and SAS, I developed reproducible R workflows to standardize variables, reconcile overlapping information, restructure longitudinal observations, and integrate study records. The resulting data set contained 1,606 participant records and 1,129 variables, accompanied by standardized metadata, a comprehensive codebook, and documented processing workflows.
 
-## Metadata Mapping
-- Extracted variable metadata across disparate files  
-- Created a unified variable map to standardize naming and selection  
-- [Variable Map QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_02_map_variables.qmd)
+### Data Pre-processing & Restructuring
+- Restructured delayed discounting task (DDT), arrest, and bridge session data into standardized longitudinal formats organized by participant and study visit (long format).
+- Evaluated and validated date windows against study protocols to improve temporal consistency.
+- Developed documented pre-processing workflows to support reproducibility and subsequent integration.
+- **Documentation:** [Preprocessing QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd)
 
-## Data Integration & Cleaning
-- Combined datasets into a wide-format structure (1,606 subjects × 1,129 variables, one subject per row)  
-- Deduplicated records and consolidated overlapping variables  
-- [Combining QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_03_combining.qmd)  
-- [Calculating QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_04_calculating.qmd)  
-- [Post-Processing QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_05_post_processing.qmd)
+### Variable Harmonization & Metadata Mapping
+- Extracted and consolidated variable metadata from heterogeneous source files.
+- Developed a unified variable map to standardize naming conventions, identify corresponding fields, and guide variable selection.
+- Established consistent metadata structures to support data set integration and codebook generation. 
+- **Documentation:** [Variable Map QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_02_map_variables.qmd)
 
-## Documentation & Codebook
-- Generated a full codebook using `codebookr` and the metadata CSV  
-- [Codebook QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_06_codebookr.qmd)  
-- Workflow of using a CSV for attribute metadata later incorporated into the `codebookr` package (though not formally credited)
+### Data Integration & Cleaning
+- Integrated data sets into a consolidated, participant-level structure (wide format) containing **1,606 records and 1,129 variables**.
+- Identified and resolved duplicate records and overlapping variables during integration.
+- Developed reproducible R workflows for data set combination, derived-variable calculations, and post-processing.
+- **Documentation:** 
+  - [Combining QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_03_combining.qmd)  
+  - [Calculating QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_04_calculating.qmd)  
+  - [Post-Processing QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_05_post_processing.qmd)
 
-# Reflections
+### Documentation & Codebook Development
+- Generated a full codebook using [`codebookr`](https://brad-cannell.github.io/codebookr/) and the metadata CSV  
+- Designed a CSV-driven metadata workflow for batch-assigning variable attributes, a pattern subsequently adopted into the R [`codebookr`](https://brad-cannell.github.io/codebookr/) package
+- **Documentation:** [Codebook QMD](https://github.com/corvidfox/link2care_public/blob/master/data_survey_06_codebookr.qmd)  
 
-This project was a masterclass in data triage. I stepped into a fragmented, multi-format dataset with no validation and rebuilt it into a clean, analyzable structure. While my contributions weren’t reflected in the final repository or publications, the reproducible pipeline I created was used to validate and replicate the final outputs. I’m proud of the work—and the resilience it took to do it right.
+## Reflections
+
+This project was a masterclass in data triage. Stepping into a fragmented, multi-format data set with minimal validation required systematic auditing to rebuild it into a clean, analysis-ready structure. The resulting reproducible pipeline served as an independent benchmark to validate downstream study outputs—reinforcing how critical transparent data engineering is before any statistical modeling begins.
 
