@@ -2,20 +2,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Morrigan M.">
+<meta name="author" content="Morrígan M.">
 <meta name="dcterms.date" content="2025-08-01">
-<meta name="description" content="Multi-site randomized controlled trial evaluating DETECT-RPC, a revised elder mistreatment screening tool for primary care. Engaged with protocol and IRB development, EMR ETL planning, REDCap survey design, clinician training, and dashboard engineering. Coordinated across seven institutions.">
+<meta name="description" content="Multi-site randomized controlled trial evaluating an adapted elder mistreatment screening tool for primary care. Contributed to study protocols, regulatory documentation, statistical planning, EHR integration design, REDCap instruments, and coordination between clinical and research teams across seven programs.">
 
 <title>DETECT-RPC – Data Science &amp; Bioinformatics Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -40,14 +46,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-ca131377d38971f765fa5a67f280c60e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6862fb8756a2e26e30ee2386d1014f83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -308,16 +314,17 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#project-summary" id="toc-project-summary" class="nav-link active" data-scroll-target="#project-summary">Project Summary</a></li>
-  <li><a href="#tech-stack-infrastructure" id="toc-tech-stack-infrastructure" class="nav-link" data-scroll-target="#tech-stack-infrastructure">Tech Stack &amp; Infrastructure</a>
+  <li><a href="#the-data-operational-challenge" id="toc-the-data-operational-challenge" class="nav-link" data-scroll-target="#the-data-operational-challenge">The Data &amp; Operational Challenge</a>
   <ul class="collapse">
+  <li><a href="#tech-stack-infrastructure" id="toc-tech-stack-infrastructure" class="nav-link" data-scroll-target="#tech-stack-infrastructure">Tech Stack &amp; Infrastructure</a></li>
   <li><a href="#platforms-systems" id="toc-platforms-systems" class="nav-link" data-scroll-target="#platforms-systems">Platforms &amp; Systems</a></li>
   </ul></li>
   <li><a href="#my-contributions" id="toc-my-contributions" class="nav-link" data-scroll-target="#my-contributions">My Contributions</a>
   <ul class="collapse">
-  <li><a href="#protocol-irb-development" id="toc-protocol-irb-development" class="nav-link" data-scroll-target="#protocol-irb-development">Protocol &amp; IRB Development</a></li>
-  <li><a href="#data-infrastructure-etl-planning" id="toc-data-infrastructure-etl-planning" class="nav-link" data-scroll-target="#data-infrastructure-etl-planning">Data Infrastructure &amp; ETL Planning</a></li>
-  <li><a href="#recruitment-tracking-systems" id="toc-recruitment-tracking-systems" class="nav-link" data-scroll-target="#recruitment-tracking-systems">Recruitment &amp; Tracking Systems</a></li>
-  <li><a href="#team-coordination-mentorship" id="toc-team-coordination-mentorship" class="nav-link" data-scroll-target="#team-coordination-mentorship">Team Coordination &amp; Mentorship</a></li>
+  <li><a href="#protocol-regulatory-statistical-planning" id="toc-protocol-regulatory-statistical-planning" class="nav-link" data-scroll-target="#protocol-regulatory-statistical-planning">Protocol, Regulatory, &amp; Statistical Planning</a></li>
+  <li><a href="#data-infrastructure-ehr-integration-planning" id="toc-data-infrastructure-ehr-integration-planning" class="nav-link" data-scroll-target="#data-infrastructure-ehr-integration-planning">Data Infrastructure &amp; EHR Integration Planning</a></li>
+  <li><a href="#recruitment-survey-qualitative-research-infrastructure" id="toc-recruitment-survey-qualitative-research-infrastructure" class="nav-link" data-scroll-target="#recruitment-survey-qualitative-research-infrastructure">Recruitment, Survey, &amp; Qualitative Research Infrastructure</a></li>
+  <li><a href="#multi-site-coordination-research-operations-mentorship" id="toc-multi-site-coordination-research-operations-mentorship" class="nav-link" data-scroll-target="#multi-site-coordination-research-operations-mentorship">Multi-site Coordination, Research Operations, &amp; Mentorship</a></li>
   </ul></li>
   <li><a href="#reflections" id="toc-reflections" class="nav-link" data-scroll-target="#reflections">Reflections</a></li>
   </ul>
@@ -337,7 +344,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="quarto-category">Elder Mistreatment</div>
     <div class="quarto-category">EHR/EMR</div>
     <div class="quarto-category">Cerner</div>
-    <div class="quarto-category">EPIC</div>
+    <div class="quarto-category">Epic</div>
     <div class="quarto-category">Primary Care</div>
     <div class="quarto-category">IRB</div>
     <div class="quarto-category">Protocol Design</div>
@@ -345,12 +352,13 @@ ul.task-list li input[type="checkbox"] {
     <div class="quarto-category">Health Informatics</div>
     <div class="quarto-category">Work Product</div>
     <div class="quarto-category">Academic Research</div>
+    <div class="quarto-category">Research Operations</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Multi-site randomized controlled trial evaluating DETECT-RPC, a revised elder mistreatment screening tool for primary care. Engaged with protocol and IRB development, EMR ETL planning, REDCap survey design, clinician training, and dashboard engineering. Coordinated across seven institutions.
+    Multi-site randomized controlled trial evaluating an adapted elder mistreatment screening tool for primary care. Contributed to study protocols, regulatory documentation, statistical planning, EHR integration design, REDCap instruments, and coordination between clinical and research teams across seven programs.
   </div>
 </div>
 
@@ -360,7 +368,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Morrigan M. </p>
+             <p>Morrígan M. </p>
           </div>
   </div>
     
@@ -374,7 +382,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">July 14, 2025</p>
+      <p class="date-modified">December 9, 2026</p>
     </div>
   </div>
     
@@ -385,87 +393,92 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-summary" class="level1">
-<h1>Project Summary</h1>
-<p><strong>DETECT-RPC</strong> is a multi-site randomized controlled trial (RCT) evaluating a revised version of the DETECT elder mistreatment screening tool, adapted for use in primary care settings. The study spans seven home-based primary care programs across the U.S., with data collection ongoing. It includes both the RCT and qualitative follow-up interviews with patients, caregivers, and clinicians.</p>
+<section id="project-summary" class="level2">
+<h2 class="anchored" data-anchor-id="project-summary">Project Summary</h2>
+<p><strong>DETECT-RPC</strong> is a multi-site randomized controlled trial (RCT) designed to evaluate a revised version of the <a href="./2025_detect_5-year.html">DETECT</a> elder mistreatment screening tool, adapted for home-based primary care settings.</p>
+<p>The study was designed to span seven clinical programs across the United States, combining screening implementation with qualitative follow-up interviews involving clinicians and patient-caregiver dyads. These components were intended to evaluate the tool’s effectiveness, potential harms and benefits, and experiences of patients, caregivers, and clinicians.</p>
+<p>My involvement focused on the study’s regulatory, operational, and data infrastructure development, including protocol documentation, statistical analysis planning, EHR data integration strategies, survey implementation, and coordination between participating clinical and research teams.</p>
 <ul>
+<li><strong>Study Registration</strong>: <a href="https://clinicaltrials.gov/study/NCT05958654">ClinicalTrials.gov NCT05958654</a></li>
 <li><strong>Tool</strong>: DETECT-RPC screening instrument<br>
 </li>
-<li><strong>Institution</strong>: <a href="https://sph.uth.edu/campuses/dallas">UTHealth School of Public Health (Dallas Campus)</a><br>
-</li>
+<li><strong>Institution</strong>: <a href="https://sph.uth.edu/campuses/dallas">University of Texas Health Science Center, School of Public Health (Dallas Campus)</a></li>
 <li><strong>PI</strong>: <a href="https://brad-cannell.github.io/">Dr.&nbsp;M. Brad Cannell</a><br>
 </li>
-<li><strong>Partners</strong>: Baylor College of Medicine, Johns Hopkins, UCSF, UAB, UTSW, UTHealth Houston (LBJ &amp; UTP)<br>
+<li><strong>Partners</strong>: Baylor College of Medicine, Johns Hopkins, UCSF, UAB, UTSW, UTHealth Houston (LBJ &amp; UTP)</li>
+<li><strong>Project Involvement</strong>: Feb 2023 – Aug 2025<br>
 </li>
-<li><strong>Study Registration</strong>: <a href="https://clinicaltrials.gov/study/NCT05958654?term=detect&amp;rank=2">ClinicalTrials.gov NCT05958654</a><br>
-</li>
-<li><strong>Project Involvement</strong>: Feb 2022 – Aug 2025<br>
-</li>
-<li><strong>Status</strong>: Active; data collection ongoing</li>
+<li><strong>Status</strong>: My research involvement concluded August 2025; protocol documentation, regulatory materials, REDCap instruments, and data infrastructure planning delivered.</li>
 </ul>
 </section>
-<section id="tech-stack-infrastructure" class="level1">
-<h1>Tech Stack &amp; Infrastructure</h1>
+<section id="the-data-operational-challenge" class="level2">
+<h2 class="anchored" data-anchor-id="the-data-operational-challenge">The Data &amp; Operational Challenge</h2>
+<p>Implementing a standardized screening and longitudinal follow-up pipeline across seven independent home-based primary care programs presented substantial technical and operational hurdles long before patient enrollment began.</p>
+<p>Participating sites operated distinct instances of Epic and Cerner with differing local schemas, variable definitions, and institutional data-governance requirements. At the same time, home-based primary care clinicians faced tight visit constraints, requiring screening and referral workflows that could integrate smoothly into routine care without creating documentation burden.</p>
+<p>Addressing these challenges required designing cross-site data specifications, prototyping ETL and validation rules on synthetic data sets prior to live extract availability, and aligning clinical, regulatory, and analytical teams around a shared operational model.</p>
+<section id="tech-stack-infrastructure" class="level3">
+<h3 class="anchored" data-anchor-id="tech-stack-infrastructure">Tech Stack &amp; Infrastructure</h3>
 <p>This project required cross-platform coordination, secure data handling, and scalable tooling across clinical and research environments.</p>
-<section id="platforms-systems" class="level2">
-<h2 class="anchored" data-anchor-id="platforms-systems">Platforms &amp; Systems</h2>
+</section>
+<section id="platforms-systems" class="level3">
+<h3 class="anchored" data-anchor-id="platforms-systems">Platforms &amp; Systems</h3>
 <ul>
 <li><code>REDCap</code> — survey instrument design and deployment<br>
 </li>
-<li><code>CANVAS</code> — clinician training modules<br>
+<li><code>Canvas</code> — clinician training modules<br>
 </li>
-<li><code>GitHub</code> — collaborative code development<br>
+<li><code>GitHub</code> / <code>GitHub Actions</code> — collaborative code development and scheduled dashboard updates</li>
+<li><code>OneDrive</code> — institution-managed storage and collaboration for restricted research data<br>
 </li>
-<li><code>OneDrive</code> — secure PHI-compliant data storage<br>
+<li><code>Microsoft Word</code>, <code>Canva</code>, <code>Visio</code> — documentation and visual presentation (per PI request)</li>
+<li><code>CERNER</code> &amp; <code>Epic</code> — EMR systems for ETL planning<br>
 </li>
-<li><code>CERNER</code> &amp; <code>EPIC</code> — EMR systems for ETL planning<br>
-</li>
-<li><code>Quarto</code>, <code>Microsoft Word</code>, <code>Visio</code>, <code>Canva</code> — reporting, documentation, and visual design</li>
+<li><code>Quarto</code> (<code>.qmd</code>) — narrative coding and reproducible reporting</li>
 </ul>
 </section>
 </section>
-<section id="my-contributions" class="level1">
-<h1>My Contributions</h1>
-<section id="protocol-irb-development" class="level2">
-<h2 class="anchored" data-anchor-id="protocol-irb-development">Protocol &amp; IRB Development</h2>
+<section id="my-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="my-contributions">My Contributions</h2>
+<section id="protocol-regulatory-statistical-planning" class="level3">
+<h3 class="anchored" data-anchor-id="protocol-regulatory-statistical-planning">Protocol, Regulatory, &amp; Statistical Planning</h3>
 <ul>
-<li>Co-authored IRB protocols and informed consent documents<br>
-</li>
-<li>Drafted internal SOPs and statistical analysis plans<br>
-</li>
-<li>Drafted selection screening instruments and study methods</li>
+<li>Co-authored internal study protocols, IRB submissions, and informed consent documentation.</li>
+<li>Developed internal standard operating procedures, study planning documents, and supporting regulatory materials.</li>
+<li>Contributed to statistical analysis planning and discussions regarding study design and analytical requirements.</li>
+<li>Supported preparation of NIH Research Performance Progress Reports (RPPRs).</li>
 </ul>
 </section>
-<section id="data-infrastructure-etl-planning" class="level2">
-<h2 class="anchored" data-anchor-id="data-infrastructure-etl-planning">Data Infrastructure &amp; ETL Planning</h2>
+<section id="data-infrastructure-ehr-integration-planning" class="level3">
+<h3 class="anchored" data-anchor-id="data-infrastructure-ehr-integration-planning">Data Infrastructure &amp; EHR Integration Planning</h3>
 <ul>
-<li>Assisted with design of ETL pipeline for EMR data from CERNER and EPIC systems<br>
-</li>
-<li>Coordinated data governance and PHI compliance across sites</li>
+<li>Collaborated on the design of a proposed ETL pipeline utilizing R and SQL to integrate EHR extracts from participating clinical systems, including Epic and Cerner.</li>
+<li>Prototyped and evaluated R-based data integration and validation approaches using publicly available and synthetic data sets informed by partner-provided schemas.</li>
+<li>Contributed to data acquisition planning, data use agreement discussions, and requirements for secure cross-institutional data exchange.</li>
 </ul>
 </section>
-<section id="recruitment-tracking-systems" class="level2">
-<h2 class="anchored" data-anchor-id="recruitment-tracking-systems">Recruitment &amp; Tracking Systems</h2>
+<section id="recruitment-survey-qualitative-research-infrastructure" class="level3">
+<h3 class="anchored" data-anchor-id="recruitment-survey-qualitative-research-infrastructure">Recruitment, Survey, &amp; Qualitative Research Infrastructure</h3>
 <ul>
-<li>Assisted with build of in-house dashboards for recruitment and subject tracking<br>
-</li>
-<li>Designed REDCap survey instruments for caregivers, patients, and clinicians<br>
-</li>
-<li>Assisted with creation of recruitment materials and clinician training content (CANVAS)</li>
+<li>Developed REDCap instruments supporting patient-caregiver dyad follow-up interviews.</li>
+<li>Contributed to the development of interview questions for patient-caregiver dyads and participating clinicians.</li>
+<li>Supported development of recruitment materials and clinician training content.</li>
 </ul>
 </section>
-<section id="team-coordination-mentorship" class="level2">
-<h2 class="anchored" data-anchor-id="team-coordination-mentorship">Team Coordination &amp; Mentorship</h2>
+<section id="multi-site-coordination-research-operations-mentorship" class="level3">
+<h3 class="anchored" data-anchor-id="multi-site-coordination-research-operations-mentorship">Multi-site Coordination, Research Operations, &amp; Mentorship</h3>
 <ul>
-<li>Interfaced with Co-Investigators across seven institutions<br>
-</li>
-<li>Supported junior team members in dashboard development, IRB and compliance documentation, and survey design</li>
+<li>Leveraged clinical nursing background to facilitate communication between clinical site champions, practicing clinicians, and the central research team across seven participating clinical programs.</li>
+<li>Mentored a junior researcher in developing R-based Quarto dashboards for recruitment and participant tracking, providing guidance on debugging, scheduled updates, and code maintainability.</li>
+<li>Supported dashboard documentation, maintenance hand-off, and subsequent troubleshooting to facilitate continuity across team members.</li>
+<li>Assisted junior team members with survey implementation and regulatory documentation.</li>
 </ul>
 </section>
 </section>
-<section id="reflections" class="level1">
-<h1>Reflections</h1>
-<p>This project represents a full-spectrum research experience—from protocol design to infrastructure planning and stakeholder coordination. I helped architect the data pipeline, design recruitment and survey tools, and build reproducible workflows across multiple institutions. DETECT-RPC is a model for how public health research can scale across clinical systems while maintaining rigor, privacy, and clarity.</p>
+<section id="reflections" class="level2">
+<h2 class="anchored" data-anchor-id="reflections">Reflections</h2>
+<p>DETECT-RPC provided an opportunity to work across the clinical, regulatory, and technical dimensions of multi-site research. My responsibilities ranged from developing study documentation and qualitative interview instruments to prototyping EHR integration strategies and coordinating with clinical teams across participating institutions.</p>
+<p>One of the most valuable aspects of this experience was working at the interface between clinical practice and research design. Translating study requirements into workflows that could function across different healthcare systems required understanding not only the research objectives, but also the operational constraints faced by clinicians and participating sites. I also supported junior researchers in developing and maintaining technical tools, reinforcing the importance of clear documentation and knowledge transfer.</p>
+<p>The project strengthened my interest in the methodological foundations of health research, particularly the importance of clearly defined data requirements, thoughtful integration strategies, and communication between clinical and analytical teams. The experience reinforced how much successful research depends on decisions made long before data collection begins, from defining analytical requirements to establishing workable processes for data acquisition, integration, and collaboration.</p>
 
 
 </section>
@@ -535,13 +548,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

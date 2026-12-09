@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Projects – Data Science &amp; Bioinformatics Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -39,14 +45,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ca131377d38971f765fa5a67f280c60e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-6862fb8756a2e26e30ee2386d1014f83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,7 +111,7 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -118,7 +124,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -361,7 +367,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(5)</span></div><div class="category" data-category="QWNhZGVtaWMlMjBSZXNlYXJjaA==">Academic Research <span class="quarto-category-count">(4)</span></div><div class="category" data-category="QVBT">APS <span class="quarto-category-count">(2)</span></div><div class="category" data-category="QnVzaW5lc3MlMjBJbnRlbGxpZ2VuY2U=">Business Intelligence <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q2VybmVy">Cerner <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q2hpbm9vaw==">Chinook <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGFzaA==">Dash <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGFzaGJvYXJk">Dashboard <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RGF0YSUyMEFuYWx5c2lz">Data Analysis <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RGF0YSUyMENsZWFuaW5n">Data Cleaning <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RHVja0RC">DuckDB <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RUhSJTJGRU1S">EHR/EMR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RWxkZXIlMjBNaXN0cmVhdG1lbnQ=">Elder Mistreatment <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RU1T">EMS <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RVBJQw==">EPIC <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RXhwbG9yYXRvcnklMjBBbmFseXNpcw==">Exploratory Analysis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RmFzdExpbms=">FastLink <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RnV6enklMjBNYXRjaGluZw==">Fuzzy Matching <span class="quarto-category-count">(2)</span></div><div class="category" data-category="SGVhbHRoJTIwRGlzcGFyaXRpZXM=">Health Disparities <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SGVhbHRoJTIwSW5mb3JtYXRpY3M=">Health Informatics <span class="quarto-category-count">(4)</span></div><div class="category" data-category="SG9tZWxlc3NuZXNz">Homelessness <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SVJC">IRB <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TG9uZw==">Long <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TWFudXNjcmlwdA==">Manuscript <span class="quarto-category-count">(2)</span></div><div class="category" data-category="TWVudG9yc2hpcA==">Mentorship <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHJpbWFyeSUyMENhcmU=">Primary Care <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHJvdG9jb2wlMjBEZXNpZ24=">Protocol Design <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHVibGljJTIwSGVhbHRo">Public Health <span class="quarto-category-count">(4)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(4)</span></div><div class="category" data-category="UkNU">RCT <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UmVjb3JkJTIwTGlua2FnZQ==">Record Linkage <span class="quarto-category-count">(3)</span></div><div class="category" data-category="UkVEQ2Fw">REDCap <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UmVwcm9kdWNpYmxlJTIwQW5hbHlzaXM=">Reproducible Analysis <span class="quarto-category-count">(3)</span></div><div class="category" data-category="UmV0YWlsJTIwQW5hbHl0aWNz">Retail Analytics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U0FT">SAS <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2hpbnk=">Shiny <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2hvcnQ=">Short <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U29jaWFsJTIwSnVzdGljZQ==">Social Justice <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1BTUw==">SPSS <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1FM">SQL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VGFibGVhdQ==">Tableau <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V29yayUyMFByb2R1Y3Q=">Work Product <span class="quarto-category-count">(4)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(7)</span></div><div class="category" data-category="QWNhZGVtaWMlMjBSZXNlYXJjaA==">Academic Research <span class="quarto-category-count">(6)</span></div><div class="category" data-category="QVBT">APS <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Qmlvc3RhdGlzdGljcw==">Biostatistics <span class="quarto-category-count">(2)</span></div><div class="category" data-category="QnVzaW5lc3MlMjBJbnRlbGxpZ2VuY2U=">Business Intelligence <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q2FyZGlvdmFzY3VsYXIlMjBEaXNlYXNl">Cardiovascular Disease <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Q2VybmVy">Cerner <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q2hpbm9vaw==">Chinook <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29tcHV0YXRpb25hbCUyMEJpb2xvZ3k=">Computational Biology <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RGFzaA==">Dash <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGFzaGJvYXJk">Dashboard <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RGF0YSUyMEFuYWx5c2lz">Data Analysis <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RGF0YSUyMENsZWFuaW5n">Data Cleaning <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RE5BJTIwTWV0aHlsYXRpb24=">DNA Methylation <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RHVja0RC">DuckDB <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RUhSJTJGRU1S">EHR/EMR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RWxkZXIlMjBNaXN0cmVhdG1lbnQ=">Elder Mistreatment <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RU1T">EMS <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RXBpYw==">Epic <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RXBpZGVtaW9sb2d5">Epidemiology <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RXBpZ2VuZXRpY3M=">Epigenetics <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RVdBUw==">EWAS <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RXhwbG9yYXRvcnklMjBBbmFseXNpcw==">Exploratory Analysis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmFzdExpbms=">fastLink <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RnV6enklMjBNYXRjaGluZw==">Fuzzy Matching <span class="quarto-category-count">(2)</span></div><div class="category" data-category="SGVhbHRoJTIwRGlzcGFyaXRpZXM=">Health Disparities <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SGVhbHRoJTIwSW5mb3JtYXRpY3M=">Health Informatics <span class="quarto-category-count">(4)</span></div><div class="category" data-category="SG9tZWxlc3NuZXNz">Homelessness <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SVJC">IRB <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TG9uZw==">Long <span class="quarto-category-count">(3)</span></div><div class="category" data-category="TWFudXNjcmlwdA==">Manuscript <span class="quarto-category-count">(2)</span></div><div class="category" data-category="TWVudG9yc2hpcA==">Mentorship <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWV0YS1BbmFseXNpcw==">Meta-Analysis <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHJpbWFyeSUyMENhcmU=">Primary Care <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHJvdG9jb2wlMjBEZXNpZ24=">Protocol Design <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHVibGljJTIwSGVhbHRo">Public Health <span class="quarto-category-count">(4)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(6)</span></div><div class="category" data-category="UkNU">RCT <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UmVjb3JkJTIwTGlua2FnZQ==">Record Linkage <span class="quarto-category-count">(3)</span></div><div class="category" data-category="UkVEQ2Fw">REDCap <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UmVwcm9kdWNpYmxlJTIwQW5hbHlzaXM=">Reproducible Analysis <span class="quarto-category-count">(3)</span></div><div class="category" data-category="UmVzZWFyY2glMjBNZXRob2Rz">Research Methods <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UmVzZWFyY2glMjBPcGVyYXRpb25z">Research Operations <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UmV0YWlsJTIwQW5hbHl0aWNz">Retail Analytics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U0FT">SAS <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2hpbnk=">Shiny <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2hvcnQ=">Short <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U29jaWFsJTIwSnVzdGljZQ==">Social Justice <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1BTUw==">SPSS <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1FM">SQL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VGFibGVhdQ==">Tableau <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VGhlc2lz">Thesis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V29yayUyMFByb2R1Y3Q=">Work Product <span class="quarto-category-count">(4)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -394,7 +400,107 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="U1FMJTJDUiUyQ1NoaW55JTJDUHl0aG9uJTJDRGFzaCUyQ1RhYmxlYXUlMkNEYXNoYm9hcmQlMkNEYXRhJTIwQW5hbHlzaXMlMkNCdXNpbmVzcyUyMEludGVsbGlnZW5jZSUyQ0V4cGxvcmF0b3J5JTIwQW5hbHlzaXMlMkNSZXRhaWwlMjBBbmFseXRpY3MlMkNDaGlub29rJTJDU2hvcnQlMkNEdWNrREI=" data-listing-date-sort="1754370000000" data-listing-file-modified-sort="1776483923726" data-listing-date-modified-sort="1776402000000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1701">
+<div class="quarto-post image-right" data-index="0" data-categories="RVdBUyUyQ0VwaWdlbmV0aWNzJTJDRE5BJTIwTWV0aHlsYXRpb24lMkNFcGlkZW1pb2xvZ3klMkNNZXRhLUFuYWx5c2lzJTJDUiUyQ0Jpb3N0YXRpc3RpY3MlMkNDb21wdXRhdGlvbmFsJTIwQmlvbG9neSUyQ0NhcmRpb3Zhc2N1bGFyJTIwRGlzZWFzZSUyQ0FjYWRlbWljJTIwUmVzZWFyY2glMkNUaGVzaXM=" data-listing-date-sort="1764568800000" data-listing-file-modified-sort="1796817241171" data-listing-date-modified-sort="1796796000000" data-listing-reading-time-sort="6" data-listing-word-count-sort="1018">
+<div class="thumbnail"><a href="./projects/posts/2025_fviii-vwf-ewas_thesis.html" class="no-external">
+
+<img loading="lazy" src="./img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./projects/posts/2025_fviii-vwf-ewas_thesis.html" class="no-external">MPH Thesis: Epigenome-Wide Associations of Factor VIII and von Willebrand Factor</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RVdBUw=='); return false;">EWAS</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RXBpZ2VuZXRpY3M='); return false;">Epigenetics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RE5BJTIwTWV0aHlsYXRpb24='); return false;">DNA Methylation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RXBpZGVtaW9sb2d5'); return false;">Epidemiology</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWV0YS1BbmFseXNpcw=='); return false;">Meta-Analysis</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Qmlvc3RhdGlzdGljcw=='); return false;">Biostatistics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29tcHV0YXRpb25hbCUyMEJpb2xvZ3k='); return false;">Computational Biology</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q2FyZGlvdmFzY3VsYXIlMjBEaXNlYXNl'); return false;">Cardiovascular Disease</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QWNhZGVtaWMlMjBSZXNlYXJjaA=='); return false;">Academic Research</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGhlc2lz'); return false;">Thesis</div>
+
+</div>
+<div class="delink listing-description"><a href="./projects/posts/2025_fviii-vwf-ewas_thesis.html" class="no-external">
+<p>MPH thesis investigating DNA methylation associations with circulating FVIII and vWF levels through a multi-cohort EWAS meta-analysis. Developed tiered meta-analysis models, evaluated technical and population heterogeneity, and characterized biological associations across five CHARGE Consortium studies.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./projects/posts/2025_fviii-vwf-ewas_thesis.html" class="no-external">
+<div class="listing-date">
+Dec 1, 2025
+</div>
+<div class="listing-author">
+Morrígan M.
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="RVdBUyUyQ0VwaWdlbmV0aWNzJTJDRE5BJTIwTWV0aHlsYXRpb24lMkNFcGlkZW1pb2xvZ3klMkNNZXRhLUFuYWx5c2lzJTJDUiUyQ0Jpb3N0YXRpc3RpY3MlMkNDb21wdXRhdGlvbmFsJTIwQmlvbG9neSUyQ0NhcmRpb3Zhc2N1bGFyJTIwRGlzZWFzZSUyQ0FjYWRlbWljJTIwUmVzZWFyY2glMkNSZXNlYXJjaCUyME1ldGhvZHM=" data-listing-date-sort="1764568800000" data-listing-file-modified-sort="1796817340075" data-listing-date-modified-sort="1796796000000" data-listing-reading-time-sort="5" data-listing-word-count-sort="910">
+<div class="thumbnail"><a href="./projects/posts/2027_fviii-vwf-ewas_expanded.html" class="no-external">
+
+<div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./projects/posts/2027_fviii-vwf-ewas_expanded.html" class="no-external">Expanded FVIII/vWF EWAS: Mixed-Effects Meta-Analysis &amp; Replication</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RVdBUw=='); return false;">EWAS</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RXBpZ2VuZXRpY3M='); return false;">Epigenetics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RE5BJTIwTWV0aHlsYXRpb24='); return false;">DNA Methylation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RXBpZGVtaW9sb2d5'); return false;">Epidemiology</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWV0YS1BbmFseXNpcw=='); return false;">Meta-Analysis</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Qmlvc3RhdGlzdGljcw=='); return false;">Biostatistics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29tcHV0YXRpb25hbCUyMEJpb2xvZ3k='); return false;">Computational Biology</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q2FyZGlvdmFzY3VsYXIlMjBEaXNlYXNl'); return false;">Cardiovascular Disease</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QWNhZGVtaWMlMjBSZXNlYXJjaA=='); return false;">Academic Research</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UmVzZWFyY2glMjBNZXRob2Rz'); return false;">Research Methods</div>
+
+</div>
+<div class="delink listing-description"><a href="./projects/posts/2027_fviii-vwf-ewas_expanded.html" class="no-external">
+<p>In-progress expansion of an MPH thesis investigating DNA methylation associations with FVIII and vWF through mixed-effects EWAS meta-analysis and a planned discovery-replication framework. Extends the original fixed-effect framework to investigate between-study heterogeneity, incorporate additional cohorts, and evaluate the reproducibility of identified associations.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./projects/posts/2027_fviii-vwf-ewas_expanded.html" class="no-external">
+<div class="listing-date">
+Dec 1, 2025
+</div>
+<div class="listing-author">
+Morrígan M.
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="U1FMJTJDUiUyQ1NoaW55JTJDUHl0aG9uJTJDRGFzaCUyQ1RhYmxlYXUlMkNEYXNoYm9hcmQlMkNEYXRhJTIwQW5hbHlzaXMlMkNCdXNpbmVzcyUyMEludGVsbGlnZW5jZSUyQ0V4cGxvcmF0b3J5JTIwQW5hbHlzaXMlMkNSZXRhaWwlMjBBbmFseXRpY3MlMkNDaGlub29rJTJDU2hvcnQlMkNEdWNrREI=" data-listing-date-sort="1754370000000" data-listing-file-modified-sort="1796811644755" data-listing-date-modified-sort="1796796000000" data-listing-reading-time-sort="10" data-listing-word-count-sort="1801">
 <div class="thumbnail"><a href="./projects/posts/2025_bi_chinook.html" class="no-external">
 
 <img loading="lazy" src="./img/project_imgs/chinook_schema_light.png" class="thumbnail-image">
@@ -402,7 +508,7 @@ window.Quarto = {
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./projects/posts/2025_bi_chinook.html" class="no-external">Chinook BI Dashboard: SQL-Driven Insights for a Digital Music Store</a>
+<a href="./projects/posts/2025_bi_chinook.html" class="no-external">Chinook Business Intelligence: SQL &amp; Cross-Platform Dashboards</a>
 </h3>
 <div class="listing-categories">
 
@@ -436,7 +542,7 @@ window.Quarto = {
 
 </div>
 <div class="delink listing-description"><a href="./projects/posts/2025_bi_chinook.html" class="no-external">
-<p>A portfolio project showcasing end-to-end analytics using SQL, R (+ Shiny), Python (+ Dash), and Tableau. Highlights KPI development, dashboard engineering, and business insight generation.</p>
+<p>End-to-end business intelligence project featuring SQL-driven analytics and interactive dashboards built independently in R/Shiny, Python/Dash, and Tableau. Demonstrates KPI development, customer retention analysis, and cross-platform dashboard engineering.</p>
 </a></div>
 </div>
 <div class="metadata">
@@ -445,12 +551,12 @@ window.Quarto = {
 Aug 5, 2025
 </div>
 <div class="listing-author">
-Morrigan M.
+Morrígan M.
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="UkNUJTJDUkVEQ2FwJTJDUHVibGljJTIwSGVhbHRoJTJDRWxkZXIlMjBNaXN0cmVhdG1lbnQlMkNFSFIlMkZFTVIlMkNDZXJuZXIlMkNFUElDJTJDUHJpbWFyeSUyMENhcmUlMkNJUkIlMkNQcm90b2NvbCUyMERlc2lnbiUyQ0Rhc2hib2FyZCUyQ0hlYWx0aCUyMEluZm9ybWF0aWNzJTJDV29yayUyMFByb2R1Y3QlMkNBY2FkZW1pYyUyMFJlc2VhcmNo" data-listing-date-sort="1754024400000" data-listing-file-modified-sort="1752516286204" data-listing-date-modified-sort="1752469200000" data-listing-reading-time-sort="2" data-listing-word-count-sort="374">
+<div class="quarto-post image-right" data-index="3" data-categories="UkNUJTJDUkVEQ2FwJTJDUHVibGljJTIwSGVhbHRoJTJDRWxkZXIlMjBNaXN0cmVhdG1lbnQlMkNFSFIlMkZFTVIlMkNDZXJuZXIlMkNFcGljJTJDUHJpbWFyeSUyMENhcmUlMkNJUkIlMkNQcm90b2NvbCUyMERlc2lnbiUyQ0Rhc2hib2FyZCUyQ0hlYWx0aCUyMEluZm9ybWF0aWNzJTJDV29yayUyMFByb2R1Y3QlMkNBY2FkZW1pYyUyMFJlc2VhcmNoJTJDUmVzZWFyY2glMjBPcGVyYXRpb25z" data-listing-date-sort="1754024400000" data-listing-file-modified-sort="1796815305209" data-listing-date-modified-sort="1796796000000" data-listing-reading-time-sort="4" data-listing-word-count-sort="780">
 <div class="thumbnail"><a href="./projects/posts/2025_detect-rpc.html" class="no-external">
 
 <img loading="lazy" src="./img/project_imgs/logo_detect_2023.png" class="thumbnail-image">
@@ -474,7 +580,7 @@ Morrigan M.
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q2VybmVy'); return false;">Cerner</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('RVBJQw=='); return false;">EPIC</div>
+<div class="listing-category" onclick="window.quartoListingCategory('RXBpYw=='); return false;">Epic</div>
 
 <div class="listing-category" onclick="window.quartoListingCategory('UHJpbWFyeSUyMENhcmU='); return false;">Primary Care</div>
 
@@ -490,9 +596,11 @@ Morrigan M.
 
 <div class="listing-category" onclick="window.quartoListingCategory('QWNhZGVtaWMlMjBSZXNlYXJjaA=='); return false;">Academic Research</div>
 
+<div class="listing-category" onclick="window.quartoListingCategory('UmVzZWFyY2glMjBPcGVyYXRpb25z'); return false;">Research Operations</div>
+
 </div>
 <div class="delink listing-description"><a href="./projects/posts/2025_detect-rpc.html" class="no-external">
-<p>Multi-site randomized controlled trial evaluating DETECT-RPC, a revised elder mistreatment screening tool for primary care. Engaged with protocol and IRB development, EMR ETL planning, REDCap survey design, clinician training, and dashboard engineering. Coordinated across seven institutions.</p>
+<p>Multi-site randomized controlled trial evaluating an adapted elder mistreatment screening tool for primary care. Contributed to study protocols, regulatory documentation, statistical planning, EHR integration design, REDCap instruments, and coordination between clinical and research teams across seven programs.</p>
 </a></div>
 </div>
 <div class="metadata">
@@ -501,12 +609,12 @@ Morrigan M.
 Aug 1, 2025
 </div>
 <div class="listing-author">
-Morrigan M.
+Morrígan M.
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="UiUyQ0Zhc3RMaW5rJTJDUHVibGljJTIwSGVhbHRoJTJDRWxkZXIlMjBNaXN0cmVhdG1lbnQlMkNFTVMlMkNBUFMlMkNSZWNvcmQlMjBMaW5rYWdlJTJDRGF0YSUyMENsZWFuaW5nJTJDRnV6enklMjBNYXRjaGluZyUyQ1JlcHJvZHVjaWJsZSUyMEFuYWx5c2lzJTJDSGVhbHRoJTIwSW5mb3JtYXRpY3MlMkNNYW51c2NyaXB0JTJDRGF0YSUyMEFuYWx5c2lzJTJDV29yayUyMFByb2R1Y3QlMkNBY2FkZW1pYyUyMFJlc2VhcmNoJTJDTG9uZyUyQ01lbnRvcnNoaXA=" data-listing-date-sort="1754024400000" data-listing-file-modified-sort="1752517309935" data-listing-date-modified-sort="1752469200000" data-listing-reading-time-sort="4" data-listing-word-count-sort="682">
+<div class="quarto-post image-right" data-index="4" data-categories="UiUyQ2Zhc3RMaW5rJTJDUHVibGljJTIwSGVhbHRoJTJDRWxkZXIlMjBNaXN0cmVhdG1lbnQlMkNFTVMlMkNBUFMlMkNSZWNvcmQlMjBMaW5rYWdlJTJDRGF0YSUyMENsZWFuaW5nJTJDRnV6enklMjBNYXRjaGluZyUyQ1JlcHJvZHVjaWJsZSUyMEFuYWx5c2lzJTJDSGVhbHRoJTIwSW5mb3JtYXRpY3MlMkNNYW51c2NyaXB0JTJDRGF0YSUyMEFuYWx5c2lzJTJDV29yayUyMFByb2R1Y3QlMkNBY2FkZW1pYyUyMFJlc2VhcmNoJTJDTG9uZyUyQ01lbnRvcnNoaXA=" data-listing-date-sort="1754024400000" data-listing-file-modified-sort="1796808405661" data-listing-date-modified-sort="1796796000000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1387">
 <div class="thumbnail"><a href="./projects/posts/2025_detect_5-year.html" class="no-external">
 
 <img loading="lazy" src="./img/project_imgs/logo_detect.png" class="thumbnail-image">
@@ -520,7 +628,7 @@ Morrigan M.
 
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('RmFzdExpbms='); return false;">FastLink</div>
+<div class="listing-category" onclick="window.quartoListingCategory('ZmFzdExpbms='); return false;">fastLink</div>
 
 <div class="listing-category" onclick="window.quartoListingCategory('UHVibGljJTIwSGVhbHRo'); return false;">Public Health</div>
 
@@ -554,7 +662,7 @@ Morrigan M.
 
 </div>
 <div class="delink listing-description"><a href="./projects/posts/2025_detect_5-year.html" class="no-external">
-<p>Extended public health informatics project analyzing the DETECT elder mistreatment screening tool embedded in EMS software. Developed a scalable fuzzy matching pipeline for fragmented APS records, linked across systems, and conducted stratified agreement and temporal trend analyses. Co-authored academic manuscript and mentored team members through high-volume data wrangling and linkage design.</p>
+<p>Extended the DETECT elder mistreatment screening evaluation using approximately 92,000 EMS encounters and more than 500,000 APS records. Developed memory-efficient probabilistic record-linkage workflows in R, including extensive identifier standardization, de-duplication, and cross-system integration. Conducted stratified agreement and temporal trend analyses, co-authored a scholarly manuscript, and mentored a junior researcher in reproducible data processing and documentation.</p>
 </a></div>
 </div>
 <div class="metadata">
@@ -563,12 +671,12 @@ Morrigan M.
 Aug 1, 2025
 </div>
 <div class="listing-author">
-Morrigan M.
+Morrígan M.
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="UiUyQ1JFRENhcCUyQ1NQU1MlMkNTQVMlMkNSQ1QlMkNQdWJsaWMlMjBIZWFsdGglMkNIb21lbGVzc25lc3MlMkNIZWFsdGglMjBEaXNwYXJpdGllcyUyQ1NvY2lhbCUyMEp1c3RpY2UlMkNSZWNvcmQlMjBMaW5rYWdlJTJDRGF0YSUyMENsZWFuaW5nJTJDUmVwcm9kdWNpYmxlJTIwQW5hbHlzaXMlMkNIZWFsdGglMjBJbmZvcm1hdGljcyUyQ1dvcmslMjBQcm9kdWN0JTJDQWNhZGVtaWMlMjBSZXNlYXJjaCUyQ0xvbmc=" data-listing-date-sort="1705903200000" data-listing-file-modified-sort="1752537524628" data-listing-date-modified-sort="1752469200000" data-listing-reading-time-sort="2" data-listing-word-count-sort="394">
+<div class="quarto-post image-right" data-index="5" data-categories="UiUyQ1JFRENhcCUyQ1NQU1MlMkNTQVMlMkNSQ1QlMkNQdWJsaWMlMjBIZWFsdGglMkNIb21lbGVzc25lc3MlMkNIZWFsdGglMjBEaXNwYXJpdGllcyUyQ1NvY2lhbCUyMEp1c3RpY2UlMkNSZWNvcmQlMjBMaW5rYWdlJTJDRGF0YSUyMENsZWFuaW5nJTJDUmVwcm9kdWNpYmxlJTIwQW5hbHlzaXMlMkNIZWFsdGglMjBJbmZvcm1hdGljcyUyQ1dvcmslMjBQcm9kdWN0JTJDQWNhZGVtaWMlMjBSZXNlYXJjaCUyQ0xvbmc=" data-listing-date-sort="1705903200000" data-listing-file-modified-sort="1796807025178" data-listing-date-modified-sort="1765260000000" data-listing-reading-time-sort="4" data-listing-word-count-sort="601">
 <div class="thumbnail"><a href="./projects/posts/2023_link2care.html" class="no-external">
 
 <img loading="lazy" src="./img/project_imgs/link2care.png" class="thumbnail-image">
@@ -576,7 +684,7 @@ Morrigan M.
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./projects/posts/2023_link2care.html" class="no-external">Link2Care RCT: Data Rescue for a Multi-Modal Intervention Study</a>
+<a href="./projects/posts/2023_link2care.html" class="no-external">Link2Care RCT: Data Rescue and Reproducible Research Pipelines</a>
 </h3>
 <div class="listing-categories">
 
@@ -614,7 +722,7 @@ Morrigan M.
 
 </div>
 <div class="delink listing-description"><a href="./projects/posts/2023_link2care.html" class="no-external">
-<p>Rebuilt and documented a fragmented dataset for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final dataset included 1,606 subjects and 1,129 variables.</p>
+<p>Reconstructed and harmonized fragmented research data from Link2Care, a randomized controlled trial investigating health and housing outcomes among formerly incarcerated adults experiencing homelessness. Integrated heterogeneous data sources (QDS, REDCap, Excel, SPSS, SAS), developed reproducible R pipelines, and generated comprehensive variable documentation. The resulting analysis-ready data set contained 1,606 participants and 1,129 variables.</p>
 </a></div>
 </div>
 <div class="metadata">
@@ -623,12 +731,12 @@ Morrigan M.
 Jan 22, 2024
 </div>
 <div class="listing-author">
-Morrigan M.
+Morrígan M.
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="UiUyQ0Zhc3RMaW5rJTJDUHVibGljJTIwSGVhbHRoJTJDRWxkZXIlMjBNaXN0cmVhdG1lbnQlMkNFTVMlMkNBUFMlMkNSZWNvcmQlMjBMaW5rYWdlJTJDRGF0YSUyMENsZWFuaW5nJTJDRnV6enklMjBNYXRjaGluZyUyQ1JlcHJvZHVjaWJsZSUyMEFuYWx5c2lzJTJDSGVhbHRoJTIwSW5mb3JtYXRpY3MlMkNNYW51c2NyaXB0JTJDRGF0YSUyMEFuYWx5c2lzJTJDV29yayUyMFByb2R1Y3QlMkNBY2FkZW1pYyUyMFJlc2VhcmNoJTJDTG9uZw==" data-listing-date-sort="1694408400000" data-listing-file-modified-sort="1752517331881" data-listing-date-modified-sort="1752469200000" data-listing-reading-time-sort="4" data-listing-word-count-sort="677">
+<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ2Zhc3RMaW5rJTJDUHVibGljJTIwSGVhbHRoJTJDRWxkZXIlMjBNaXN0cmVhdG1lbnQlMkNFTVMlMkNBUFMlMkNSZWNvcmQlMjBMaW5rYWdlJTJDRGF0YSUyMENsZWFuaW5nJTJDRnV6enklMjBNYXRjaGluZyUyQ1JlcHJvZHVjaWJsZSUyMEFuYWx5c2lzJTJDSGVhbHRoJTIwSW5mb3JtYXRpY3MlMkNNYW51c2NyaXB0JTJDRGF0YSUyMEFuYWx5c2lzJTJDV29yayUyMFByb2R1Y3QlMkNBY2FkZW1pYyUyMFJlc2VhcmNoJTJDTG9uZw==" data-listing-date-sort="1694408400000" data-listing-file-modified-sort="1796808372921" data-listing-date-modified-sort="1796796000000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1281">
 <div class="thumbnail"><a href="./projects/posts/2023_detect_1-year.html" class="no-external">
 
 <img loading="lazy" src="./img/project_imgs/logo_detect.png" class="thumbnail-image">
@@ -642,7 +750,7 @@ Morrigan M.
 
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
-<div class="listing-category" onclick="window.quartoListingCategory('RmFzdExpbms='); return false;">FastLink</div>
+<div class="listing-category" onclick="window.quartoListingCategory('ZmFzdExpbms='); return false;">fastLink</div>
 
 <div class="listing-category" onclick="window.quartoListingCategory('UHVibGljJTIwSGVhbHRo'); return false;">Public Health</div>
 
@@ -674,7 +782,7 @@ Morrigan M.
 
 </div>
 <div class="delink listing-description"><a href="./projects/posts/2023_detect_1-year.html" class="no-external">
-<p>Public health informatics project focused on evaluating the 1-year performance of the DETECT elder mistreatment screening tool embedded in EMS software. Built fuzzy-matched subject IDs, linked data across EMS and APS systems, and conducted multi-level fidelity and reporting analyses using R. Fully reproducible pipeline with annotated narrative code and manuscript draft.</p>
+<p>Evaluated the first-year implementation of DETECT, an elder mistreatment screening tool embedded in EMS electronic care records. Developed probabilistic record-linkage workflows in R to identify unique individuals and integrate EMS encounters with Adult Protective Services records. Analyzed screening fidelity, reporting patterns, and linked outcomes, delivering a reproducible analytical pipeline, comprehensive documentation, and a full manuscript draft.</p>
 </a></div>
 </div>
 <div class="metadata">
@@ -683,7 +791,7 @@ Morrigan M.
 Sep 11, 2023
 </div>
 <div class="listing-author">
-Morrigan M.
+Morrígan M.
 </div>
 </a>
 </div>
@@ -760,13 +868,14 @@ Morrigan M.
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

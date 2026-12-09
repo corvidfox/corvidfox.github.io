@@ -2,20 +2,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Morrigan M.">
+<meta name="author" content="Morrígan M.">
 <meta name="dcterms.date" content="2025-08-01">
-<meta name="description" content="Extended public health informatics project analyzing the DETECT elder mistreatment screening tool embedded in EMS software. Developed a scalable fuzzy matching pipeline for fragmented APS records, linked across systems, and conducted stratified agreement and temporal trend analyses. Co-authored academic manuscript and mentored team members through high-volume data wrangling and linkage design.">
+<meta name="description" content="Extended the DETECT elder mistreatment screening evaluation using approximately 92,000 EMS encounters and more than 500,000 APS records. Developed memory-efficient probabilistic record-linkage workflows in R, including extensive identifier standardization, de-duplication, and cross-system integration. Conducted stratified agreement and temporal trend analyses, co-authored a scholarly manuscript, and mentored a junior researcher in reproducible data processing and documentation.">
 
 <title>DETECT 5-Year Follow-Up Evaluation – Data Science &amp; Bioinformatics Portfolio</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -40,14 +46,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-ca131377d38971f765fa5a67f280c60e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-a8daa347c29f3bce361fb1b75b940d3b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-6862fb8756a2e26e30ee2386d1014f83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -308,19 +314,20 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#project-summary" id="toc-project-summary" class="nav-link active" data-scroll-target="#project-summary">Project Summary</a></li>
-  <li><a href="#tech-stack-project-constraints" id="toc-tech-stack-project-constraints" class="nav-link" data-scroll-target="#tech-stack-project-constraints">Tech Stack &amp; Project Constraints</a>
+  <li><a href="#the-data-challenge" id="toc-the-data-challenge" class="nav-link" data-scroll-target="#the-data-challenge">The Data Challenge</a>
   <ul class="collapse">
+  <li><a href="#tech-stack-project-constraints" id="toc-tech-stack-project-constraints" class="nav-link" data-scroll-target="#tech-stack-project-constraints">Tech Stack &amp; Project Constraints</a></li>
   <li><a href="#core-tools-libraries-r" id="toc-core-tools-libraries-r" class="nav-link" data-scroll-target="#core-tools-libraries-r">Core Tools &amp; Libraries (R)</a></li>
   <li><a href="#collaboration-cloud-tools" id="toc-collaboration-cloud-tools" class="nav-link" data-scroll-target="#collaboration-cloud-tools">Collaboration &amp; Cloud Tools</a></li>
   </ul></li>
   <li><a href="#my-contributions" id="toc-my-contributions" class="nav-link" data-scroll-target="#my-contributions">My Contributions</a>
   <ul class="collapse">
   <li><a href="#aps-data-cleaning-standardization" id="toc-aps-data-cleaning-standardization" class="nav-link" data-scroll-target="#aps-data-cleaning-standardization">APS Data Cleaning &amp; Standardization</a></li>
-  <li><a href="#subject-identification-deduplication" id="toc-subject-identification-deduplication" class="nav-link" data-scroll-target="#subject-identification-deduplication">Subject Identification &amp; Deduplication</a></li>
+  <li><a href="#subject-identification-de-duplication" id="toc-subject-identification-de-duplication" class="nav-link" data-scroll-target="#subject-identification-de-duplication">Subject Identification &amp; De-duplication</a></li>
   <li><a href="#emsaps-linkage" id="toc-emsaps-linkage" class="nav-link" data-scroll-target="#emsaps-linkage">EMS–APS Linkage</a></li>
   <li><a href="#subject-level-data-construction" id="toc-subject-level-data-construction" class="nav-link" data-scroll-target="#subject-level-data-construction">Subject-Level Data Construction</a></li>
   <li><a href="#analytical-work" id="toc-analytical-work" class="nav-link" data-scroll-target="#analytical-work">Analytical Work</a></li>
-  <li><a href="#documentation-mentorship" id="toc-documentation-mentorship" class="nav-link" data-scroll-target="#documentation-mentorship">Documentation &amp; Mentorship</a></li>
+  <li><a href="#documentation-mentorship-research-support" id="toc-documentation-mentorship-research-support" class="nav-link" data-scroll-target="#documentation-mentorship-research-support">Documentation, Mentorship, &amp; Research Support</a></li>
   </ul></li>
   <li><a href="#code-highlights" id="toc-code-highlights" class="nav-link" data-scroll-target="#code-highlights">Code Highlights</a>
   <ul class="collapse">
@@ -341,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title">DETECT 5-Year Follow-Up Evaluation</h1>
   <div class="quarto-categories">
     <div class="quarto-category">R</div>
-    <div class="quarto-category">FastLink</div>
+    <div class="quarto-category">fastLink</div>
     <div class="quarto-category">Public Health</div>
     <div class="quarto-category">Elder Mistreatment</div>
     <div class="quarto-category">EMS</div>
@@ -362,7 +369,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Extended public health informatics project analyzing the DETECT elder mistreatment screening tool embedded in EMS software. Developed a scalable fuzzy matching pipeline for fragmented APS records, linked across systems, and conducted stratified agreement and temporal trend analyses. Co-authored academic manuscript and mentored team members through high-volume data wrangling and linkage design.
+    Extended the DETECT elder mistreatment screening evaluation using approximately 92,000 EMS encounters and more than 500,000 APS records. Developed memory-efficient probabilistic record-linkage workflows in R, including extensive identifier standardization, de-duplication, and cross-system integration. Conducted stratified agreement and temporal trend analyses, co-authored a scholarly manuscript, and mentored a junior researcher in reproducible data processing and documentation.
   </div>
 </div>
 
@@ -372,7 +379,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Morrigan M. </p>
+             <p>Morrígan M. </p>
           </div>
   </div>
     
@@ -386,7 +393,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">July 14, 2025</p>
+      <p class="date-modified">December 9, 2026</p>
     </div>
   </div>
     
@@ -397,30 +404,41 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-summary" class="level1">
-<h1>Project Summary</h1>
-<p>This project was a continuation of <a href="./2023_detect_1-year.html">DETECT</a>, a screening questionnaire embedded in MedStar’s EMS electronic patient care record (ePCR) software designed to help medics identify potential elder mistreatment (EM). The analysis covered EMS records from <strong>July 1, 2019 to May 31, 2023</strong>, matched to Texas <strong>Adult Protective Services (APS)</strong> data (originally spread across 5 relational CSV files). The focus was to evaluate screening fidelity, reporting intent, and APS follow-through over a longer time horizon.</p>
+<section id="project-summary" class="level2">
+<h2 class="anchored" data-anchor-id="project-summary">Project Summary</h2>
+<p>Building on the <a href="./2023_detect_1-year.html">DETECT 1-Year Pilot Evaluation</a>, this project extended the analytical and record-linkage workflows to a larger, multi-year data set. The DETECT project developed an elder mistreatment screening questionnaire integrated into MedStar Mobile Healthcare’s electronic patient care record (ePCR) system to help emergency medical services (EMS) personnel identify potential elder mistreatment (EM) among community-dwelling older adults. The analysis covered EMS records from <strong>July 1, 2019 to May 31, 2023</strong>, matched to Texas <strong>Adult Protective Services (APS)</strong> data (originally spread across 5 interconnected Excel source files). The evaluation examined screening and reporting fidelity, agreement with APS investigation outcomes, and temporal trends across the extended study period.</p>
 <ul>
 <li><strong>Tool</strong>: DETECT EM screening questionnaire<br>
 </li>
-<li><strong>Institution</strong>: <a href="https://sph.uth.edu/campuses/dallas">University of Texas Health Sciences Center, School of Public Health (Dallas Campus)</a><br>
+<li><strong>Institution</strong>: <a href="https://sph.uth.edu/campuses/dallas">University of Texas Health Science Center, School of Public Health (Dallas Campus)</a><br>
 </li>
 <li><strong>PI</strong>: <a href="https://brad-cannell.github.io/">Dr.&nbsp;M. Brad Cannell</a><br>
 </li>
 <li><strong>Partners</strong>: <a href="https://www.medstar911.org/">MedStar Mobile Healthcare</a> &amp; <a href="https://www.dfps.state.tx.us/adult_protection/">Texas APS</a><br>
 </li>
+<li><strong>Project Website</strong>: [DETECT Public Website] (https://detection-of-elder-abuse-through-emergency-care-technicians.netlify.app/)</li>
 <li><strong>Data Timeframe</strong>: July 2019 - May 2023<br>
 </li>
 <li><strong>Project Involvement</strong>: May 2024 - August 2025<br>
 </li>
-<li><strong>Status</strong>: Analysis completed; manuscript in revision</li>
+<li><strong>Status</strong>: Completed statistical analysis, reproducible Quarto pipeline, de-identified research data set, and scholarly manuscripts delivered to PI and clinical partners; manuscripts remain in internal coauthor review.</li>
 </ul>
+<p>My primary responsibilities included APS data preparation, development of scalable probabilistic linkage workflows, cross-system integration, statistical analysis, and manuscript preparation. I also supported a junior colleague responsible for preparing the EMS data set.</p>
 </section>
-<section id="tech-stack-project-constraints" class="level1">
-<h1>Tech Stack &amp; Project Constraints</h1>
-<p>All work was completed on a <strong>single local workstation</strong> with no access to server-grade infrastructure or high-performance computing. This required careful memory optimization, modular workflow design, and rigorous reproducibility — particularly while managing over 500K APS records and 92K EMS records.</p>
-<section id="core-tools-libraries-r" class="level2">
-<h2 class="anchored" data-anchor-id="core-tools-libraries-r">Core Tools &amp; Libraries (R)</h2>
+<section id="the-data-challenge" class="level2">
+<h2 class="anchored" data-anchor-id="the-data-challenge">The Data Challenge</h2>
+<p>Building on the linkage framework developed during the <a href="./2023_detect_1-year.html">one-year pilot</a>, this evaluation required integrating substantially larger EMS and Adult Protective Services data sets collected across multiple years.</p>
+<p>The APS data were distributed across five interconnected source files, with the primary client table containing more than 568,000 observations and approximately 378,000 existing client identifiers. Although these identifiers were intended to distinguish individual clients, inconsistencies and duplicate representations required additional reconciliation before reliable cross-system linkage could be performed.</p>
+<p>Preparing the data for probabilistic matching presented challenges beyond conventional cleaning. Names, addresses, dates, and geographic identifiers contained inconsistent formatting, misplaced information, incomplete values, and transcription errors. These inconsistencies could introduce misleading similarities or differences during record comparison.</p>
+<p>I developed a documented pre-processing workflow that combined systematic standardization with targeted manual review. Rather than indiscriminately removing problematic information, the workflow preserved potentially useful contextual details, separated address components, and flagged unresolved observations for subsequent evaluation.</p>
+<p>The resulting standardized data supported a memory-conscious, chunked probabilistic matching process designed to reconcile APS identities before linking individuals and events across the EMS and APS systems.</p>
+<section id="tech-stack-project-constraints" class="level3">
+<h3 class="anchored" data-anchor-id="tech-stack-project-constraints">Tech Stack &amp; Project Constraints</h3>
+<p>The project involved approximately 92,000 EMS encounters and over 500,000 APS records containing sensitive identifying information. Processing these data sets on a <strong>single local workstation</strong>, without access to high-performance computing infrastructure, required careful management of memory and computational complexity.</p>
+<p>Because unrestricted pairwise comparisons can scale quadratically with the number of records, I developed a seven-part matching strategy that accounted for both computational limitations and differences in identifier completeness. Records with complete identifying information were randomly divided into two subsets, while records with missing identifiers were partitioned according to the affected fields. Following within-subset linkage and refinement, APS subsets were progressively incorporated into a unified data set through iterative probabilistic matching, with results cleaned and reconciled at each stage before incorporating subsequent subsets.</p>
+</section>
+<section id="core-tools-libraries-r" class="level3">
+<h3 class="anchored" data-anchor-id="core-tools-libraries-r">Core Tools &amp; Libraries (R)</h3>
 <ul>
 <li><code>tidyverse</code>, <code>here</code>, <code>janitor</code> — wrangling, reproducible structure<br>
 </li>
@@ -428,89 +446,87 @@ ul.task-list li input[type="checkbox"] {
 </li>
 <li><code>codebookr</code>, <code>data.table</code>, <code>readxl</code> — documentation and input handling<br>
 </li>
-<li><code>irr</code> — interrater reliability &amp; agreement metrics<br>
+<li><code>irr</code> — inter-rater reliability &amp; agreement metrics<br>
 </li>
 <li><code>ggplot2</code>, <code>patchwork</code>, <code>consort</code> — statistical visualizations and diagrams</li>
 </ul>
 </section>
-<section id="collaboration-cloud-tools" class="level2">
-<h2 class="anchored" data-anchor-id="collaboration-cloud-tools">Collaboration &amp; Cloud Tools</h2>
+<section id="collaboration-cloud-tools" class="level3">
+<h3 class="anchored" data-anchor-id="collaboration-cloud-tools">Collaboration &amp; Cloud Tools</h3>
 <ul>
-<li><code>GitHub</code> — team-based code development and versioning<br>
+<li><code>GitHub</code> — version-controlled, team-based code development<br>
 </li>
-<li><code>OneDrive</code> — secure PHI-compliant cloud data storage<br>
+<li><code>OneDrive</code> — institution-managed storage and collaboration for restricted research data<br>
 </li>
-<li><code>Quarto</code> — reproducible and annotated reports<br>
+<li><code>Quarto</code> (<code>.qmd</code>) — narrative coding and reproducible reporting<br>
 </li>
-<li><code>Microsoft Word</code>, <code>Canva</code>, <code>Visio</code> — manuscript drafting and presentation</li>
+<li><code>Microsoft Word</code>, <code>Canva</code>, <code>Visio</code> — manuscript drafting and visual presentation (per PI request)</li>
 </ul>
 </section>
 </section>
-<section id="my-contributions" class="level1">
-<h1>My Contributions</h1>
-<section id="aps-data-cleaning-standardization" class="level2">
-<h2 class="anchored" data-anchor-id="aps-data-cleaning-standardization">APS Data Cleaning &amp; Standardization</h2>
+<section id="my-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="my-contributions">My Contributions</h2>
+<section id="aps-data-cleaning-standardization" class="level3">
+<h3 class="anchored" data-anchor-id="aps-data-cleaning-standardization">APS Data Cleaning &amp; Standardization</h3>
 <ul>
-<li>Cleaned and validated APS subject identifiers</li>
-<li>Applied USPS-linked ZIP validation and state-county mappings<br>
-</li>
-<li>Parsed and restructured race/ethnicity and address strings</li>
+<li>Developed a comprehensive R pre-processing workflow for APS client records, standardizing identifying information across more than 568,000 observations.</li>
+<li>Harmonized names, dates, geographic identifiers, and address components using systematic transformations and targeted manual review.</li>
+<li>Validated ZIP/state combinations against USPS reference data and examined county and geographic inconsistencies.</li>
+<li>Parsed complex address fields into standardized street, secondary-unit, PO box, and location-name components while preserving potentially useful original information.</li>
+<li>Developed targeted correction procedures for ambiguous or malformed identifiers, documenting unresolved cases for subsequent linkage review.</li>
+<li>Standardized common address terminology to reduce irrelevant string-distance variation during probabilistic matching.</li>
 </ul>
 </section>
-<section id="subject-identification-deduplication" class="level2">
-<h2 class="anchored" data-anchor-id="subject-identification-deduplication">Subject Identification &amp; Deduplication</h2>
+<section id="subject-identification-de-duplication" class="level3">
+<h3 class="anchored" data-anchor-id="subject-identification-de-duplication">Subject Identification &amp; De-duplication</h3>
 <ul>
-<li>Performed within-set <code>fastLink</code> matching on APS data to form unique APS subject IDs<br>
-</li>
-<li>Chunked matching by identifier completeness to manage memory constraints<br>
-</li>
-<li>Reduced 378K APS identifiers to 370K deduplicated IDs (~2% reduction)</li>
+<li>Developed memory-efficient probabilistic matching workflows using <code>fastLink</code>, incorporating a seven-part partitioning strategy based on identifier completeness to reconcile potentially duplicated APS client records.</li>
+<li>Evaluated matching-variable combinations and posterior probability distributions to establish thresholds for automated classification and targeted manual adjudication.</li>
+<li>Reconciled within-subset matching results through iterative cross-subset matching and consolidation into unified person-level identifiers.</li>
+<li>Reduced 378,418 original APS client identifiers to 370,958 inferred unique subject IDs (1.97% reduction).</li>
+<li>Documented matching decisions and intermediate processing steps to support reproducibility and subsequent linkage validation.</li>
+<li>Within-subset matches were subsequently refined and reconciled through cross-subset matching to produce unified person-level identifiers.</li>
 </ul>
 </section>
-<section id="emsaps-linkage" class="level2">
-<h2 class="anchored" data-anchor-id="emsaps-linkage">EMS–APS Linkage</h2>
+<section id="emsaps-linkage" class="level3">
+<h3 class="anchored" data-anchor-id="emsaps-linkage">EMS–APS Linkage</h3>
 <ul>
-<li>Benchmarked cross-set matching variables and created optimized maps between EMS and APS subjects<br>
+<li>Evaluated cross-system matching variables and developed identifier mappings between EMS and APS subject records.<br>
 </li>
-<li>Built temporal linkage models connecting EMS responses to APS intakes and investigations<br>
-</li>
-<li>Consolidated investigation-level allegations and standardized APS outcome flags</li>
+<li>Built temporal linkage models connecting EMS responses to APS intakes and investigations.</li>
+<li>Consolidated investigation-level allegations and standardized APS outcome flags.</li>
 </ul>
 </section>
-<section id="subject-level-data-construction" class="level2">
-<h2 class="anchored" data-anchor-id="subject-level-data-construction">Subject-Level Data Construction</h2>
+<section id="subject-level-data-construction" class="level3">
+<h3 class="anchored" data-anchor-id="subject-level-data-construction">Subject-Level Data Construction</h3>
 <ul>
-<li>Consolidated demographic fields using reviewed heuristics (most common value, then first-in)<br>
-</li>
-<li>Derived subject-level outcomes (e.g.&nbsp;any reported mistreatment)</li>
+<li>Consolidated demographic information across repeated observations using documented rules for resolving conflicting values (most common value, then first-in).</li>
+<li>Derived subject-level outcomes (e.g., any reported mistreatment).</li>
 </ul>
 </section>
-<section id="analytical-work" class="level2">
-<h2 class="anchored" data-anchor-id="analytical-work">Analytical Work</h2>
+<section id="analytical-work" class="level3">
+<h3 class="anchored" data-anchor-id="analytical-work">Analytical Work</h3>
 <ul>
-<li>Explored response patterns, demographic stratifications, and temporal trends<br>
-</li>
-<li>Assessed agreement between screening results, medic intent, APS intake, and APS outcome<br>
-</li>
-<li>Constructed multi-layer consort flow diagrams</li>
+<li>Explored response patterns, demographic stratification, and temporal trends.</li>
+<li>Evaluated agreement between DETECT screening results, documented EMS reporting intentions, APS intake records, and investigation determinations.</li>
+<li>Constructed multi-layer CONSORT flow diagrams.</li>
 </ul>
 </section>
-<section id="documentation-mentorship" class="level2">
-<h2 class="anchored" data-anchor-id="documentation-mentorship">Documentation &amp; Mentorship</h2>
+<section id="documentation-mentorship-research-support" class="level3">
+<h3 class="anchored" data-anchor-id="documentation-mentorship-research-support">Documentation, Mentorship, &amp; Research Support</h3>
 <ul>
-<li>Authored full codebooks for derived data sets<br>
-</li>
-<li>Co-authored academic manuscript (currently in revision)<br>
-</li>
-<li>Mentored junior colleague in data wrangling, documentation, and writing process</li>
+<li>Developed reproducible Quarto workflows and comprehensive codebooks documenting derived data sets and analytical procedures.</li>
+<li>Developed a de-identified analytical data set to support additional follow-up investigations by collaborating researchers.</li>
+<li>Co-authored the scholarly manuscript, contributing to methodological documentation, statistical interpretation, and manuscript development.</li>
+<li>Mentored a junior researcher in data pre-processing, reproducible documentation, and analytical workflows, including application of the EMS subject-identification methods developed during the one-year pilot.</li>
 </ul>
 </section>
 </section>
-<section id="code-highlights" class="level1">
-<h1>Code Highlights</h1>
-<p>The MedStar data was cleaned and provided within-set subject IDs by a junior colleague, using the process I’d previously developed in the <a href="./2023_detect_1-year.html">DETECT 1-Year Pilot Evaluation</a> project.</p>
-<section id="data-cleaning-id-creation" class="level2">
-<h2 class="anchored" data-anchor-id="data-cleaning-id-creation">Data Cleaning &amp; ID Creation</h2>
+<section id="code-highlights" class="level2">
+<h2 class="anchored" data-anchor-id="code-highlights">Code Highlights</h2>
+<p>The MedStar data were cleaned and provided within-set subject IDs by a junior colleague, using the process I’d previously developed in the <a href="./2023_detect_1-year.html">DETECT 1-Year Pilot Evaluation</a> project.</p>
+<section id="data-cleaning-id-creation" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-id-creation">Data Cleaning &amp; ID Creation</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -521,21 +537,25 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_01_cleaning.qmd"><code>data_unique_person_01_aps_01_cleaning.qmd</code></a></td>
-<td>APS cleaning &amp; address standardization</td>
+<td>APS identifier cleaning &amp; address standardization</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_03_fl_chunk_cleaning.qmd"><code>data_unique_person_01_aps_03_fl_chunk_cleaning.qmd</code></a></td>
-<td>Deduplicated APS fuzzy-match chunks</td>
+<td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_02_fl_chunk_generation.qmd"><code>data_unique_person_01_aps_02_fl_chunk_generation.qmd</code></a></td>
+<td>Matching-variable selection, missingness-based partitioning, and initial probabilistic linkage</td>
 </tr>
 <tr class="odd">
+<td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_03_fl_chunk_cleaning.qmd"><code>data_unique_person_01_aps_03_fl_chunk_cleaning.qmd</code></a></td>
+<td>Review and refinement of within-chunk matches</td>
+</tr>
+<tr class="even">
 <td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_01_aps_04_fl_chunk_folding.qmd"><code>data_unique_person_01_aps_04_fl_chunk_folding.qmd</code></a></td>
-<td>Merged final APS subject IDs</td>
+<td>Cross-chunk reconciliation and unified APS subject ID generation</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="emsaps-matching-linkage" class="level2">
-<h2 class="anchored" data-anchor-id="emsaps-matching-linkage">EMS–APS Matching &amp; Linkage</h2>
+<section id="emsaps-matching-linkage" class="level3">
+<h3 class="anchored" data-anchor-id="emsaps-matching-linkage">EMS–APS Matching &amp; Linkage</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -546,7 +566,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_02_ms-aps_01_fl_generation.qmd"><code>data_unique_person_02_ms-aps_01_fl_generation.qmd</code></a></td>
-<td>Cross-dataset fuzzy matching</td>
+<td>Cross-system fuzzy matching</td>
 </tr>
 <tr class="even">
 <td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/data_management/unique_person_identification/data_unique_person_02_ms-aps_02_fl_cleaning.qmd"><code>data_unique_person_02_ms-aps_02_fl_cleaning.qmd</code></a></td>
@@ -559,8 +579,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="analysis" class="level2">
-<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<section id="analysis" class="level3">
+<h3 class="anchored" data-anchor-id="analysis">Analysis</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -593,15 +613,19 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><a href="https://github.com/corvidfox/detect_fu_interviews_public/blob/main/analysis/analysis_05_consort_diagrams.qmd"><code>analysis_05_consort_diagrams.qmd</code></a></td>
 <td>Cohort Flow</td>
-<td>Multi-layer consort tables and diagrams</td>
+<td>Multi-layer CONSORT tables and diagrams</td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
-<section id="reflections" class="level1">
-<h1>Reflections</h1>
-<p>This project pushed the limits of public health data infrastructure—requiring thoughtful deduplication, linkage theory, and scalable analysis under compute constraints. I developed chunked fuzzy matching workflows and robust mapping strategies to integrate fragmented APS records with EMS screening data. As a secondary author on the manuscript, I also mentored a junior colleague through the analysis and writing process—making this not just a technical milestone, but a leadership one.</p>
+<section id="reflections" class="level2">
+<h2 class="anchored" data-anchor-id="reflections">Reflections</h2>
+<p>This project represented a substantial evolution of the record-linkage framework I first developed during the <a href="./2023_detect_1-year.html">DETECT one-year pilot</a>. Scaling the approach to hundreds of thousands of administrative records required more than computational optimization. It demanded careful attention to how identifying information was represented, how uncertainty was handled, and how matching decisions could be documented and reproduced.</p>
+<p>One of the most valuable lessons was that data preparation and probabilistic linkage cannot be treated as entirely separate problems. Decisions about standardization, missingness, and the preservation of contextual information directly influence the quality of subsequent matches.</p>
+<p>The project also gave me the opportunity to mentor a junior colleague through aspects of data preparation, documentation, and manuscript development. Supporting someone else’s work while maintaining responsibility for my own analytical contributions strengthened my appreciation for clear, reproducible research workflows as a foundation for effective collaboration.</p>
+<p>The linked EMS–APS data set developed through this project subsequently served as the gold-standard reference for a collaborative study evaluating LLM-assisted record linkage. Drawing on the challenges encountered during its development, I also contributed methodological guidance and proposed approaches for using language models to automate identifier standardization, interpret contextual information, and support more adaptable record-linkage workflows. The resulting methods manuscript is currently in coauthor review.</p>
+<p>Together, these experiences reinforced my interest in developing computational methods that make complex biomedical and public health data more reliable, interpretable, and useful for scientific research.</p>
 
 
 </section>
@@ -671,13 +695,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

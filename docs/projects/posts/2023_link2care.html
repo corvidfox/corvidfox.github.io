@@ -8,7 +8,7 @@
 
 <meta name="author" content="Morrígan M.">
 <meta name="dcterms.date" content="2024-01-22">
-<meta name="description" content="Rebuilt and documented a fragmented data set for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final data set included 1,606 subjects and 1,129 variables.">
+<meta name="description" content="Reconstructed and harmonized fragmented research data from Link2Care, a randomized controlled trial investigating health and housing outcomes among formerly incarcerated adults experiencing homelessness. Integrated heterogeneous data sources (QDS, REDCap, Excel, SPSS, SAS), developed reproducible R pipelines, and generated comprehensive variable documentation. The resulting analysis-ready data set contained 1,606 participants and 1,129 variables.">
 
 <title>Link2Care RCT: Data Rescue and Reproducible Research Pipelines – Data Science &amp; Bioinformatics Portfolio</title>
 <style>
@@ -359,7 +359,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Rebuilt and documented a fragmented data set for Link2Care, an RCT targeting health and housing outcomes among formerly incarcerated homeless adults. Standardized variables across QDS, REDCap, Excel, SPSS, and SAS inputs, created reproducible pipelines, and generated a full codebook. Final data set included 1,606 subjects and 1,129 variables.
+    Reconstructed and harmonized fragmented research data from Link2Care, a randomized controlled trial investigating health and housing outcomes among formerly incarcerated adults experiencing homelessness. Integrated heterogeneous data sources (QDS, REDCap, Excel, SPSS, SAS), developed reproducible R pipelines, and generated comprehensive variable documentation. The resulting analysis-ready data set contained 1,606 participants and 1,129 variables.
   </div>
 </div>
 
@@ -396,18 +396,17 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="project-summary" class="level2">
 <h2 class="anchored" data-anchor-id="project-summary">Project Summary</h2>
-<p><strong>Link2Care</strong> was a multi-year randomized controlled trial (RCT) aimed at reducing re-incarceration and improving health outcomes among homeless adults recently released from jail. The study leveraged mobile technology and case management to connect participants with healthcare and social services.</p>
+<p><strong>Link2Care</strong> was a multi-year randomized controlled trial (RCT) aimed at reducing re-incarceration and improving health outcomes among recently incarcerated adults experiencing homelessness. The study leveraged mobile technology and case management to connect participants with healthcare and social services.</p>
 <ul>
 <li><strong>Study Registration</strong>: <a href="https://clinicaltrials.gov/study/NCT03399500?term=link2care&amp;rank=3">ClinicalTrials.gov NCT03399500</a><br>
 </li>
-<li><strong>Institution</strong>: <a href="https://sph.uth.edu/campuses/dallas">UTHealth School of Public Health (Dallas Campus)</a><br>
-</li>
+<li><strong>Institution</strong>: <a href="https://sph.uth.edu/campuses/dallas">University of Texas Health Science Center, School of Public Health (Dallas Campus)</a></li>
 <li><strong>My PI</strong>: <a href="https://brad-cannell.github.io/">Dr.&nbsp;M. Brad Cannell</a><br>
 </li>
 <li><strong>Study Lead PIs</strong>: <a href="https://medicine.ouhsc.edu/academic-departments/family-and-preventive-medicine/faculty/michael-s-businelle-phd">Dr.&nbsp;Michael Businelle</a>, <a href="https://mmhpi.org/staff/jennifer-gonzalez/">Dr.&nbsp;Jennifer Reingle Gonzalez</a><br>
 </li>
 <li><strong>Objective</strong>: Reconstruct, harmonize, and document these fragmented data sets into a consistent, analysis-ready research resource</li>
-<li><strong>Data Time-frame</strong>: April 2018 - May 2023<br>
+<li><strong>Data Timeframe</strong>: April 2018 - May 2023<br>
 </li>
 <li><strong>Project Involvement</strong>: Sept 2023 - Jan 2024<br>
 </li>
@@ -421,7 +420,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The central challenge was not simply combining files: it was establishing a consistent representation of the underlying study data while preserving the information necessary to trace variables back to their original sources and reproduce the transformations applied to them.</p>
 <section id="tech-stack-constraints" class="level3">
 <h3 class="anchored" data-anchor-id="tech-stack-constraints">Tech Stack &amp; Constraints</h3>
-<p>This project involved rescuing a fragmented data set collected via <strong>QDS</strong>, <strong>REDCap</strong>, and <strong>Excel</strong> along with data files that were pre-processed with <strong>SPSS</strong> and <strong>SAS</strong> - with minimal validation and inconsistent variable naming. Despite the complexity, all work was completed on a <strong>local workstation</strong> with reproducible outputs and documentation.</p>
+<p>All data rescue, auditing, and documentation workflows were executed reproducibly on a <strong>single local workstation</strong>, accommodating strict data-privacy constraints without cloud compute infrastructure.</p>
 </section>
 <section id="core-tools-libraries-r" class="level3">
 <h3 class="anchored" data-anchor-id="core-tools-libraries-r">Core Tools &amp; Libraries (R)</h3>
@@ -443,7 +442,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Restructured delayed discounting task (DDT), arrest, and bridge session data into standardized longitudinal formats organized by participant and study visit (long format).</li>
 <li>Evaluated and validated date windows against study protocols to improve temporal consistency.</li>
 <li>Developed documented pre-processing workflows to support reproducibility and subsequent integration.</li>
-<li><strong>Documentation:</strong> <a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd">Preprocessing QMD</a></li>
+<li><strong>Documentation:</strong> <a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_01_preprocess.qmd">Pre-processing QMD</a></li>
 </ul>
 </section>
 <section id="variable-harmonization-metadata-mapping" class="level3">
@@ -458,9 +457,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="data-integration-cleaning" class="level3">
 <h3 class="anchored" data-anchor-id="data-integration-cleaning">Data Integration &amp; Cleaning</h3>
 <ul>
-<li>Integrated datasets into a consolidated, participant-level structure (wide format) containing <strong>1,606 records and 1,129 variables</strong>.</li>
+<li>Integrated data sets into a consolidated, participant-level structure (wide format) containing <strong>1,606 records and 1,129 variables</strong>.</li>
 <li>Identified and resolved duplicate records and overlapping variables during integration.</li>
-<li>Developed reproducible R workflows for data set combination, derived-variable calculations, and postprocessing.</li>
+<li>Developed reproducible R workflows for data set combination, derived-variable calculations, and post-processing.</li>
 <li><strong>Documentation:</strong>
 <ul>
 <li><a href="https://github.com/corvidfox/link2care_public/blob/master/data_survey_03_combining.qmd">Combining QMD</a><br>
