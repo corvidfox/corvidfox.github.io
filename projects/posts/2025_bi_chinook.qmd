@@ -1,10 +1,10 @@
 ---
-title: "Chinook BI Dashboard: SQL-Driven Insights for a Digital Music Store"
-description: "A portfolio project showcasing end-to-end analytics using SQL, R (+ Shiny), Python (+ Dash), and Tableau. Highlights KPI development, dashboard engineering, and business insight generation."
-author: "Morrigan M."
+title: "Chinook Business Intelligence: SQL & Cross-Platform Dashboards"
+description: "End-to-end business intelligence project featuring SQL-driven analytics and interactive dashboards built independently in R/Shiny, Python/Dash, and Tableau. Demonstrates KPI development, customer retention analysis, and cross-platform dashboard engineering."
+author: "Morrígan M."
 
 date: 2025-08-05
-date-modified: 2026-04-17
+date-modified: 2026-12-09
 
 image: ../../img/project_imgs/chinook_schema_light.png
 
@@ -15,63 +15,63 @@ categories: ["SQL", "R", "Shiny", "Python", "Dash", "Tableau", "Dashboard", "Dat
 prog_lang: ["SQL", "R", "Python", "Tableau"]
 doc_lang: ["English (EN)"]
 use_case: ["Dashboard", "Data Analysis", "Business Intelligence"]
-product: ["Dashboard", "Exploratory Analysis"]
+product: ["Dashboard", "Exploratory Report"]
 domain: ["Retail Analytics"]
 data_source: ["Chinook"]
 ml_type: []
 depth: ["Short"]
-tools: ["DuckDB", "Shiny", "Dash"]
+tools: ["DuckDB", "Shiny", "Dash", "Tableau"]
 
-r_pkgs: ["DBI", "duckdb", "dplyr", "ggplot2", "plotly", "tidyr", "forcats", "countrycode", "bslib", "bsicons", "bsplus", "cachem", "memoise", "rlang", "shiny", "shinyWidgets", "shinydashboard", "glue", "lubridate", "scales", "tibble", "purr", "markdown"]
-py_pkgs: ["dash", "dash_mantine_components", "dash-bootstrap-components", "dash_ag_grid", "pandas", "numpy", "duckdb", "plotly", "Flask", "gunicorn", "dash-iconify"]
+r_pkgs: ["DBI", "duckdb", "dplyr", "ggplot2", "plotly", "tidyr", "forcats", "countrycode", "bslib", "bsicons", "bsplus", "cachem", "memoise", "rlang", "Shiny", "shinyWidgets", "shinydashboard", "glue", "lubridate", "scales", "tibble", "purrr", "markdown"]
+py_pkgs: ["Dash", "dash_mantine_components", "dash-bootstrap-components", "dash_ag_grid", "pandas", "numpy", "duckdb", "plotly", "Flask", "gunicorn", "dash-iconify"]
 ---
 
-_A recruiter-ready showcase of SQL-powered storytelling and dashboard engineering_
+This project demonstrates an end-to-end business intelligence workflow, from SQL-based data exploration and KPI development to interactive dashboard implementation. Using the [Chinook](https://github.com/lerocha/chinook-database) data set, which represents a fictional digital music store, I developed an exploratory report and three dashboard implementations in R/Shiny, Python/Dash, and Tableau.
 
-This project demonstrates applied analytics workflows anchored in real business questions using a structured but compact dataset. Inspired by business intelligence toolchains, it combines SQL-driven data modeling with interactive dashboards across R (Shiny), Python, and Tableau. Each deliverable highlights how I approach KPIs, retention metrics, and executive-level insights—core skills that translate across industries and team functions.
+By translating the same business questions across multiple platforms, the project demonstrates both analytical consistency and the ability to adapt data workflows and visualizations to different technical environments and stakeholder needs.
 
-# Why This Matters
+## Why This Matters
 
-In fast-paced, data-driven organizations, analysts and decision-makers rely on clear, actionable insights from messy or evolving data. This project was built to spotlight:
+Business intelligence requires more than generating visualizations. Effective dashboards depend on reliable data transformations, clearly defined metrics, and interfaces that make analytical results accessible to different audiences.
 
-- End-to-end analytics: data exploration → SQL ETL → dashboard design
-- SQL proficiency across joins, windows, staging, and KPI calculation
-- Dashboard interfaces tailored for technical and non-technical users
-- Cross-platform fluency in R, Python and, Tableau
-- Modular architecture designed for scalability and reuse
+This project demonstrates:
 
-Designed with interview walkthroughs in mind, this portfolio piece simulates the analytical cycles common in business contexts—where performance, clarity, and speed matter. It reflects how thoughtful engineering and data storytelling can bridge gaps between raw data and real decisions.
+- **End-to-end analytics:** Data exploration, SQL transformations, KPI development, and dashboard implementation.
+- **SQL proficiency:** Joins, CTEs, window functions, temporary tables, and metric calculations.
+- **Cross-platform development:** Comparable analytical functionality implemented in R/Shiny, Python/Dash, and Tableau.
+- **Business-oriented analysis:** Revenue trends, geographic performance, customer retention, and product-level insights.
+- **Reusable architecture:** Modular components, caching strategies, and maintainable analytical workflows.
 
-# Business Questions
+## Business Questions
 
 Throughout this project, I explored key questions relevant to business strategy, customer behavior, and performance insights, with a time-based perspective embedded in each analysis:
 
 1. **Where is revenue coming from geographically?**  
 2. **What genres or artists generate the most income?**  
-3. **How many customers are repeat buyers?**
+3. **How effectively does the business retain customers over time?**
 
 These questions shaped both the exploratory analysis and the design of each dashboard panel.
 
-# Deliverables {#deliverables}
+## Deliverables {#deliverables}
 
 To showcase the analytics pipeline across multiple formats, I produced the following deliverables. Each highlights a different stage—from insight development to stakeholder-ready dashboards:
 
 | Deliverable         | Description |
 |---------------------|-------------|
-| Static Report       | Exploratory deep dive using R & Python with SQL-backed plots |
-| R + Shiny Dashboard | Interactive dashboard with modular components and KPI filters |
-| Python + Dash Dashboard     | Dashboard with Plotly and DuckDB SQL  |
-| Tableau Workbook    | Clean visualization interface for non-coders |
+| Static Report  | SQL-backed business analysis and visualizations developed in R and Python |
+| R + Shiny Dashboard | Interactive BI application with modular components and dynamic KPI filtering |
+| Python + Dash Dashboard | Interactive BI application featuring SQL-driven analytics and reusable components  |
+| Tableau Workbook | Stakeholder-oriented dashboard with interactive visualizations and KPI exploration |
 
-## Exploratory Report {#d1-report}
+### Exploratory Report {#d1-report}
 
-This report performs a structured deep dive into the dataset to identify key patterns, trends, and opportunities. It frames strategic business questions in a readable format and sets the stage for later dashboard design.
+This report performs a structured deep dive into the data set to identify key patterns, trends, and opportunities. It frames strategic business questions in a readable format and sets the stage for later dashboard design.
 
-It’s built in Quarto and hosted on this site. Visualizations include time-series charts, choropleth maps, cohort retention heatmaps, all paired with summary insights and strategy callouts.
+It’s built in Quarto and hosted on this site. Visualizations include time-series charts, choropleth maps, cohort retention heatmaps, all paired with summary insights and strategy call-outs.
 
 ➡️ [View Report](../reports/2025_bi_chinook_report.html)
 
-### Tech Stack
+#### Tech Stack
 
 | Tool            | Purpose                                   |
 |-----------------|-------------------------------------------|
@@ -80,14 +80,14 @@ It’s built in Quarto and hosted on this site. Visualizations include time-seri
 | ggplot2         | Static plots in R                         |
 | plotly          | Interactive plots in R & Python           |
 
-## R + Shiny Dashboard {#d2-rshinybi}
+### R + Shiny Dashboard {#d2-rshinybi}
 
-Designed as an interactive walkthrough, this dashboard showcases how SQL-powered insights can drive filtering, visuals, and decision-support. The dashboard includes genre, artist, country, and time filters with dedicated panels for temporal trends, geographic distribution, performance by genre and artist, customer retention, and narrative key insights. Key KPIs are identified and displayed on all panels.
+Built in R/Shiny with DuckDB as the SQL backend, this interactive dashboard integrates dynamic filtering, KPI summaries, and visualizations to support exploration of revenue, customer behavior, and product performance. The dashboard includes genre, artist, country, and time filters with dedicated panels for temporal trends, geographic distribution, performance by genre and artist, customer retention, and narrative key insights. Key KPIs are identified and displayed on all panels.
 
 🔗 GitHub Repo: [corvidfox/chinook-dashboard-rshiny](https://github.com/corvidfox/chinook-dashboard-rshiny)  
-🌐 Live App: [Hosted on Posit Connect](https://corvidfox-chinook-dashboard-rshiny.share.connect.posit.cloud/)
+🌐 Live App: [Hosted on Posit Connect](https://corvidfox-chinook-dashboard-rshiny.share.connect.posit.cloud/) (May take ~30-60 seconds to wake on first load)
 
-### Key Features
+#### Key Features
 
 - SQL-powered joins, CTEs, windows for KPIs  
 - Genre, country, artist, and date filtering  
@@ -97,7 +97,7 @@ Designed as an interactive walkthrough, this dashboard showcases how SQL-powered
 - Modular Shiny architecture with responsive UX  
 - Light/dark theming via `bslib`, with plot restyling  
 
-### Tech Stack
+#### Tech Stack
 
 | Tool        | Purpose                     |
 |-------------|-----------------------------|
@@ -110,18 +110,18 @@ Designed as an interactive walkthrough, this dashboard showcases how SQL-powered
 
 Additional narrative technical details are also provided in the app itself. On the "Key Insights" panel, look for the "Technical Notes" section.
 
-### Preview
+#### Preview
 
 ![GIF Preview](../../img/project_imgs/chinook_bi_rshiny_preview.gif){fig-align="center" fig-alt="A preview of the R Shiny dashboard showing a user clicking through tabs to view different plots, adding a filter, and changing the theme."}
 
-## Python + Dash Dashboard {#d3-pydashbi}
+### Python + Dash Dashboard {#d3-pydashbi}
 
-This dashboard mirrors the R+Shiny build while fully reimagining the app in Python’s Dash ecosystem. It demonstrates scalable architecture, SQL-powered filtering, and performance-focused engineering using DuckDB and Plotly. The interface responds to filters for country, genre, artist, and time—generating KPI cards, plots, and data tables across panels for trend analysis, geographic performance, retention insights, and strategic 
+This dashboard mirrors the R + Shiny build while fully re-imagining the app in Python’s Dash ecosystem. It demonstrates scalable architecture, SQL-powered filtering, and performance-focused engineering using DuckDB and Plotly. The interface responds to filters for country, genre, artist, and time—generating KPI cards, plots, and data tables across panels for trend analysis, geographic performance, retention insights, and strategic business takeaways.
 
 🔗 GitHub Repo: [corvidfox/chinook-dashboard-pydash](https://github.com/corvidfox/chinook-dashboard-pydash/)  
-🌐 Live App: [Hosted on Render](https://chinook-dashboard-pydash.onrender.com/)
+🌐 Live App: [Hosted on Render](https://chinook-dashboard-pydash.onrender.com/) (May take ~30-60 seconds to wake on first load)
 
-### Key Features
+#### Key Features
 
 - SQL-based staging and temp tables for efficient query logic  
 - Dash Mantine Components for unified light/dark theming  
@@ -131,7 +131,9 @@ This dashboard mirrors the R+Shiny build while fully reimagining the app in Pyth
 - DuckDB powering all analytics in read-only mode  
 - Cached function calls and global connection sharing for speed
 
-### Tech Stack
+Developed independently from the Shiny implementation, this version demonstrates how comparable analytical functionality can be implemented using Python-native components, reusable application logic, and deployment-oriented architecture.
+
+#### Tech Stack
 
 | Tool                   | Purpose                                      |
 |------------------------|----------------------------------------------|
@@ -143,13 +145,11 @@ This dashboard mirrors the R+Shiny build while fully reimagining the app in Pyth
 | Gunicorn               | WSGI deployment server                       |
 | Render                 | Cloud hosting with environment config        |
 
-This deliverable was built as a platform-native alternative to the Shiny version, emphasizing component reuse, production-readiness, and cross-platform fluency.
-
-### Preview
+#### Preview
 
 ![GIF Preview](../../img/project_imgs/chinook_bi_pydash_preview.gif){fig-align="center" fig-alt="A preview of the Python Dash dashboard showing filters being applied and plots being updated with light and dark themes."}
 
-## Tableau Dashboard {#d4-tableaubi}
+### Tableau Dashboard {#d4-tableaubi}
 
 As a final translation, this Tableau dashboard replicates the same KPIs, insights, and filtering experience as the R and Python versions, this time optimized for point-and-click consumption by business users. It’s designed to demonstrate fluency across platforms and provide an accessible, "no-code" interface for stakeholders.
 
@@ -157,7 +157,7 @@ The dashboard features collapsible filters for **genre**, **artist**, **country*
 
 🌐 [View Tableau Dashboard](https://public.tableau.com/app/profile/morrigan.mahady/viz/Chinook_BI/Time-Series?publish=yes)
 
-### Key Features
+#### Key Features
 
 - Filterable interface for business and non-technical users  
 - Metric selection and dynamic drill-downs by country, genre, artist, and time  
@@ -166,9 +166,9 @@ The dashboard features collapsible filters for **genre**, **artist**, **country*
 - Executive “Insights” panel with summary stats and strategic flags  
 - Fully hosted and accessible via Tableau Public  
 
-While this version offers an approachable UI, it trades off engineering flexibility compared to Shiny or Dash. Tableau was used here to demonstrate adaptability to industry-standard BI tools, even when platform limitations restrict analytical depth or design precision.
+The Tableau implementation emphasizes accessible, stakeholder-oriented exploration of the same business metrics developed in the R and Python applications. It demonstrates how a consistent analytical framework can be adapted to a widely used business intelligence platform with different development and interaction models.
 
-### Tech Stack
+#### Tech Stack
 
 | Tool         | Purpose                                       |
 |--------------|-----------------------------------------------|
@@ -176,6 +176,10 @@ While this version offers an approachable UI, it trades off engineering flexibil
 | .hyper files | Extracts prepared from DuckDB via Python      |
 | Python       | Data prep and transformation before import    |
 
-### Preview
+#### Preview
 
 ![GIF Preview](../../img/project_imgs/chinook_bi_tableau_preview.gif){fig-align="center" fig-alt="A preview of the Tableau dashboard showing filters being applied and plots updating."}
+
+## Reflections {#reflections}
+
+Coming from a background in healthcare and epidemiology, I wanted to explore how my analytical skills could translate to a different industry. Developing the same business intelligence application across three platforms challenged me to approach familiar analytical problems through different technical frameworks, balancing performance, usability, and maintainability. The experience reinforced my interest in building tools that make complex data accessible and useful to others.
