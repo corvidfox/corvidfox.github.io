@@ -3,7 +3,7 @@ title: "DETECT 1-Year Pilot Evaluation"
 description: "Evaluated the first-year implementation of DETECT, an elder mistreatment screening tool embedded in EMS electronic care records. Developed probabilistic record-linkage workflows in R to identify unique individuals and integrate EMS encounters with Adult Protective Services records. Analyzed screening fidelity, reporting patterns, and linked outcomes, delivering a reproducible analytical pipeline, comprehensive documentation, and a full manuscript draft."
 author: "Morrígan M."
 
-image: ../../img/project_imgs/logo_detect.png
+image: ../../assets/img/project_imgs/logo_detect.png
 
 date: 2023-09-11
 date-modified: 2026-12-09
@@ -20,10 +20,10 @@ categories: [
 prog_lang: ["R"]
 doc_lang: ["English (EN)"]
 use_case: [
-  "Health Informatics", "Public Health", "Data Cleaning", "Data Analysis"
+  "Health Informatics", "Public Health", "Data Cleaning", "Data Analysis", "Record Linkage"
   ]
 product: ["Manuscript", "Statistical Analysis", "Record Linkage Pipeline"]
-domain: ["Academic Research", "Public Health", "Elder Mistreatment"]
+domain: ["Public Health", "Elder Mistreatment"]
 data_source: ["EMS", "APS"]
 post_type: ["Work Product", "Academic Research"]
 ml_type: []

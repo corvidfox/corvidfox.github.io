@@ -3,7 +3,7 @@ title: "MPH Thesis: Epigenome-Wide Associations of Factor VIII and von Willebran
 description: "MPH thesis investigating DNA methylation associations with circulating FVIII and vWF levels through a multi-cohort EWAS meta-analysis. Developed tiered meta-analysis models, evaluated technical and population heterogeneity, and characterized biological associations across five CHARGE Consortium studies."
 author: "Morrígan M."
 
-image: ../../img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png
+image: ../../assets/img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png
 
 date: 2025-12-01
 date-modified: 2026-12-09
@@ -25,7 +25,7 @@ use_case: [
 ]
 product: ["Thesis", "Statistical Analysis", "Research Presentation"]
 domain: [
-  "Academic Research", "Molecular Epidemiology",
+  "Molecular Epidemiology",
   "Cardiovascular Disease", "Epigenetics"
 ]
 data_source: ["CHARGE Consortium",
@@ -92,7 +92,7 @@ Separate models were generated for FVIII and vWF. CpG sites represented in only 
 
 Sensitivity analyses examined the consistency of associations across array types, population groups, and the temporal relationship between methylation and phenotype measurements. Significant CpG sites were subsequently annotated using genomic reference information, previous EWAS and GWAS findings, and molecular quantitative trait associations.
 
-![Analysis Workflow](../../img/project_imgs/2025_fviii-vwf-thesis_analysis-approach.png){fig-align="center" fig-alt="Diagram illustrating the tiered EWAS meta-analysis, aggregating study results by population, then methylation array type, and finally into a combined model."}
+![Analysis Workflow](../../assets/img/project_imgs/2025_fviii-vwf-thesis_analysis-approach.png){fig-align="center" fig-alt="Diagram illustrating the tiered EWAS meta-analysis, aggregating study results by population, then methylation array type, and finally into a combined model."}
 
 ### Computing Environment
 

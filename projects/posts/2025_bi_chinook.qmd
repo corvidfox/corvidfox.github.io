@@ -6,21 +6,22 @@ author: "Morrígan M."
 date: 2025-08-05
 date-modified: 2026-12-09
 
-image: ../../img/project_imgs/chinook_schema_light.png
+image: ../../assets/img/project_imgs/chinook_schema_light.png
 
 # TEMPORARY - until I get the sidebar thing done
 categories: ["SQL", "R", "Shiny", "Python", "Dash", "Tableau", "Dashboard", "Data Analysis", "Business Intelligence", "Exploratory Analysis", "Retail Analytics", "Chinook", "Short", "DuckDB"]
 
 # Filterable Meta-Data (Future Build)
-prog_lang: ["SQL", "R", "Python", "Tableau"]
+prog_lang: ["SQL", "R", "Python"]
 doc_lang: ["English (EN)"]
-use_case: ["Dashboard", "Data Analysis", "Business Intelligence"]
+use_case: ["Business Intelligence", "Data Analysis"]
 product: ["Dashboard", "Exploratory Report"]
 domain: ["Retail Analytics"]
 data_source: ["Chinook"]
 ml_type: []
 depth: ["Short"]
 tools: ["DuckDB", "Shiny", "Dash", "Tableau"]
+post_type: ["Portfolio Project"]
 
 r_pkgs: ["DBI", "duckdb", "dplyr", "ggplot2", "plotly", "tidyr", "forcats", "countrycode", "bslib", "bsicons", "bsplus", "cachem", "memoise", "rlang", "Shiny", "shinyWidgets", "shinydashboard", "glue", "lubridate", "scales", "tibble", "purrr", "markdown"]
 py_pkgs: ["Dash", "dash_mantine_components", "dash-bootstrap-components", "dash_ag_grid", "pandas", "numpy", "duckdb", "plotly", "Flask", "gunicorn", "dash-iconify"]
@@ -112,7 +113,7 @@ Additional narrative technical details are also provided in the app itself. On t
 
 #### Preview
 
-![GIF Preview](../../img/project_imgs/chinook_bi_rshiny_preview.gif){fig-align="center" fig-alt="A preview of the R Shiny dashboard showing a user clicking through tabs to view different plots, adding a filter, and changing the theme."}
+![GIF Preview](../../assets/img/project_imgs/chinook_bi_rshiny_preview.gif){fig-align="center" fig-alt="A preview of the R Shiny dashboard showing a user clicking through tabs to view different plots, adding a filter, and changing the theme."}
 
 ### Python + Dash Dashboard {#d3-pydashbi}
 
@@ -147,7 +148,7 @@ Developed independently from the Shiny implementation, this version demonstrates
 
 #### Preview
 
-![GIF Preview](../../img/project_imgs/chinook_bi_pydash_preview.gif){fig-align="center" fig-alt="A preview of the Python Dash dashboard showing filters being applied and plots being updated with light and dark themes."}
+![GIF Preview](../../assets/img/project_imgs/chinook_bi_pydash_preview.gif){fig-align="center" fig-alt="A preview of the Python Dash dashboard showing filters being applied and plots being updated with light and dark themes."}
 
 ### Tableau Dashboard {#d4-tableaubi}
 
@@ -178,7 +179,7 @@ The Tableau implementation emphasizes accessible, stakeholder-oriented explorati
 
 #### Preview
 
-![GIF Preview](../../img/project_imgs/chinook_bi_tableau_preview.gif){fig-align="center" fig-alt="A preview of the Tableau dashboard showing filters being applied and plots updating."}
+![GIF Preview](../../assets/img/project_imgs/chinook_bi_tableau_preview.gif){fig-align="center" fig-alt="A preview of the Tableau dashboard showing filters being applied and plots updating."}
 
 ## Reflections {#reflections}
 

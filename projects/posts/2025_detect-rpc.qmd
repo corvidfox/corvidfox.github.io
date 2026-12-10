@@ -3,7 +3,7 @@ title: "DETECT-RPC"
 description: "Multi-site randomized controlled trial evaluating an adapted elder mistreatment screening tool for primary care. Contributed to study protocols, regulatory documentation, statistical planning, EHR integration design, REDCap instruments, and coordination between clinical and research teams across seven programs."
 author: "Morrígan M."
 
-image: ../../img/project_imgs/logo_detect_2023.png
+image: ../../assets/img/project_imgs/logo_detect_2023.png
 
 date: 2025-08-01
 date-modified: 2026-12-09
@@ -18,11 +18,10 @@ categories: [
 prog_lang: ["R", "SQL"]
 doc_lang: ["English (EN)"]
 use_case: [
-  "Health Informatics", "Public Health", "RCT", "Protocol Design",
-  "Research Operations"
+  "Health Informatics", "Research Operations"
   ]
 product: ["Protocol Design", "Dashboard", "Regulatory Documentation", "REDCap Instruments", "ETL Planning"]
-domain: ["Academic Research", "Public Health", "Elder Mistreatment"]
+domain: ["Public Health", "Elder Mistreatment", "Randomized Controlled Trial (RCT)"]
 data_source: ["Primary Care", "EMR/EHR", "Cerner", "Epic"]
 post_type: ["Work Product", "Academic Research"]
 ml_type: []

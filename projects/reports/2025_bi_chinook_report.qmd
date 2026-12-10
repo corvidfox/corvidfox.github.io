@@ -115,10 +115,10 @@ The SQLite version of the data was downloaded and converted into a [DuckDB](http
 The database schema was examined through [existing documentation](https://github.com/lerocha/chinook-database) and query-based exploration. A schema diagram was created with [dbdiagram](https://dbdiagram.io/home).
 
 :::{.light-content}
-![Chinook Database Schema](../../img/project_imgs/chinook_schema_light.png){fig-align="center" fig-alt="A database schema diagram for the Chinook database."}
+![Chinook Database Schema](../../assets/img/project_imgs/chinook_schema_light.png){fig-align="center" fig-alt="A database schema diagram for the Chinook database."}
 :::
 :::{.dark-content}
-![Chinook Database Schema](../../img/project_imgs/chinook_schema_dark.png){fig-align="center" fig-alt="A database schema diagram for the Chinook database."}
+![Chinook Database Schema](../../assets/img/project_imgs/chinook_schema_dark.png){fig-align="center" fig-alt="A database schema diagram for the Chinook database."}
 :::
 
 From this schema, key tables of interest were identified for each business question:

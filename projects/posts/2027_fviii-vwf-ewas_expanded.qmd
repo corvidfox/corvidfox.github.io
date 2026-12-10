@@ -4,9 +4,9 @@ description: "In-progress expansion of an MPH thesis investigating DNA methylati
 author: "Morrígan M."
 
 # Not sure what a good image would be...
-# image: ../../img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png
+# image: ../../assets/img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png
 
-date: 2025-12-01
+date: 2026-12-09
 date-modified: 2026-12-09
 
 categories: [
@@ -35,7 +35,7 @@ product: [
 ]
 
 domain: [
-  "Academic Research", "Molecular Epidemiology",
+  "Molecular Epidemiology",
   "Cardiovascular Disease", "Epigenetics"
 ]
 
@@ -115,7 +115,7 @@ Sensitivity analyses will evaluate the consistency of associations across methyl
 
 An independent replication phase using TOPMed data is planned, alongside exploration of additional analyses such as Mendelian randomization.
 
-<!-- TO DO WHEN I HAVE ONE ![Analysis Workflow](../../img/project_imgs/2027_fviii-vwf_analysis-approach.png){fig-align="center" fig-alt="Diagram illustrating the tiered EWAS meta-analysis, aggregating study results by population, then methylation array type, and finally into a combined model."} -->
+<!-- TO DO WHEN I HAVE ONE ![Analysis Workflow](../../assets/img/project_imgs/2027_fviii-vwf_analysis-approach.png){fig-align="center" fig-alt="Diagram illustrating the tiered EWAS meta-analysis, aggregating study results by population, then methylation array type, and finally into a combined model."} -->
 
 ### Planned Analyses
 

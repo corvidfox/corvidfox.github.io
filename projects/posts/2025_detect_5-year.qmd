@@ -3,7 +3,7 @@ title: "DETECT 5-Year Follow-Up Evaluation"
 description: "Extended the DETECT elder mistreatment screening evaluation using approximately 92,000 EMS encounters and more than 500,000 APS records. Developed memory-efficient probabilistic record-linkage workflows in R, including extensive identifier standardization, de-duplication, and cross-system integration. Conducted stratified agreement and temporal trend analyses, co-authored a scholarly manuscript, and mentored a junior researcher in reproducible data processing and documentation."
 author: "Morrígan M."
 
-image: ../../img/project_imgs/logo_detect.png
+image: ../../assets/img/project_imgs/logo_detect.png
 
 date: 2025-08-01
 date-modified: 2026-12-09
@@ -20,10 +20,15 @@ categories: [
 prog_lang: ["R"]
 doc_lang: ["English (EN)"]
 use_case: [
-  "Health Informatics", "Public Health", "Data Cleaning", "Data Analysis"
+  "Health Informatics", "Public Health", "Data Cleaning", "Data Analysis", "Record Linkage"
   ]
-product: ["Manuscript", "Exploratory Analysis"]
-domain: ["Academic Research", "Public Health", "Elder Mistreatment"]
+product: [
+  "Statistical Analysis",
+  "Manuscript",
+  "Record Linkage Pipeline",
+  "De-identified Research Dataset"
+]
+domain: ["Public Health", "Elder Mistreatment"]
 data_source: ["EMS", "APS"]
 post_type: ["Work Product", "Academic Research", "Mentorship"]
 ml_type: []

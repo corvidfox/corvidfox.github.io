@@ -3,7 +3,7 @@ title: "Link2Care RCT: Data Rescue and Reproducible Research Pipelines"
 description: "Reconstructed and harmonized fragmented research data from Link2Care, a randomized controlled trial investigating health and housing outcomes among formerly incarcerated adults experiencing homelessness. Integrated heterogeneous data sources (QDS, REDCap, Excel, SPSS, SAS), developed reproducible R pipelines, and generated comprehensive variable documentation. The resulting analysis-ready data set contained 1,606 participants and 1,129 variables."
 author: "Morrígan M."
 
-image: ../../img/project_imgs/link2care.png
+image: ../../assets/img/project_imgs/link2care.png
 
 date: 2024-01-22
 date-modified: 2025-12-09
@@ -19,10 +19,14 @@ categories: [
 prog_lang: ["R"]
 doc_lang: ["English (EN)"]
 use_case: [
-  "Health Informatics", "Public Health", "Data Cleaning", "Data Analysis", "RCT"
+  "Health Informatics", "Data Cleaning"
   ]
-product: ["Data Cleaning"]
-domain: ["Academic Research", "Public Health", "Health Disparities", "Homelessness", "Social Justice"]
+product: [
+  "Analytical Data set",
+  "Data Processing Pipeline",
+  "Data Documentation"
+]
+domain: ["Public Health", "Randomized Controlled Trial (RCT)", "Health Disparities", "Homelessness", "Social Justice"]
 data_source: ["REDCap", "QDS"]
 post_type: ["Work Product", "Academic Research"]
 ml_type: []
