@@ -1,3 +1,5 @@
+/* Styling for the project post browser */
+
 #project-browser{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);gap:1.4rem;align-items:start}
 #project-browser .pb-filters{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;border:1px solid var(--bs-border-color);border-radius:.75rem;padding:1rem;background:var(--bs-body-bg)}
 #project-browser .pb-filter-title{font-size:1.1rem;margin:0 0 1rem}

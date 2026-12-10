@@ -1,0 +1,62 @@
+#project-browser{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);gap:1.4rem;align-items:start}
+#project-browser .pb-filters{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;border:1px solid var(--bs-border-color);border-radius:.75rem;padding:1rem;background:var(--bs-body-bg)}
+#project-browser .pb-filter-title{font-size:1.1rem;margin:0 0 1rem}
+#project-browser .pb-group{border-top:1px solid var(--bs-border-color);padding:.7rem 0}
+#project-browser summary{cursor:pointer;font-weight:600}
+#project-browser .pb-options{display:grid;gap:.45rem;padding:.65rem 0 .2rem}
+#project-browser .pb-option{font-size:.88rem;display:flex;gap:.4rem;align-items:start;cursor:pointer}
+#project-browser .pb-option input{margin-top:.2rem;accent-color:var(--bs-primary)}
+#project-browser .pb-main{min-width:0}
+#project-browser .pb-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.75rem}
+#project-browser .pb-controls input{flex:1 1 210px;min-width:0}
+#project-browser .pb-controls select{flex:0 1 160px}
+#project-browser .pb-count{font-size:.88rem;color:var(--bs-secondary-color)}
+#project-browser .pb-toggle{display:none}
+#project-browser .pb-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+#project-browser .pb-chip{border:1px solid var(--bs-primary);border-radius:1rem;padding:.18rem .65rem;background:var(--bs-body-bg);color:var(--bs-body-color);font-size:.82rem}
+#project-browser .pb-results{display:grid;gap:1rem}
+#project-browser .pb-card{border:1px solid var(--bs-border-color);border-radius:.75rem;overflow:hidden;background:var(--bs-body-bg);display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+#project-browser .pb-image-link{display:block;min-height:130px;background:var(--bs-tertiary-bg)}
+#project-browser .pb-image{width:100%;height:100%;max-height:260px;object-fit:cover}
+#project-browser .pb-card-body{padding:1rem;min-width:0}
+#project-browser .pb-card h3{font-size:1.12rem;margin:0 0 .5rem}
+#project-browser .pb-description{font-size:.92rem;line-height:1.5;margin-bottom:.8rem}
+#project-browser .pb-meta{font-size:.8rem;margin:.35rem 0;display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+#project-browser .pb-tag{border-radius:.35rem;background:var(--bs-tertiary-bg);color:var(--bs-body-color);padding:.1rem .4rem}
+#project-browser button:focus-visible,#project-browser input:focus-visible,#project-browser select:focus-visible,#project-browser summary:focus-visible{outline:2px solid var(--bs-primary);outline-offset:2px}
+@media(max-width:850px){#project-browser{display:block}#project-browser .pb-filters{display:none;position:static;max-height:none;margin-bottom:1rem}#project-browser .pb-filters.pb-open{display:block}#project-browser .pb-toggle{display:inline-block}}
+@media(max-width:540px){#project-browser .pb-card{grid-template-columns:1fr}#project-browser .pb-image-link{height:155px}#project-browser .pb-controls select{flex:1 1 120px}}
+
+/* Quarto layout override: make the browser a true two-column flex layout. */
+#project-browser {display:flex !important;flex-direction:row !important;align-items:flex-start !important;width:100%;max-width:none;gap:1.5rem;}
+#project-browser > .pb-filters {display:block;flex:0 0 245px;width:245px;min-width:0;box-sizing:border-box;}
+#project-browser > .pb-main {display:block;flex:1 1 0;min-width:0;width:0;}
+#project-browser .pb-card {grid-template-columns: minmax(0, 165px) minmax(0,1fr);min-width:0;}
+#project-browser .pb-image-link {min-height:0;height:100%;background:#f1f3f5;}
+#project-browser .pb-image {display:block;width:100%;height:100%;min-height:160px;max-height:260px;object-fit:contain;}
+#project-browser .pb-tag {display:inline-block;margin:0 .15rem .15rem 0;background:#e9ecef;color:#212529;border:1px solid #ced4da;}
+#project-browser .pb-chip {background:#e9ecef;color:#212529;}
+/* Quarto uses body.quarto-dark/quarto-light for its theme toggle. */
+body.quarto-dark #project-browser .pb-tag,
+html[data-bs-theme="dark"] #project-browser .pb-tag {background:#333 !important;color:#ccc !important;border-color:#444 !important;}
+body.quarto-dark #project-browser .pb-image-link,
+html[data-bs-theme="dark"] #project-browser .pb-image-link {background:#222 !important;}
+body.quarto-dark #project-browser .pb-chip,
+html[data-bs-theme="dark"] #project-browser .pb-chip {background:#333;color:#ccc;border-color:#75aadb;}
+@media(max-width:850px){
+ #project-browser{display:block !important;}
+ #project-browser > .pb-filters{display:none;width:100%;max-height:none;position:static;margin-bottom:1rem;}
+ #project-browser > .pb-filters.pb-open{display:block;}
+ #project-browser > .pb-main{width:100%;}
+}
+@media(max-width:540px){#project-browser .pb-card{grid-template-columns:minmax(0,1fr);}#project-browser .pb-image-link{height:170px;}}
+
+/* Cards without images must not reserve an empty image column. */
+#project-browser .pb-card.pb-card-no-image {grid-template-columns:minmax(0,1fr) !important;}
+/* Make text and images readable when Quarto gives us a narrower container. */
+#project-browser .pb-card-body {overflow-wrap:break-word;}
+#project-browser .pb-card h3 {overflow-wrap:normal;word-break:normal;}
+@media (min-width:851px) and (max-width:1100px) {
+ #project-browser > .pb-filters {flex-basis:210px;width:210px;}
+ #project-browser .pb-card:not(.pb-card-no-image) {grid-template-columns:minmax(0,130px) minmax(0,1fr);}
+}
