@@ -1,0 +1,14 @@
+---
+title: "Projects"
+page-layout: full
+format:
+  html:
+    css: ../styles/project-browser.css
+    include-after-body:
+      - text: '<script src="../assets/scripts/js/project-browser.js" defer></script>'
+---
+
+Welcome! Explore my research and independent projects using the filters below. Select multiple options to find work relevant to your interests.
+
+::: {#project-browser}
+:::

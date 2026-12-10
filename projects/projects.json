@@ -1,0 +1,582 @@
+[
+  {
+    "title": "Expanded FVIII/vWF EWAS: Mixed-Effects Meta-Analysis & Replication",
+    "description": "In-progress expansion of an MPH thesis investigating DNA methylation associations with FVIII and vWF through mixed-effects EWAS meta-analysis and a planned discovery-replication framework. Extends the original fixed-effect framework to investigate between-study heterogeneity, incorporate additional cohorts, and evaluate the reproducibility of identified associations.",
+    "url": "posts/2027_fviii-vwf-ewas_expanded.html",
+    "date": "2026-12-09",
+    "image": "",
+    "prog_lang": [
+      "Bash",
+      "R"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Computational Biology",
+      "EWAS",
+      "Genomic Annotation",
+      "Meta-Analysis",
+      "Research Reproducibility",
+      "Statistical Analysis"
+    ],
+    "product": [
+      "Analytical Pipeline",
+      "Research Codebase",
+      "Statistical Analysis"
+    ],
+    "domain": [
+      "Cardiovascular Disease",
+      "Epigenetics",
+      "Molecular Epidemiology"
+    ],
+    "data_source": [
+      "BIOS Consortium",
+      "CHARGE Consortium",
+      "EWAS Catalog",
+      "HCHS/SOL",
+      "TOPMed"
+    ],
+    "post_type": [
+      "Academic Research"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Long"
+    ],
+    "tools": [
+      "BEDTools",
+      "HPC",
+      "Linux",
+      "MobaXterm",
+      "SSH",
+      "WSL"
+    ],
+    "r_pkgs": [
+      "data.table",
+      "dplyr",
+      "ggplot2",
+      "glue",
+      "janitor",
+      "lme4",
+      "lubridate",
+      "metafor",
+      "openxlsx",
+      "parallel",
+      "patchwork",
+      "readr",
+      "rlang",
+      "robust",
+      "scales",
+      "stringr",
+      "tibble",
+      "tidyr",
+      "viridisLite"
+    ],
+    "py_pkgs": [],
+    "categories": [
+      "Academic Research",
+      "Biostatistics",
+      "Cardiovascular Disease",
+      "Computational Biology",
+      "DNA Methylation",
+      "Epidemiology",
+      "Epigenetics",
+      "EWAS",
+      "Meta-Analysis",
+      "R",
+      "Research Methods"
+    ]
+  },
+  {
+    "title": "MPH Thesis: Epigenome-Wide Associations of Factor VIII and von Willebrand Factor",
+    "description": "MPH thesis investigating DNA methylation associations with circulating FVIII and vWF levels through a multi-cohort EWAS meta-analysis. Developed tiered meta-analysis models, evaluated technical and population heterogeneity, and characterized biological associations across five CHARGE Consortium studies.",
+    "url": "posts/2025_fviii-vwf-ewas_thesis.html",
+    "date": "2025-12-01",
+    "image": "../../assets/img/project_imgs/2025_fviii-vwf-thesis_fviii-miami.png",
+    "prog_lang": [
+      "Bash",
+      "R"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Computational Biology",
+      "EWAS",
+      "Genomic Annotation",
+      "Meta-Analysis",
+      "Statistical Analysis"
+    ],
+    "product": [
+      "Research Presentation",
+      "Statistical Analysis",
+      "Thesis"
+    ],
+    "domain": [
+      "Cardiovascular Disease",
+      "Epigenetics",
+      "Molecular Epidemiology"
+    ],
+    "data_source": [
+      "BIOS Consortium",
+      "CHARGE Consortium",
+      "EWAS Catalog"
+    ],
+    "post_type": [
+      "Academic Research",
+      "Thesis"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Long"
+    ],
+    "tools": [
+      "BEDTools",
+      "HPC",
+      "Linux",
+      "METAL",
+      "MobaXterm",
+      "SSH",
+      "WSL"
+    ],
+    "r_pkgs": [
+      "data.table",
+      "dplyr",
+      "ggplot2",
+      "glue",
+      "janitor",
+      "lubridate",
+      "openxlsx",
+      "patchwork",
+      "readr",
+      "rlang",
+      "scales",
+      "stringr",
+      "tibble",
+      "tidyr",
+      "viridisLite"
+    ],
+    "py_pkgs": [],
+    "categories": [
+      "Academic Research",
+      "Biostatistics",
+      "Cardiovascular Disease",
+      "Computational Biology",
+      "DNA Methylation",
+      "Epidemiology",
+      "Epigenetics",
+      "EWAS",
+      "Meta-Analysis",
+      "R",
+      "Thesis"
+    ]
+  },
+  {
+    "title": "Chinook Business Intelligence: SQL & Cross-Platform Dashboards",
+    "description": "End-to-end business intelligence project featuring SQL-driven analytics and interactive dashboards built independently in R/Shiny, Python/Dash, and Tableau. Demonstrates KPI development, customer retention analysis, and cross-platform dashboard engineering.",
+    "url": "posts/2025_bi_chinook.html",
+    "date": "2025-08-05",
+    "image": "../../assets/img/project_imgs/chinook_schema_light.png",
+    "prog_lang": [
+      "Python",
+      "R",
+      "SQL"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Business Intelligence",
+      "Data Analysis"
+    ],
+    "product": [
+      "Dashboard",
+      "Exploratory Report"
+    ],
+    "domain": [
+      "Retail Analytics"
+    ],
+    "data_source": [
+      "Chinook"
+    ],
+    "post_type": [
+      "Portfolio Project"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Short"
+    ],
+    "tools": [
+      "Dash",
+      "DuckDB",
+      "Shiny",
+      "Tableau"
+    ],
+    "r_pkgs": [
+      "bsicons",
+      "bslib",
+      "bsplus",
+      "cachem",
+      "countrycode",
+      "DBI",
+      "dplyr",
+      "duckdb",
+      "forcats",
+      "ggplot2",
+      "glue",
+      "lubridate",
+      "markdown",
+      "memoise",
+      "plotly",
+      "purrr",
+      "rlang",
+      "scales",
+      "Shiny",
+      "shinydashboard",
+      "shinyWidgets",
+      "tibble",
+      "tidyr"
+    ],
+    "py_pkgs": [
+      "Dash",
+      "dash-bootstrap-components",
+      "dash-iconify",
+      "dash_ag_grid",
+      "dash_mantine_components",
+      "duckdb",
+      "Flask",
+      "gunicorn",
+      "numpy",
+      "pandas",
+      "plotly"
+    ],
+    "categories": [
+      "Business Intelligence",
+      "Chinook",
+      "Dash",
+      "Dashboard",
+      "Data Analysis",
+      "DuckDB",
+      "Exploratory Analysis",
+      "Python",
+      "R",
+      "Retail Analytics",
+      "Shiny",
+      "Short",
+      "SQL",
+      "Tableau"
+    ]
+  },
+  {
+    "title": "DETECT-RPC",
+    "description": "Multi-site randomized controlled trial evaluating an adapted elder mistreatment screening tool for primary care. Contributed to study protocols, regulatory documentation, statistical planning, EHR integration design, REDCap instruments, and coordination between clinical and research teams across seven programs.",
+    "url": "posts/2025_detect-rpc.html",
+    "date": "2025-08-01",
+    "image": "../../assets/img/project_imgs/logo_detect_2023.png",
+    "prog_lang": [
+      "R",
+      "SQL"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Health Informatics",
+      "Research Operations"
+    ],
+    "product": [
+      "Dashboard",
+      "ETL Planning",
+      "Protocol Design",
+      "REDCap Instruments",
+      "Regulatory Documentation"
+    ],
+    "domain": [
+      "Elder Mistreatment",
+      "Public Health",
+      "Randomized Controlled Trial (RCT)"
+    ],
+    "data_source": [
+      "Cerner",
+      "EMR/EHR",
+      "Epic",
+      "Primary Care"
+    ],
+    "post_type": [
+      "Academic Research",
+      "Work Product"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Long"
+    ],
+    "tools": [
+      "Canvas",
+      "GitHub",
+      "Quarto",
+      "REDCap"
+    ],
+    "r_pkgs": [],
+    "py_pkgs": [],
+    "categories": [
+      "Academic Research",
+      "Cerner",
+      "Dashboard",
+      "EHR/EMR",
+      "Elder Mistreatment",
+      "Epic",
+      "Health Informatics",
+      "IRB",
+      "Primary Care",
+      "Protocol Design",
+      "Public Health",
+      "RCT",
+      "REDCap",
+      "Research Operations",
+      "Work Product"
+    ]
+  },
+  {
+    "title": "DETECT 5-Year Follow-Up Evaluation",
+    "description": "Extended the DETECT elder mistreatment screening evaluation using approximately 92,000 EMS encounters and more than 500,000 APS records. Developed memory-efficient probabilistic record-linkage workflows in R, including extensive identifier standardization, de-duplication, and cross-system integration. Conducted stratified agreement and temporal trend analyses, co-authored a scholarly manuscript, and mentored a junior researcher in reproducible data processing and documentation.",
+    "url": "posts/2025_detect_5-year.html",
+    "date": "2025-08-01",
+    "image": "../../assets/img/project_imgs/logo_detect.png",
+    "prog_lang": [
+      "R"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Data Analysis",
+      "Data Cleaning",
+      "Health Informatics",
+      "Public Health",
+      "Record Linkage"
+    ],
+    "product": [
+      "De-identified Research Dataset",
+      "Manuscript",
+      "Record Linkage Pipeline",
+      "Statistical Analysis"
+    ],
+    "domain": [
+      "Elder Mistreatment",
+      "Public Health"
+    ],
+    "data_source": [
+      "APS",
+      "EMS"
+    ],
+    "post_type": [
+      "Academic Research",
+      "Mentorship",
+      "Work Product"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Long"
+    ],
+    "tools": [
+      "GitHub",
+      "Quarto"
+    ],
+    "r_pkgs": [
+      "codebookr",
+      "consort",
+      "data.table",
+      "dplyr",
+      "fastLink",
+      "forcats",
+      "ggplot2",
+      "here",
+      "irr",
+      "janitor",
+      "lubridate",
+      "patchwork",
+      "readxl",
+      "stringr",
+      "tidyr",
+      "vctrs"
+    ],
+    "py_pkgs": [],
+    "categories": [
+      "Academic Research",
+      "APS",
+      "Data Analysis",
+      "Data Cleaning",
+      "Elder Mistreatment",
+      "EMS",
+      "fastLink",
+      "Fuzzy Matching",
+      "Health Informatics",
+      "Long",
+      "Manuscript",
+      "Mentorship",
+      "Public Health",
+      "R",
+      "Record Linkage",
+      "Reproducible Analysis",
+      "Work Product"
+    ]
+  },
+  {
+    "title": "Link2Care RCT: Data Rescue and Reproducible Research Pipelines",
+    "description": "Reconstructed and harmonized fragmented research data from Link2Care, a randomized controlled trial investigating health and housing outcomes among formerly incarcerated adults experiencing homelessness. Integrated heterogeneous data sources (QDS, REDCap, Excel, SPSS, SAS), developed reproducible R pipelines, and generated comprehensive variable documentation. The resulting analysis-ready data set contained 1,606 participants and 1,129 variables.",
+    "url": "posts/2023_link2care.html",
+    "date": "2024-01-22",
+    "image": "../../assets/img/project_imgs/link2care.png",
+    "prog_lang": [
+      "R"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Data Cleaning",
+      "Health Informatics"
+    ],
+    "product": [
+      "Analytical Data set",
+      "Data Documentation",
+      "Data Processing Pipeline"
+    ],
+    "domain": [
+      "Health Disparities",
+      "Homelessness",
+      "Public Health",
+      "Randomized Controlled Trial (RCT)",
+      "Social Justice"
+    ],
+    "data_source": [
+      "QDS",
+      "REDCap"
+    ],
+    "post_type": [
+      "Academic Research",
+      "Work Product"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Long"
+    ],
+    "tools": [
+      "GitHub",
+      "Quarto"
+    ],
+    "r_pkgs": [
+      "codebookr",
+      "dplyr",
+      "haven",
+      "here",
+      "lubridate",
+      "openxlsx",
+      "purrr",
+      "readr",
+      "readxl",
+      "stringr",
+      "tidyr"
+    ],
+    "py_pkgs": [],
+    "categories": [
+      "Academic Research",
+      "Data Cleaning",
+      "Health Disparities",
+      "Health Informatics",
+      "Homelessness",
+      "Long",
+      "Public Health",
+      "R",
+      "RCT",
+      "Record Linkage",
+      "REDCap",
+      "Reproducible Analysis",
+      "SAS",
+      "Social Justice",
+      "SPSS",
+      "Work Product"
+    ]
+  },
+  {
+    "title": "DETECT 1-Year Pilot Evaluation",
+    "description": "Evaluated the first-year implementation of DETECT, an elder mistreatment screening tool embedded in EMS electronic care records. Developed probabilistic record-linkage workflows in R to identify unique individuals and integrate EMS encounters with Adult Protective Services records. Analyzed screening fidelity, reporting patterns, and linked outcomes, delivering a reproducible analytical pipeline, comprehensive documentation, and a full manuscript draft.",
+    "url": "posts/2023_detect_1-year.html",
+    "date": "2023-09-11",
+    "image": "../../assets/img/project_imgs/logo_detect.png",
+    "prog_lang": [
+      "R"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Data Analysis",
+      "Data Cleaning",
+      "Health Informatics",
+      "Public Health",
+      "Record Linkage"
+    ],
+    "product": [
+      "Manuscript",
+      "Record Linkage Pipeline",
+      "Statistical Analysis"
+    ],
+    "domain": [
+      "Elder Mistreatment",
+      "Public Health"
+    ],
+    "data_source": [
+      "APS",
+      "EMS"
+    ],
+    "post_type": [
+      "Academic Research",
+      "Work Product"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Long"
+    ],
+    "tools": [
+      "GitHub",
+      "Quarto"
+    ],
+    "r_pkgs": [
+      "codebookr",
+      "data.table",
+      "dplyr",
+      "fastLink",
+      "forcats",
+      "ggplot2",
+      "here",
+      "lubridate",
+      "mice",
+      "questionr",
+      "readxl",
+      "stringr",
+      "tidyr",
+      "vctrs"
+    ],
+    "py_pkgs": [],
+    "categories": [
+      "Academic Research",
+      "APS",
+      "Data Analysis",
+      "Data Cleaning",
+      "Elder Mistreatment",
+      "EMS",
+      "fastLink",
+      "Fuzzy Matching",
+      "Health Informatics",
+      "Long",
+      "Manuscript",
+      "Public Health",
+      "R",
+      "Record Linkage",
+      "Reproducible Analysis",
+      "Work Product"
+    ]
+  }
+]

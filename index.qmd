@@ -3,7 +3,7 @@ title: "About Morrí"
 # Placeholder I had until I got an actual headshot -- considering doing an artistic alternative
 # description: "This is Lucy, head of morale. She handles public relations. Morri handles the code. For now, we share the spotlight."
 description: "Quantitative epidemiology, computational genomics, and reproducible methods for understanding complex biomedical data."
-image: ./img/morri-headshot-croppedclose.jpg
+image: ./assets/img/morri-headshot-croppedclose.jpg
 image-alt: "A photograph of a person with red hair."
 about:
     template: trestles

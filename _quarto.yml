@@ -1,10 +1,12 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - projects/projects.json
 
 website:
   title: "Data Science & Bioinformatics Portfolio"
-  favicon: ./img/favicon-32x32.png
+  favicon: ./assets/img/favicon-32x32.png
   repo-url: https://github.com/corvidfox/corvidfox.github.io/
   repo-actions: [source, issue]
   page-navigation: true
@@ -14,7 +16,7 @@ website:
       - text: About
         href: index.qmd
       - text: Projects
-        href: projects.qmd
+        href: ./projects/index.qmd
       - icon: github
         text: GitHub
         href: https://github.com/corvidfox
