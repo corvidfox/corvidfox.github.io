@@ -1,35 +1,46 @@
 # Portfolio Website
+ 
+Welcome! This repository contains my personal portfolio website, built with [Quarto](https://quarto.org/) and hosted through GitHub Pages.
+ 
+The site showcases my work across epidemiology, computational biology, health informatics, data engineering, and business analytics. Projects highlight my technical contributions, analytical approaches, research deliverables, and lessons learned.
 
-Welcome! This is my personal portfolio site built with [Quarto](https://quarto.org/) and hosted via GitHub Pages. It showcases my work across data analytics, dashboard development, and applied SQL storytelling—built to support job searches, recruiter walkthroughs, and professional demos.
-
-[View Live Site](https://corvidfox.github.io/)
+**[View Live Site](https://corvidfox.github.io/)**
 
 ## Purpose
 
-This site is a personal portfolio designed to translate existing work into polished, recruiter-ready case studies. It brings together a range of analytics projects—from exploratory data reports to interactive dashboards—to showcase technical fluency, business relevance, and cross-domain adaptability.
+This portfolio brings together academic research, professional work, and independent projects to demonstrate how I approach complex data problems across different domains.
 
-The goal is to highlight:
+Projects include:
 
-- **SQL-powered workflows** and scalable query logic  
-- **Applied data analysis** across R, Python, Tableau, and more  
-- **Dashboard development** with a user-centered mindset  
-- **End-to-end project execution**, from exploration to deployment  
-- **Strategic storytelling** through visuals, metrics, and interactivity  
-- **Real-world applications**, including healthcare, retail, and beyond  
+- **Computational biology & epidemiology:** Epigenome-wide association studies (EWAS), meta-analysis, genomic annotation, and statistical methodology.
+- **Health informatics & data engineering:** Record linkage, data integration, ETL workflows, and reproducible research pipelines.
+- **Statistical analysis & research methods:** Study design, data harmonization, analytical workflows, and scientific reporting.
+- **Dashboard development & business intelligence:** Interactive applications, SQL-driven analytics, data visualization, and stakeholder-oriented reporting.
 
-Whether you're a hiring manager, team lead, or fellow analyst, this site offers a curated window into how I solve problems with clarity, curiosity, and code.
+Each project page provides context, methods, specific contributions, deliverables, and reflections where appropriate.
+
+## Site Features
+
+- **Filterable project browser:** Browse projects by research domain, methods, programming languages, deliverables, and tools.
+- **Search & sorting:** Find relevant projects through keyword search and customizable sorting.
+- **Responsive design:** Accessible layouts for desktop and mobile browsing.
+- **Light & dark themes:** Custom SCSS styling built on Bootstrap.
+- **Supporting materials:** Links to project repositories, analytical reports, and interactive applications where available.
 
 ## Structure
 
-- **Homepage** — About me, my experience, and education.
-- **Projects** — Portfolio entries with summary pages and deliverables
+- **Homepage (`index.qmd`):** Background, experience, education, and research interests.
+- **Projects (`projects/index.qmd`):** Searchable, filterable project listing.
+- **Project Posts (`projects/posts/`):** Individual project descriptions and documentation.
+- **Reports (`projects/reports/`):** Extended analytical reports and supporting materials.
 
-All pages are authored in `.qmd` using Quarto and rendered into HTML inside the `/docs` folder for GitHub Pages compatibility.
+Project pages are authored in Quarto (`.qmd`) with structured YAML metadata.
+
+A Python script extracts project metadata into JSON, which is used by a custom JavaScript interface to generate project cards and provide interactive filtering.
 
 ## Deployment
 
-The site is deployed using GitHub Pages from the `docs/` directory. Custom theming is handled via SCSS overrides layered on top of Bootstrap variants for light and dark modes.
+The website is rendered using Quarto and deployed through GitHub Pages from the `docs/` directory.
 
-## 🐶 Bonus
+Custom light and dark themes are implemented through SCSS overrides. The project browser uses HTML, CSS, and vanilla JavaScript, with Python handling metadata extraction.
 
-Yes, the homepage image is my dog, Lucy: Head of Morale. I handle the code; she handles public relations.
