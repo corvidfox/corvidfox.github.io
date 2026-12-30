@@ -578,5 +578,82 @@
       "Reproducible Analysis",
       "Work Product"
     ]
+  },
+  {
+    "title": "Influenza Phylogenetics: Modular Python Package & Vaccine Strain Comparison",
+    "description": "Refactored computational genomics project examining genetic relationships between circulating influenza strains and vaccine components during the 2007–2008 U.S. influenza season. Evolved from a single-script coursework prototype into a strictly typed, tested, installable Python package with multi-backend alignment, validated evolutionary distance models, and multi-backend tree visualization.",
+    "url": "posts/2023_gbi_influenza-phylogeny.html",
+    "date": "2023-04-18",
+    "image": "../../assets/img/project_imgs/gbi_influenza_phylo_ha_protein_tree.png",
+    "prog_lang": [
+      "Python"
+    ],
+    "doc_lang": [
+      "English (EN)"
+    ],
+    "use_case": [
+      "Computational Biology",
+      "Phylogenetics",
+      "Research Reproducibility",
+      "Scientific Visualization",
+      "Sequence Analysis"
+    ],
+    "product": [
+      "Interactive Vignette",
+      "Phylogenetic Analysis",
+      "Python Package"
+    ],
+    "domain": [
+      "Computational Biology",
+      "Infectious Disease",
+      "Viral Genomics"
+    ],
+    "data_source": [
+      "CDC",
+      "NCBI GenBank"
+    ],
+    "post_type": [
+      "Academic Research",
+      "Portfolio Project"
+    ],
+    "ml_type": [],
+    "depth": [
+      "Short"
+    ],
+    "tools": [
+      "GitHub Actions",
+      "MUSCLE5",
+      "NCBI Entrez",
+      "Pyright",
+      "pytest"
+    ],
+    "r_pkgs": [],
+    "py_pkgs": [
+      "biopython",
+      "biotite",
+      "ete4",
+      "kaleido",
+      "matplotlib",
+      "numpy",
+      "plotly",
+      "pyfamsa",
+      "pymuscle5",
+      "pytest",
+      "scikit-bio",
+      "selenium",
+      "tn93"
+    ],
+    "categories": [
+      "Academic Research",
+      "API Integration",
+      "Bioinformatics",
+      "Computational Biology",
+      "Genomics",
+      "Phylogenetics",
+      "Portfolio Project",
+      "Python",
+      "Sequence Analysis",
+      "Software Engineering"
+    ]
   }
 ]

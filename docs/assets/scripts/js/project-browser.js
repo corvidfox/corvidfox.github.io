@@ -2,7 +2,25 @@
 (() => {
   const root = document.getElementById('project-browser');
   if (!root) return;
-  const fields = {domain:'Research Area',use_case:'Methods & Applications',prog_lang:'Programming Languages',product:'Deliverables',tools:'Tools & Platforms'};
+  const fields = {
+      domain: 'Research Area',
+      use_case: 'Methods & Applications',
+      prog_lang: 'Programming Languages',
+      product: 'Deliverables',
+      tools: 'Tools & Platforms',
+    };
+  
+    // Search checks all of these hidden metadata fields too,
+    // without adding clutter to the sidebar filters.
+    const searchFields = [
+      ...Object.keys(fields),
+      'r_pkgs',
+      'py_pkgs',
+      'categories',
+      'data_source',
+      'ml_type',
+      'post_type',
+    ];
   const selections = Object.fromEntries(Object.keys(fields).map(k=>[k,new Set()]));
   let projects = [], query = '';
   const el = (tag,cls,text) => {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
@@ -33,7 +51,22 @@
       }details.append(options);filterPanel.append(details);
     }
   }
-  function matches(p){return (!query||[p.title,p.description,...Object.keys(fields).flatMap(f=>p[f]||[])].join(' ').toLocaleLowerCase().includes(query)) && Object.keys(fields).every(f=>!selections[f].size||(p[f]||[]).some(v=>selections[f].has(v)));}
+  function matches(p) {
+    const searchableText = [
+      p.title,
+      p.description,
+      ...searchFields.flatMap((f) => p[f] || []),
+    ]
+      .join(' ')
+      .toLocaleLowerCase();
+
+    return (
+      (!query || searchableText.includes(query)) &&
+      Object.keys(fields).every(
+        (f) => !selections[f].size || (p[f] || []).some((v) => selections[f].has(v))
+      )
+    );
+  }
   function addTags(card,label,values){if(!values?.length)return;const line=el('div','pb-meta');line.append(el('strong','',label+': '));values.forEach(v=>line.append(el('span','pb-tag',v)));card.append(line);}
   function makeCard(p){const card=el('article',p.image ? 'pb-card' : 'pb-card pb-card-no-image');
     if(p.image){const a=el('a','pb-image-link');a.href=p.url;const img=el('img','pb-image');img.alt='';img.loading='lazy';
