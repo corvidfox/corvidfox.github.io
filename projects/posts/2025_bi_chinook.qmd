@@ -27,11 +27,13 @@ r_pkgs: ["DBI", "duckdb", "dplyr", "ggplot2", "plotly", "tidyr", "forcats", "cou
 py_pkgs: ["Dash", "dash_mantine_components", "dash-bootstrap-components", "dash_ag_grid", "pandas", "numpy", "duckdb", "plotly", "Flask", "gunicorn", "dash-iconify"]
 ---
 
+## Project Summary
+
 This project demonstrates an end-to-end business intelligence workflow, from SQL-based data exploration and KPI development to interactive dashboard implementation. Using the [Chinook](https://github.com/lerocha/chinook-database) data set, which represents a fictional digital music store, I developed an exploratory report and three dashboard implementations in R/Shiny, Python/Dash, and Tableau.
 
 By translating the same business questions across multiple platforms, the project demonstrates both analytical consistency and the ability to adapt data workflows and visualizations to different technical environments and stakeholder needs.
 
-## Why This Matters
+### Why This Matters
 
 Business intelligence requires more than generating visualizations. Effective dashboards depend on reliable data transformations, clearly defined metrics, and interfaces that make analytical results accessible to different audiences.
 
@@ -43,7 +45,7 @@ This project demonstrates:
 - **Business-oriented analysis:** Revenue trends, geographic performance, customer retention, and product-level insights.
 - **Reusable architecture:** Modular components, caching strategies, and maintainable analytical workflows.
 
-## Business Questions
+### Business Questions
 
 Throughout this project, I explored key questions relevant to business strategy, customer behavior, and performance insights, with a time-based perspective embedded in each analysis:
 

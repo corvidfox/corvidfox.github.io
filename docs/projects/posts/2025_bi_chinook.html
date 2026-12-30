@@ -52,7 +52,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-6862fb8756a2e26e30ee2386d1014f83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-df9bd6255208c315248df24facd569db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-09fb48965820835bc7b6009a9e268c83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -313,8 +313,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#why-this-matters" id="toc-why-this-matters" class="nav-link active" data-scroll-target="#why-this-matters">Why This Matters</a></li>
+  <li><a href="#project-summary" id="toc-project-summary" class="nav-link active" data-scroll-target="#project-summary">Project Summary</a>
+  <ul class="collapse">
+  <li><a href="#why-this-matters" id="toc-why-this-matters" class="nav-link" data-scroll-target="#why-this-matters">Why This Matters</a></li>
   <li><a href="#business-questions" id="toc-business-questions" class="nav-link" data-scroll-target="#business-questions">Business Questions</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a>
   <ul class="collapse">
   <li><a href="#d1-report" id="toc-d1-report" class="nav-link" data-scroll-target="#d1-report">Exploratory Report</a></li>
@@ -388,10 +391,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="project-summary" class="level2">
+<h2 class="anchored" data-anchor-id="project-summary">Project Summary</h2>
 <p>This project demonstrates an end-to-end business intelligence workflow, from SQL-based data exploration and KPI development to interactive dashboard implementation. Using the <a href="https://github.com/lerocha/chinook-database">Chinook</a> data set, which represents a fictional digital music store, I developed an exploratory report and three dashboard implementations in R/Shiny, Python/Dash, and Tableau.</p>
 <p>By translating the same business questions across multiple platforms, the project demonstrates both analytical consistency and the ability to adapt data workflows and visualizations to different technical environments and stakeholder needs.</p>
-<section id="why-this-matters" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-matters">Why This Matters</h2>
+<section id="why-this-matters" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-matters">Why This Matters</h3>
 <p>Business intelligence requires more than generating visualizations. Effective dashboards depend on reliable data transformations, clearly defined metrics, and interfaces that make analytical results accessible to different audiences.</p>
 <p>This project demonstrates:</p>
 <ul>
@@ -402,8 +407,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Reusable architecture:</strong> Modular components, caching strategies, and maintainable analytical workflows.</li>
 </ul>
 </section>
-<section id="business-questions" class="level2">
-<h2 class="anchored" data-anchor-id="business-questions">Business Questions</h2>
+<section id="business-questions" class="level3">
+<h3 class="anchored" data-anchor-id="business-questions">Business Questions</h3>
 <p>Throughout this project, I explored key questions relevant to business strategy, customer behavior, and performance insights, with a time-based perspective embedded in each analysis:</p>
 <ol type="1">
 <li><strong>Where is revenue coming from geographically?</strong><br>
@@ -413,6 +418,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>How effectively does the business retain customers over time?</strong></li>
 </ol>
 <p>These questions shaped both the exploratory analysis and the design of each dashboard panel.</p>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>

@@ -9,6 +9,8 @@ $link-color: #75AADB;
 // Code blocks
 $code-block-bg-alpha: -.9;
 
+
+
 // Navbar (top header bar)
 $navbar-bg: #222;                 
 $navbar-color: #ccc;              
@@ -46,4 +48,38 @@ $card-bg: #222;
   background-color: #333 !important;
   color: #ccc !important;
   border: 1px solid #444 !important;
+}
+
+
+/*-- scss:defaults --*/
+// Base document colors
+$body-bg: #181818;
+$body-color: #ccc;
+$link-color: #75AADB;
+
+// Inline code & code blocks
+$code-bg: #2a2a2a;       // Fixes the garish light background on `inline code`
+$code-color: #e6e6e6;    // Optional: adjusts inline code text color (or #75AADB)
+$code-block-bg-alpha: -.9;
+
+
+/*-- scss:rules --*/
+// Category Bubbles (Listings)
+.listing-category {
+  background-color: #333 !important;
+  color: #ccc !important;
+  border: 1px solid #444 !important;
+}
+
+// Category Bubbles (Post)
+.quarto-category {
+  background-color: #333 !important;
+  color: #ccc !important;
+  border: 1px solid #444 !important;
+}
+
+// Explicit fallback for inline code inside headings / body text
+code:not(.sourceCode) {
+  background-color: #2a2a2a;
+  color: #e6e6e6;
 }

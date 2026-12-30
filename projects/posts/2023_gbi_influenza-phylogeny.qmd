@@ -1,0 +1,165 @@
+---
+title: "Influenza Phylogenetics: Modular Python Package & Vaccine Strain Comparison"
+description: "Refactored computational genomics project examining genetic relationships between circulating influenza strains and vaccine components during the 2007–2008 U.S. influenza season. Evolved from a single-script coursework prototype into a strictly typed, tested, installable Python package with multi-backend alignment, validated evolutionary distance models, and multi-backend tree visualization."
+author: "Morrígan M."
+
+image: ../../assets/img/project_imgs/gbi_influenza_phylo_ha_protein_tree.png
+
+date: 2023-04-18
+date-modified: 2026-12-29
+
+doc_lang: ["English (EN)"]
+
+categories: [
+  "Python", "Bioinformatics", "Computational Biology",
+  "Phylogenetics", "Sequence Analysis", "Genomics",
+  "Software Engineering", "API Integration",
+  "Portfolio Project", "Academic Research"
+]
+
+prog_lang: ["Python"]
+
+use_case: [
+  "Phylogenetics",
+  "Sequence Analysis",
+  "Computational Biology",
+  "Scientific Visualization",
+  "Research Reproducibility"
+]
+
+product: [
+  "Python Package",
+  "Phylogenetic Analysis",
+  "Interactive Vignette"
+]
+
+domain: [
+  "Computational Biology",
+  "Viral Genomics",
+  "Infectious Disease"
+]
+
+data_source: ["NCBI GenBank", "CDC"]
+
+post_type: ["Portfolio Project", "Academic Research"]
+
+tools: ["NCBI Entrez", "MUSCLE5", "GitHub Actions", "Pyright", "pytest"]
+
+py_pkgs: [
+  "biopython",
+  "numpy",
+  "matplotlib",
+  "plotly",
+  "kaleido",
+  "ete4",
+  "selenium",
+  "biotite",
+  "pyfamsa",
+  "pymuscle5",
+  "scikit-bio",
+  "tn93",
+  "pytest"
+]
+r_pkgs: []
+
+ml_type: []
+depth: ["Short"]
+---
+
+## Project Summary
+
+This project refactors an earlier single-script coursework prototype into [`influenza-phylogeny`](https://github.com/corvidfox/influenza-phylogeny), a modular, strictly typed, and installable Python package for end-to-end influenza phylogenetic analysis. Using a 2007–2008 U.S. seasonal influenza data set covering hemagglutinin (`HA`) and neuraminidase (`NA`)—both nucleotide and protein—the package handles accession validation, cached NCBI Entrez sequence retrieval, metadata conflict resolution, multiple sequence alignment, evolutionary distance calculation, Neighbor-Joining tree inference, Newick persistence, and multi-backend visualization.
+
+Rather than treating the original prototype as a finished artifact, I rebuilt the workflow using modern Python packaging (`src/` layout and `pyproject.toml`), strict static typing (Pyright), reference-library validation, and automated CI testing via GitHub Actions.
+
+- **Original Prototype**: April 2023 (preserved in `docs/archive/original_project.py` for reference)
+- **Refactored Package**: December 2026
+- **Repository**: [corvidfox/influenza-phylogeny](https://github.com/corvidfox/influenza-phylogeny)
+- **Status**: Complete, CI-tested, and installable directly from GitHub via `pip`
+
+### Why This Matters
+
+Translating exploratory bioinformatics scripts into reusable research software requires balancing scientific transparency with clean engineering. Small choices—like how gaps are handled, how nucleotide frequencies are estimated, or whether a visualization mutates an underlying tree—directly affect reproducibility.
+
+This project demonstrates:
+
+- **End-to-end bioinformatics engineering:** Accession curation, NCBI Entrez retrieval with local content-addressed caching, alignment, evolutionary modeling, tree inference, and visualization.
+- **Modular, multi-backend architecture:** Swappable alignment backends (`biotite`, `pyfamsa`, `pymuscle5`, `scikit-bio`) and visualization backends (`Biopython`/`Matplotlib`, `ETE4` Smartview, `Plotly`) behind consistent public interfaces.
+- **Scientific validation & transparency:** Automated cross-checks of distance models against established reference libraries (Biopython, `scikit-bio`, CDC `tn93`), explicit documentation of model assumptions, and non-mutation invariants across the pipeline.
+- **Production-style Python practices:** `src/` package layout, `pyproject.toml` optional extras, Pyright strict static typing, comprehensive unit and integration tests, and automated GitHub Actions CI across Python 3.11 and 3.12.
+
+### Research Questions
+
+Throughout the analysis and vignette walkthrough, I explored questions relevant to seasonal influenza surveillance and vaccine strain selection:
+
+1. **How closely do circulating 2007–2008 influenza A and B strains cluster with their corresponding seasonal vaccine components?**
+2. **How do inferred topologies and branch-length scales compare between hemagglutinin (`HA`) and neuraminidase (`NA`)?**
+3. **How do evolutionary representations differ between nucleotide (`TN93`) and amino acid (`Poisson`) distance models on the same strain set?**
+
+These questions shaped both the package's analytical options and the design of the vignette visualizations.
+
+## Deliverables {#deliverables}
+
+| Deliverable | Description |
+| :--- | :--- |
+| **`influenza-phylogeny` Python Package** | Installable, type-checked package organized into `sequences`, `phylogeny`, and `visualization` subpackages |
+| **End-to-End Vignette** | Reproducible Jupyter walkthrough covering `HA` and `NA` (nucleotide & protein) inference, validation, and visualization |
+| **Automated Test Suite & CI** | Unit, offline integration, and reference-library cross-check tests running automatically on GitHub Actions |
+
+### `influenza-phylogeny` Python Package {#d1-package}
+
+A modular Python package installable directly from GitHub (`pip install "git+https://github.com/corvidfox/influenza-phylogeny.git"`), with optional dependency extras for heavier alignment and visualization backends.
+
+🔗 GitHub Repo: [corvidfox/influenza-phylogeny](https://github.com/corvidfox/influenza-phylogeny)  
+📄 Archived Prototype: [`docs/archive/original_project.py`](https://github.com/corvidfox/influenza-phylogeny/blob/main/docs/archive/original_project.py)
+
+#### Key Features
+
+- **Sequence retrieval & metadata (`sequences`):** Accession validation, NCBI Entrez FASTA fetching, content-addressed local caching, and metadata conflict resolution logged to CSV.
+- **Multi-backend alignment (`sequences.alignment`):** Unified `align_sequences()` interface supporting `biotite`, `pyfamsa`, `pymuscle5`, and `skbio`, paired with alignment validation and quality diagnostics.
+- **Validated distance calculation (`phylogeny.distance`):** Nucleotide models (`identity`, `jc69`, `k80`, `tn93`) and protein models (`poisson`, `blosum62`, `pam250`) with configurable gap handling (`pairwise`, `complete`, `error`).
+- **Tree inference, annotation & I/O (`phylogeny`):** Neighbor-Joining (`nj`) tree construction, topology validation, immutable accession-linked metadata annotation, and Newick read/write persistence.
+- **Multi-backend visualization (`visualization`):** Single `render()` entry point returning reusable rendered-tree objects with shared `display()` and `write()` methods while exposing native styling objects:
+  - **`biopython` (Matplotlib):** Publication-quality static figures (SVG, PNG, PDF).
+  - **`ete4` (Smartview):** Interactive local browser exploration with custom layouts and PNG snapshot export.
+  - **`plotly`:** Zero-server interactive notebook/browser plots with metadata hover tooltips and standalone HTML export.
+
+#### Tech Stack
+
+| Tool | Purpose |
+| :--- | :--- |
+| Python (`src/` + `pyproject.toml`) | Packaging, dependency management, optional extras |
+| Biopython | Sequence records, Entrez API, `DistanceMatrix`, NJ tree construction, Newick I/O |
+| NumPy | Vectorized distance and substitution-model calculations |
+| `biotite`, `pyfamsa`, `pymuscle5`, `scikit-bio` | Swappable multiple sequence alignment backends |
+| Matplotlib, ETE4, Plotly (+ Kaleido) | Static and interactive tree visualization backends |
+| Pyright (strict mode) | Static type checking |
+| pytest & GitHub Actions | Automated unit, integration, and cross-platform CI testing |
+
+### End-to-End Vignette {#d2-vignette}
+
+A comprehensive Jupyter notebook ([`docs/vignette/vignette.ipynb`](https://github.com/corvidfox/influenza-phylogeny/blob/main/docs/vignette/vignette.ipynb)) walking through the full workflow on a seven-strain 2007–2008 U.S. seasonal influenza data set (`HA` and `NA`, nucleotide and protein). The vignette covers NCBI metadata conflict resolution, sequence alignment, evolutionary distance validation, Newick export/reload, visualization across all three backends, and a comparative discussion of the inferred phylogenies.
+
+Across all four Neighbor-Joining trees, the package recovers the expected seasonal groupings—the Influenza A (H1N1) pair, the Influenza A (H3N2) pair, and the Influenza B clade—with each vaccine component clustering with its corresponding circulating strains. The walkthrough also notes key methodological nuances, including branch-length scaling differences between nucleotide `TN93` and protein `Poisson` models and minor negative NJ branch lengths caused by slight non-additivity in pairwise distances.
+
+#### Validation Summary
+
+To ensure the evolutionary distance implementations match established bioinformatics tools, the automated test suite cross-checks all nucleotide models against reference libraries and verifies protein corrections analytically:
+
+| Model | Validation / Reference Implementation |
+| :--- | :--- |
+| `identity` (nucleotide) | Biopython `DistanceCalculator("identity")` |
+| `jc69` / `k80` | `scikit-bio` (`skbio.sequence.distance.jc69` / `k2p`) |
+| `tn93` | [CDC `tn93` Python package](https://pypi.org/project/tn93/) |
+| `poisson` | Closed-form analytic values ($-\ln(1 - p)$) and saturation boundaries |
+| `blosum62` / `pam250` | Delegates to Biopython `DistanceCalculator`; verified for matrix invariants |
+
+#### Preview
+
+![Influenza HA Protein Phylogeny](../../assets/img/project_imgs/gbi_influenza_phylo_ha_protein_tree.png){fig-align="center" fig-alt="Neighbor-Joining phylogenetic tree of 2007-2008 influenza HA protein sequences using Poisson distance, highlighting vaccine components in orange and other sampled strains in dark gray."}
+
+## Reflections {#reflections}
+
+Revisiting a years-old coursework script and refactoring it into a maintainable Python package was a rewarding exercise in both software engineering and scientific rigor. Beyond restructuring the code into clean modules, the process reinforced how valuable strict typing, non-mutation invariants, and automated reference testing are when building computational biology tools — especially for catching subtle issues early, like Python 3.11 vs. 3.12+ syntax compatibility and optional-dependency imports via GitHub Actions.
+
+Preserving the original script alongside the refactored package captures that growth directly. If I extend the package further in a future release, the highest-impact scientific additions would be optional outgroup rooting, bootstrap support values for internal branches, and support for maximum-likelihood tree inference.
