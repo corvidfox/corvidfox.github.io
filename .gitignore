@@ -6,6 +6,7 @@
 .RData
 .Rhistory
 *.Rproj
+.Renviron
 
 # Temporary (while testing things)
 /_extensions/

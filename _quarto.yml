@@ -4,6 +4,8 @@ project:
   resources:
     - projects/projects.json
     - assets/img/project_imgs/**
+  pre-render:
+    - python assets/scripts/python/build_project_index.py
 
 website:
   title: "Data Science & Bioinformatics Portfolio"
