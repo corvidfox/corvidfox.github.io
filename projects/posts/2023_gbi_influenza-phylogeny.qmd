@@ -5,7 +5,7 @@ author: "Morrígan M."
 
 image: ../../assets/img/project_imgs/gbi_influenza_phylo_ha_protein_tree.png
 
-date: 2023-04-18
+date: 2026-12-09
 date-modified: 2026-12-29
 
 doc_lang: ["English (EN)"]
@@ -68,7 +68,7 @@ depth: ["Short"]
 
 ## Project Summary
 
-This project refactors an earlier single-script coursework prototype into [`influenza-phylogeny`](https://github.com/corvidfox/influenza-phylogeny), a modular, strictly typed, and installable Python package for end-to-end influenza phylogenetic analysis. Using a 2007–2008 U.S. seasonal influenza data set covering hemagglutinin (`HA`) and neuraminidase (`NA`)—both nucleotide and protein—the package handles accession validation, cached NCBI Entrez sequence retrieval, metadata conflict resolution, multiple sequence alignment, evolutionary distance calculation, Neighbor-Joining tree inference, Newick persistence, and multi-backend visualization.
+This project refactors a 2023 single-script coursework prototype into [`influenza-phylogeny`](https://github.com/corvidfox/influenza-phylogeny), a modular, strictly typed, and installable Python package for end-to-end influenza phylogenetic analysis. Using a 2007–2008 U.S. seasonal influenza data set covering hemagglutinin (`HA`) and neuraminidase (`NA`) — both nucleotide and protein — the package handles accession validation, cached NCBI Entrez sequence retrieval, metadata conflict resolution, multiple sequence alignment, evolutionary distance calculation, Neighbor-Joining tree inference, Newick persistence, and multi-backend visualization.
 
 Rather than treating the original prototype as a finished artifact, I rebuilt the workflow using modern Python packaging (`src/` layout and `pyproject.toml`), strict static typing (Pyright), reference-library validation, and automated CI testing via GitHub Actions.
 
@@ -79,7 +79,7 @@ Rather than treating the original prototype as a finished artifact, I rebuilt th
 
 ### Why This Matters
 
-Translating exploratory bioinformatics scripts into reusable research software requires balancing scientific transparency with clean engineering. Small choices—like how gaps are handled, how nucleotide frequencies are estimated, or whether a visualization mutates an underlying tree—directly affect reproducibility.
+Translating exploratory bioinformatics scripts into reusable research software requires balancing scientific transparency with clean engineering. Small choices — like how gaps are handled, how nucleotide frequencies are estimated, or whether a visualization mutates an underlying tree — directly affect reproducibility.
 
 This project demonstrates:
 
@@ -140,7 +140,7 @@ A modular Python package installable directly from GitHub (`pip install "git+htt
 
 A comprehensive Jupyter notebook ([`docs/vignette/vignette.ipynb`](https://github.com/corvidfox/influenza-phylogeny/blob/main/docs/vignette/vignette.ipynb)) walking through the full workflow on a seven-strain 2007–2008 U.S. seasonal influenza data set (`HA` and `NA`, nucleotide and protein). The vignette covers NCBI metadata conflict resolution, sequence alignment, evolutionary distance validation, Newick export/reload, visualization across all three backends, and a comparative discussion of the inferred phylogenies.
 
-Across all four Neighbor-Joining trees, the package recovers the expected seasonal groupings—the Influenza A (H1N1) pair, the Influenza A (H3N2) pair, and the Influenza B clade—with each vaccine component clustering with its corresponding circulating strains. The walkthrough also notes key methodological nuances, including branch-length scaling differences between nucleotide `TN93` and protein `Poisson` models and minor negative NJ branch lengths caused by slight non-additivity in pairwise distances.
+Across all four Neighbor-Joining trees, the package recovers the expected seasonal groupings — the Influenza A (H1N1) pair, the Influenza A (H3N2) pair, and the Influenza B clade — with each vaccine component clustering with its corresponding circulating strains. The walkthrough also notes key methodological nuances, including branch-length scaling differences between nucleotide `TN93` and protein `Poisson` models and minor negative NJ branch lengths caused by slight non-additivity in pairwise distances.
 
 #### Validation Summary
 
@@ -163,3 +163,17 @@ To ensure the evolutionary distance implementations match established bioinforma
 Revisiting a years-old coursework script and refactoring it into a maintainable Python package was a rewarding exercise in both software engineering and scientific rigor. Beyond restructuring the code into clean modules, the process reinforced how valuable strict typing, non-mutation invariants, and automated reference testing are when building computational biology tools — especially for catching subtle issues early, like Python 3.11 vs. 3.12+ syntax compatibility and optional-dependency imports via GitHub Actions.
 
 Preserving the original script alongside the refactored package captures that growth directly. If I extend the package further in a future release, the highest-impact scientific additions would be optional outgroup rooting, bootstrap support values for internal branches, and support for maximum-likelihood tree inference.
+
+
+### Exploring AI-Assisted Workflows
+
+As part of this refactoring, I also intentionally experimented with AI-assisted coding workflows — working conversationally across multiple models (Gemini, GitHub Copilot, and Claude) rather than using dedicated agentic pipelines. My goal was to explore where these tools genuinely help in scientific software development, where they introduce friction, and what my role as the human researcher and engineer should look like.
+
+In practice, it felt a lot like **technical supervision**: *trust, but verify*. Being effective required knowing the underlying biology, statistics, and code well enough to evaluate outputs critically — without either micromanaging every line or becoming a passive rubber stamp.
+
+- **What became easier:** Troubleshooting, pinpointing the exact source of bugs, and writing boilerplate like type stubs or workarounds for gaps in third-party libraries. Offloading the hours spent tracing a single line through external source code freed me to focus on reviewing solutions, invariants, and architecture.
+- **What became harder:** Parsing and maintaining code I had not written line by line. Differing naming conventions and minimal commentary made it harder to retain an intuitive mental map of *"what does this do, and where does it live?"* without actively coaching for clearer comments and structure.
+- **Where human oversight remained essential:** I caught several mathematical and methodological errors — along with a few "creative leaps" — that would have silently undermined the analysis if left unchecked. Different models also communicated and reasoned differently, which reinforced the value of cross-checking rather than relying on a single output.
+
+Ultimately, the experiment reinforced that AI tools can accelerate engineering mechanics, but scientific rigor, architectural judgment, and accountability still belong to the researcher.
+

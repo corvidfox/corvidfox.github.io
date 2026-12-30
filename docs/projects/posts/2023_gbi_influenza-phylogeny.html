@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Morrígan M.">
-<meta name="dcterms.date" content="2023-04-18">
+<meta name="dcterms.date" content="2026-12-09">
 <meta name="description" content="Refactored computational genomics project examining genetic relationships between circulating influenza strains and vaccine components during the 2007–2008 U.S. influenza season. Evolved from a single-script coursework prototype into a strictly typed, tested, installable Python package with multi-backend alignment, validated evolutionary distance models, and multi-backend tree visualization.">
 
 <title>Influenza Phylogenetics: Modular Python Package &amp; Vaccine Strain Comparison – Data Science &amp; Bioinformatics Portfolio</title>
@@ -352,7 +352,10 @@ window.Quarto = {
   <li><a href="#d1-package" id="toc-d1-package" class="nav-link" data-scroll-target="#d1-package"><code>influenza-phylogeny</code> Python Package</a></li>
   <li><a href="#d2-vignette" id="toc-d2-vignette" class="nav-link" data-scroll-target="#d2-vignette">End-to-End Vignette</a></li>
   </ul></li>
-  <li><a href="#reflections" id="toc-reflections" class="nav-link" data-scroll-target="#reflections">Reflections</a></li>
+  <li><a href="#reflections" id="toc-reflections" class="nav-link" data-scroll-target="#reflections">Reflections</a>
+  <ul class="collapse">
+  <li><a href="#exploring-ai-assisted-workflows" id="toc-exploring-ai-assisted-workflows" class="nav-link" data-scroll-target="#exploring-ai-assisted-workflows">Exploring AI-Assisted Workflows</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/corvidfox/corvidfox.github.io/blob/main/projects/posts/2023_gbi_influenza-phylogeny.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/corvidfox/corvidfox.github.io/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -396,7 +399,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">April 18, 2023</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -416,7 +419,7 @@ window.Quarto = {
 
 <section id="project-summary" class="level2">
 <h2 class="anchored" data-anchor-id="project-summary">Project Summary</h2>
-<p>This project refactors an earlier single-script coursework prototype into <a href="https://github.com/corvidfox/influenza-phylogeny"><code>influenza-phylogeny</code></a>, a modular, strictly typed, and installable Python package for end-to-end influenza phylogenetic analysis. Using a 2007–2008 U.S. seasonal influenza data set covering hemagglutinin (<code>HA</code>) and neuraminidase (<code>NA</code>)—both nucleotide and protein—the package handles accession validation, cached NCBI Entrez sequence retrieval, metadata conflict resolution, multiple sequence alignment, evolutionary distance calculation, Neighbor-Joining tree inference, Newick persistence, and multi-backend visualization.</p>
+<p>This project refactors a 2023 single-script coursework prototype into <a href="https://github.com/corvidfox/influenza-phylogeny"><code>influenza-phylogeny</code></a>, a modular, strictly typed, and installable Python package for end-to-end influenza phylogenetic analysis. Using a 2007–2008 U.S. seasonal influenza data set covering hemagglutinin (<code>HA</code>) and neuraminidase (<code>NA</code>) — both nucleotide and protein — the package handles accession validation, cached NCBI Entrez sequence retrieval, metadata conflict resolution, multiple sequence alignment, evolutionary distance calculation, Neighbor-Joining tree inference, Newick persistence, and multi-backend visualization.</p>
 <p>Rather than treating the original prototype as a finished artifact, I rebuilt the workflow using modern Python packaging (<code>src/</code> layout and <code>pyproject.toml</code>), strict static typing (Pyright), reference-library validation, and automated CI testing via GitHub Actions.</p>
 <ul>
 <li><strong>Original Prototype</strong>: April 2023 (preserved in <code>docs/archive/original_project.py</code> for reference)</li>
@@ -426,7 +429,7 @@ window.Quarto = {
 </ul>
 <section id="why-this-matters" class="level3">
 <h3 class="anchored" data-anchor-id="why-this-matters">Why This Matters</h3>
-<p>Translating exploratory bioinformatics scripts into reusable research software requires balancing scientific transparency with clean engineering. Small choices—like how gaps are handled, how nucleotide frequencies are estimated, or whether a visualization mutates an underlying tree—directly affect reproducibility.</p>
+<p>Translating exploratory bioinformatics scripts into reusable research software requires balancing scientific transparency with clean engineering. Small choices — like how gaps are handled, how nucleotide frequencies are estimated, or whether a visualization mutates an underlying tree — directly affect reproducibility.</p>
 <p>This project demonstrates:</p>
 <ul>
 <li><strong>End-to-end bioinformatics engineering:</strong> Accession curation, NCBI Entrez retrieval with local content-addressed caching, alignment, evolutionary modeling, tree inference, and visualization.</li>
@@ -543,7 +546,7 @@ window.Quarto = {
 <section id="d2-vignette" class="level3">
 <h3 class="anchored" data-anchor-id="d2-vignette">End-to-End Vignette</h3>
 <p>A comprehensive Jupyter notebook (<a href="https://github.com/corvidfox/influenza-phylogeny/blob/main/docs/vignette/vignette.ipynb"><code>docs/vignette/vignette.ipynb</code></a>) walking through the full workflow on a seven-strain 2007–2008 U.S. seasonal influenza data set (<code>HA</code> and <code>NA</code>, nucleotide and protein). The vignette covers NCBI metadata conflict resolution, sequence alignment, evolutionary distance validation, Newick export/reload, visualization across all three backends, and a comparative discussion of the inferred phylogenies.</p>
-<p>Across all four Neighbor-Joining trees, the package recovers the expected seasonal groupings—the Influenza A (H1N1) pair, the Influenza A (H3N2) pair, and the Influenza B clade—with each vaccine component clustering with its corresponding circulating strains. The walkthrough also notes key methodological nuances, including branch-length scaling differences between nucleotide <code>TN93</code> and protein <code>Poisson</code> models and minor negative NJ branch lengths caused by slight non-additivity in pairwise distances.</p>
+<p>Across all four Neighbor-Joining trees, the package recovers the expected seasonal groupings — the Influenza A (H1N1) pair, the Influenza A (H3N2) pair, and the Influenza B clade — with each vaccine component clustering with its corresponding circulating strains. The walkthrough also notes key methodological nuances, including branch-length scaling differences between nucleotide <code>TN93</code> and protein <code>Poisson</code> models and minor negative NJ branch lengths caused by slight non-additivity in pairwise distances.</p>
 <section id="validation-summary" class="level4">
 <h4 class="anchored" data-anchor-id="validation-summary">Validation Summary</h4>
 <p>To ensure the evolutionary distance implementations match established bioinformatics tools, the automated test suite cross-checks all nucleotide models against reference libraries and verifies protein corrections analytically:</p>
@@ -593,8 +596,19 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="reflections">Reflections</h2>
 <p>Revisiting a years-old coursework script and refactoring it into a maintainable Python package was a rewarding exercise in both software engineering and scientific rigor. Beyond restructuring the code into clean modules, the process reinforced how valuable strict typing, non-mutation invariants, and automated reference testing are when building computational biology tools — especially for catching subtle issues early, like Python 3.11 vs.&nbsp;3.12+ syntax compatibility and optional-dependency imports via GitHub Actions.</p>
 <p>Preserving the original script alongside the refactored package captures that growth directly. If I extend the package further in a future release, the highest-impact scientific additions would be optional outgroup rooting, bootstrap support values for internal branches, and support for maximum-likelihood tree inference.</p>
+<section id="exploring-ai-assisted-workflows" class="level3">
+<h3 class="anchored" data-anchor-id="exploring-ai-assisted-workflows">Exploring AI-Assisted Workflows</h3>
+<p>As part of this refactoring, I also intentionally experimented with AI-assisted coding workflows — working conversationally across multiple models (Gemini, GitHub Copilot, and Claude) rather than using dedicated agentic pipelines. My goal was to explore where these tools genuinely help in scientific software development, where they introduce friction, and what my role as the human researcher and engineer should look like.</p>
+<p>In practice, it felt a lot like <strong>technical supervision</strong>: <em>trust, but verify</em>. Being effective required knowing the underlying biology, statistics, and code well enough to evaluate outputs critically — without either micromanaging every line or becoming a passive rubber stamp.</p>
+<ul>
+<li><strong>What became easier:</strong> Troubleshooting, pinpointing the exact source of bugs, and writing boilerplate like type stubs or workarounds for gaps in third-party libraries. Offloading the hours spent tracing a single line through external source code freed me to focus on reviewing solutions, invariants, and architecture.</li>
+<li><strong>What became harder:</strong> Parsing and maintaining code I had not written line by line. Differing naming conventions and minimal commentary made it harder to retain an intuitive mental map of <em>“what does this do, and where does it live?”</em> without actively coaching for clearer comments and structure.</li>
+<li><strong>Where human oversight remained essential:</strong> I caught several mathematical and methodological errors — along with a few “creative leaps” — that would have silently undermined the analysis if left unchecked. Different models also communicated and reasoned differently, which reinforced the value of cross-checking rather than relying on a single output.</li>
+</ul>
+<p>Ultimately, the experiment reinforced that AI tools can accelerate engineering mechanics, but scientific rigor, architectural judgment, and accountability still belong to the researcher.</p>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
